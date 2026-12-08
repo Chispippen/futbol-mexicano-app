@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>🇲🇽 Fútbol Mexicano 360 — Europa, Liga MX, Selección y Noticias</title>
+  <meta name="description" content="Monitor en vivo de Mexicanos en Europa y el Extranjero, Liga MX, Selección Mexicana, Clubes Mexicanos en Torneos Internacionales y Noticias." />
+  <meta name="theme-color" content="#046c4e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fútbol MX 360" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+  <style>
+    :root {
+      --mx-green: #00a859;
+      --mx-green-dark: #046c4e;
+      --mx-red: #ef2b2d;
+      --mx-gold: #fbbf24;
+      --mx-cyan: #38bdf8;
+      --bg-dark: #070d19;
+      --card-bg: rgba(17, 27, 48, 0.92);
+      --card-hover: rgba(27, 42, 74, 0.98);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 168, 89, 0.22), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(239, 43, 45, 0.20), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.10), transparent 48%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: calc(92px + var(--safe-bottom));
+    }
+
+    .tricolor-bar {
+      height: 6px;
+      background: linear-gradient(90deg, #00a859 0%, #00a859 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ef2b2d 66.6%, #ef2b2d 100%);
+      box-shadow: 0 2px 14px rgba(251, 191, 36, 0.45);
+      position: sticky;
+      top: 0;
+      z-index: 120;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Hero Header */
+    header {
+      margin: 16px auto 12px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(128deg, rgba(4, 108, 78, 0.88) 0%, rgba(15, 23, 42, 0.96) 52%, rgba(153, 27, 27, 0.88) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .soccer-crest {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: conic-gradient(#00a859 0deg 120deg, #ffffff 120deg 240deg, #ef2b2d 240deg 360deg);
+      border: 3px solid var(--mx-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(1.18rem, 3.6vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #ffffff, #fde047, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-install {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #fde047;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-install:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-refresh {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Quick Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--mx-gold);
+    }
+
+    .stat-card .num {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--mx-gold);
+    }
+
+    .stat-card.live .num {
+      color: #f87171;
+      animation: pulse 1.2s infinite;
+    }
+
+    .stat-card .lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.42; }
+    }
+
+    /* Breaking News Ticker Banner */
+    .news-ticker-bar {
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .ticker-badge {
+      background: var(--mx-gold);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .ticker-text {
+      flex: 1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fef08a;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ticker-more {
+      font-size: 0.76rem;
+      color: #7dd3fc;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Date & Search Controls */
+    .date-ribbon {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .date-buttons {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .date-buttons::-webkit-scrollbar {
+      display: none;
+    }
+
+    .date-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .date-btn.active {
+      background: linear-gradient(135deg, #00a859, #059669);
+      color: #ffffff;
+      border-color: #6ee7b7;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-picker, .search-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(7, 13, 25, 0.9);
+      color: white;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    /* Filter Pills */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.78);
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-pill.active {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      border-color: #fde047;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Section Headers & Cards Grid */
+    .section-banner {
+      margin: 16px 0 12px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(15, 23, 42, 0.88));
+      border-left: 5px solid var(--mx-green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-banner h2 {
+      font-size: 1.04rem;
+      color: #f8fafc;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 420px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Match Card */
+    .match-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 15px 16px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .match-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--mx-gold);
+      background: var(--card-hover);
+    }
+
+    .match-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, #00a859, #fbbf24, #ef2b2d);
+    }
+
+    .match-card.cat-seleccion {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(145deg, rgba(4, 108, 78, 0.35), rgba(17, 27, 48, 0.95));
+    }
+
+    .match-card.cat-internacional {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.32), rgba(17, 27, 48, 0.95));
+    }
+
+    .match-card.is-live {
+      border-color: #ef4444;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.28);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-left: 6px;
+    }
+
+    .cat-chip {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .chip-seleccion { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; border: 1px solid #10b981; }
+    .chip-internacional { background: rgba(56, 189, 248, 0.25); color: #7dd3fc; border: 1px solid #38bdf8; }
+    .chip-ligamx { background: rgba(251, 191, 36, 0.2); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.5); }
+    .chip-legionarios { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.45); }
+
+    .card-headline {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .card-submeta {
+      font-size: 0.77rem;
+      color: #93c5fd;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .status-pre { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .status-in { background: rgba(220, 38, 38, 0.32); color: #fca5a5; border: 1px solid #ef4444; animation: pulse 1s infinite; }
+    .status-post { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+
+    .matchup-box {
+      background: rgba(9, 15, 28, 0.78);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin: 8px 0 10px 6px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      gap: 8px;
+    }
+
+    .team-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .team-logo {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .team-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .team-title.highlight {
+      color: var(--mx-gold);
+      font-weight: 800;
+    }
+
+    .role-tag {
+      font-size: 0.66rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      flex-shrink: 0;
+    }
+
+    .score-num {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .card-footer {
+      padding-left: 6px;
+      font-size: 0.81rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+
+    /* News Cards */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .highlight-card {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: 15px;
+      padding: 14px 16px;
+    }
+
+    .highlight-type {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: var(--mx-gold);
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .highlight-card h4 {
+      font-size: 0.98rem;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .highlight-card p {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      line-height: 1.42;
+    }
+
+    .news-card {
+      display: block;
+      text-decoration: none;
+      background: var(--card-bg);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 15px;
+      padding: 15px 16px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--mx-gold);
+    }
+
+    .news-tag {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .news-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+
+    .news-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tri-alert-box {
+      background: linear-gradient(125deg, rgba(4, 108, 78, 0.38), rgba(15, 23, 42, 0.95));
+      border: 1.5px solid rgba(16, 185, 129, 0.55);
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 16px;
+    }
+
+    .tri-alert-box h3 {
+      font-size: 1rem;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+
+    .tri-alert-box p {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .empty-box {
+      background: rgba(19, 30, 53, 0.72);
+      border: 1px dashed rgba(148, 163, 184, 0.32);
+      border-radius: 15px;
+      padding: 24px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Sticky Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10, 17, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(251, 191, 36, 0.28);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 6px calc(7px + var(--safe-bottom));
+      z-index: 150;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .nav-item .ico {
+      font-size: 1.2rem;
+    }
+
+    .nav-item.active {
+      color: var(--mx-gold);
+      background: rgba(251, 191, 36, 0.12);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 250;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #0f172a;
+      border: 2px solid var(--mx-gold);
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      border: 1px solid #ef4444;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .step-box {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .qr-wrap {
+      text-align: center;
+      margin: 12px 0;
+      padding: 14px;
+      background: white;
+      border-radius: 14px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tricolor-bar"></div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="soccer-crest" onclick="loadAllData()" title="Actualizar marcadores en vivo">⚽</div>
+        <div class="brand-text">
+          <h1>🇲🇽 FÚTBOL MEXICANO 360</h1>
+          <p id="currentDateLabel">Europa • Liga MX • Selección Mexicana • Noticias</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-install" id="btnInstallApp" onclick="openInstallModal()">📲 Bajar a mi Celular</button>
+        <button class="btn-refresh" onclick="loadAllData()">🔄 En Vivo</button>
+      </div>
+    </header>
+
+    <!-- Live Counters -->
+    <div class="stats-grid">
+      <div class="stat-card" onclick="setFilter('all')">
+        <div class="num" id="statTodayCount">-</div>
+        <div class="lbl">Partidos Fecha</div>
+      </div>
+      <div class="stat-card live" onclick="setFilter('all')">
+        <div class="num" id="statLiveCount">0</div>
+        <div class="lbl">🔴 En Vivo</div>
+      </div>
+      <div class="stat-card" onclick="setFilter('ligamx')">
+        <div class="num" id="statLigaMxCount">-</div>
+        <div class="lbl">🦅 Liga MX / Intl</div>
+      </div>
+      <div class="stat-card" onclick="setFilter('noticias')">
+        <div class="num" id="statNewsCount">-</div>
+        <div class="lbl">📰 Noticias Intl</div>
+      </div>
+    </div>
+
+    <!-- Breaking International News Ticker -->
+    <div class="news-ticker-bar" onclick="setFilter('noticias')">
+      <span class="ticker-badge">🌎 NOTICIA INTL</span>
+      <div class="ticker-text" id="newsTickerText">Cargando últimas noticias internacionales de futbolistas mexicanos...</div>
+      <span class="ticker-more">Ver todas ▶</span>
+    </div>
+
+    <!-- Date Selector & Search -->
+    <div class="date-ribbon" id="dateControlsBox">
+      <div class="date-buttons" id="quickDateButtons"></div>
+      <div class="search-row">
+        <input type="date" id="datePicker" class="date-picker" onchange="onPickCustomDate(this.value)" />
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Buscar jugador, club Liga MX, Selección o torneo..." oninput="renderAll()" />
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="filter-tabs">
+      <button class="tab-pill active" data-filter="all" onclick="setFilter('all')">🌟 Todo (Hoy y Próximos)</button>
+      <button class="tab-pill" data-filter="seleccion" onclick="setFilter('seleccion')">🇲🇽 Selección Mexicana</button>
+      <button class="tab-pill" data-filter="internacional" onclick="setFilter('internacional')">🌎 Clubes MX Internacional</button>
+      <button class="tab-pill" data-filter="ligamx" onclick="setFilter('ligamx')">🦅 Liga MX</button>
+      <button class="tab-pill" data-filter="legionarios" onclick="setFilter('legionarios')">🌍 Mexicanos en el Extranjero (23)</button>
+      <button class="tab-pill" data-filter="noticias" onclick="setFilter('noticias')">📰 Noticias Internacionales</button>
+      <button class="tab-pill" data-filter="roster" onclick="setFilter('roster')">📋 Plantilla y Clubes</button>
+    </div>
+
+    <!-- Main Dynamic Content -->
+    <main id="mainContent"></main>
+  </div>
+
+  <!-- Mobile Native-Feel Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-nav="all" onclick="setFilter('all')">
+      <span class="ico">⚽</span>
+      <span>Partidos</span>
+    </button>
+    <button class="nav-item" data-nav="seleccion" onclick="setFilter('seleccion')">
+      <span class="ico">🇲🇽</span>
+      <span>Selección</span>
+    </button>
+    <button class="nav-item" data-nav="internacional" onclick="setFilter('internacional')">
+      <span class="ico">🌎</span>
+      <span>Intl MX</span>
+    </button>
+    <button class="nav-item" data-nav="ligamx" onclick="setFilter('ligamx')">
+      <span class="ico">🦅</span>
+      <span>Liga MX</span>
+    </button>
+    <button class="nav-item" data-nav="noticias" onclick="setFilter('noticias')">
+      <span class="ico">📰</span>
+      <span>Noticias</span>
+    </button>
+  </nav>
+
+  <!-- Match Lineup & Details Modal -->
+  <div class="modal-backdrop" id="matchModal" onclick="if(event.target===this) closeModal('matchModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detalles del Partido</h3>
+        <button class="close-btn" onclick="closeModal('matchModal')">✕</button>
+      </div>
+      <div id="modalBody">Cargando detalles en vivo...</div>
+    </div>
+  </div>
+
+  <!-- Mobile Download / Install App Modal -->
+  <div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeModal('installModal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📲 Instalar App en tu Celular</h3>
+        <button class="close-btn" onclick="closeModal('installModal')">✕</button>
+      </div>
+      <div id="installModalBody" class="install-steps"></div>
+    </div>
+  </div>
+
+  <script>
+    const APP_PUBLIC_URL = 'https://chispippen.github.io/futbol-mexicano-app/';
+    const ESPN_BASE = 'https://site.web.api.espn.com/apis/site/v2/sports/soccer';
+
+    // 23 Tracked Mexican Players Abroad (Europe, MLS, Saudi Arabia)
+    const PLAYERS_ABROAD = [
+      { PlayerName: "Santiago Giménez", TeamName: "FC Porto", TeamId: "437", LeagueSlug: "por.1", LeagueName: "Primeira Liga (Portugal)", Position: "Delantero" },
+      { PlayerName: "Julián Quiñones", TeamName: "Al-Qadsiah", TeamId: "22022", LeagueSlug: "ksa.1", LeagueName: "Saudi Pro League (Arabia Saudita)", Position: "Delantero" },
+      { PlayerName: "Edson Álvarez", TeamName: "West Ham United", TeamId: "371", LeagueSlug: "eng.2", LeagueName: "Championship (Inglaterra)", Position: "Mediocampista" },
+      { PlayerName: "Raúl Jiménez", TeamName: "Wolverhampton Wanderers", TeamId: "380", LeagueSlug: "eng.2", LeagueName: "Championship (Inglaterra)", Position: "Delantero" },
+      { PlayerName: "Johan Vásquez", TeamName: "Genoa", TeamId: "3263", LeagueSlug: "ita.1", LeagueName: "Serie A (Italia)", Position: "Defensa" },
+      { PlayerName: "Julián Araujo", TeamName: "AFC Bournemouth", TeamId: "349", LeagueSlug: "eng.1", LeagueName: "Premier League (Inglaterra)", Position: "Defensa" },
+      { PlayerName: "Obed Vargas", TeamName: "Atlético de Madrid", TeamId: "1068", LeagueSlug: "esp.1", LeagueName: "LaLiga (España)", Position: "Mediocampista" },
+      { PlayerName: "Álvaro Fidalgo", TeamName: "Real Betis", TeamId: "244", LeagueSlug: "esp.1", LeagueName: "LaLiga (España)", Position: "Mediocampista" },
+      { PlayerName: "Álex Padilla", TeamName: "Athletic Club", TeamId: "93", LeagueSlug: "esp.1", LeagueName: "LaLiga (España)", Position: "Portero" },
+      { PlayerName: "Rodrigo Huescas", TeamName: "FC Copenhague", TeamId: "909", LeagueSlug: "den.1", LeagueName: "Superliga (Dinamarca)", Position: "Defensa" },
+      { PlayerName: "Mateo Chávez", TeamName: "AZ Alkmaar", TeamId: "140", LeagueSlug: "ned.1", LeagueName: "Eredivisie (Países Bajos)", Position: "Defensa" },
+      { PlayerName: "Stephano Carrillo", TeamName: "Feyenoord", TeamId: "142", LeagueSlug: "ned.1", LeagueName: "Eredivisie (Países Bajos)", Position: "Delantero" },
+      { PlayerName: "Armando 'Hormiga' González", TeamName: "Olympiacos", TeamId: "435", LeagueSlug: "gre.1", LeagueName: "Superliga (Grecia)", Position: "Delantero" },
+      { PlayerName: "Patricio Salas", TeamName: "FC Famalicão", TeamId: "12698", LeagueSlug: "por.1", LeagueName: "Primeira Liga (Portugal)", Position: "Delantero" },
+      { PlayerName: "César Montes", TeamName: "Lokomotiv Moscú", TeamId: "442", LeagueSlug: "rus.1", LeagueName: "Premier League (Rusia)", Position: "Defensa" },
+      { PlayerName: "Luis Chávez", TeamName: "Dinamo Moscú", TeamId: "596", LeagueSlug: "rus.1", LeagueName: "Premier League (Rusia)", Position: "Mediocampista" },
+      { PlayerName: "Hirving 'Chucky' Lozano", TeamName: "San Diego FC", TeamId: "22529", LeagueSlug: "usa.1", LeagueName: "MLS (Estados Unidos)", Position: "Delantero" },
+      { PlayerName: "Hirving 'Chucky' Lozano (Préstamo 2026)", TeamName: "LA Galaxy", TeamId: "187", LeagueSlug: "usa.1", LeagueName: "MLS (Estados Unidos)", Position: "Delantero" },
+      { PlayerName: "Germán Berterame", TeamName: "Inter Miami CF", TeamId: "20232", LeagueSlug: "usa.1", LeagueName: "MLS (Estados Unidos)", Position: "Delantero" },
+      { PlayerName: "Héctor Herrera", TeamName: "Houston Dynamo FC", TeamId: "6077", LeagueSlug: "usa.1", LeagueName: "MLS (Estados Unidos)", Position: "Mediocampista" },
+      { PlayerName: "Jorge Ruvalcaba", TeamName: "Red Bull New York", TeamId: "190", LeagueSlug: "usa.1", LeagueName: "MLS (Estados Unidos)", Position: "Delantero" },
+      { PlayerName: "Daniel Ríos", TeamName: "CF Montréal", TeamId: "9720", LeagueSlug: "usa.1", LeagueName: "MLS (Estados Unidos)", Position: "Delantero" },
+      { PlayerName: "Jonathan González", TeamName: "San Jose Earthquakes", TeamId: "191", LeagueSlug: "usa.1", LeagueName: "MLS (Estados Unidos)", Position: "Mediocampista" }
+    ];
+
+    // All 19 Liga MX Clubs (for Liga MX + Automatic International Tournament Detection!)
+    const LIGA_MX_CLUBS = {
+      "227": "América",
+      "219": "Chivas Guadalajara",
+      "218": "Cruz Azul",
+      "233": "Pumas UNAM",
+      "232": "Tigres UANL",
+      "220": "Monterrey",
+      "223": "Toluca",
+      "234": "Pachuca",
+      "228": "León",
+      "216": "Atlas",
+      "225": "Santos Laguna",
+      "229": "Necaxa",
+      "15720": "Atlético de San Luis",
+      "10125": "Tijuana",
+      "17851": "FC Juárez",
+      "231": "Puebla",
+      "222": "Querétaro",
+      "226": "Atlante",
+      "19995": "Mazatlán FC"
+    };
+
+    const DOMESTIC_MX_SLUGS = new Set(['mex.1', 'mex.2', 'mex.copa_mx', 'mex.campeon', 'mex.w.1']);
+
+    let selectedDate = new Date();
+    let activeFilter = 'all';
+    let dayMatches = [];
+    let upcomingMatches = [];
+    let newsHighlights = [];
+    let newsArticles = [];
+    let tickerIdx = 0;
+    let deferredInstallPrompt = null;
+    const summaryCache = new Map();
+
+    // Register Service Worker for Mobile Install
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function normStr(s) {
+      return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function isMexicoNationalTeam(team) {
+      if (!team) return false;
+      const id = String(team.id || '');
+      if (id === '203') return true;
+      const abbr = (team.abbreviation || '').toUpperCase();
+      const dn = normStr(team.displayName || team.name || '');
+      if (dn === 'mexico' || dn.startsWith('mexico u') || dn.startsWith('mexico sub') || dn.startsWith('mexico women') || dn.startsWith('mexico femenil') || dn === 'seleccion mexicana') {
+        return true;
+      }
+      if (abbr === 'MEX' && dn.includes('mex')) return true;
+      return false;
+    }
+
+    function toYMD(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}${m}${d}`;
+    }
+
+    function toInputDate(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function buildDateRibbon() {
+      const container = document.getElementById('quickDateButtons');
+      container.innerHTML = '';
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      for (let offset = -1; offset <= 5; offset++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + offset);
+        const btn = document.createElement('button');
+        btn.className = 'date-btn' + (toYMD(d) === toYMD(selectedDate) ? ' active' : '');
+        let label = d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
+        if (offset === -1) label = '◀ Ayer';
+        if (offset === 0) label = '🔥 HOY (' + d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) + ')';
+        if (offset === 1) label = 'Mañana (' + d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric' }) + ')';
+        btn.textContent = label;
+        btn.onclick = () => {
+          selectedDate = d;
+          document.getElementById('datePicker').value = toInputDate(d);
+          if (activeFilter === 'noticias' || activeFilter === 'roster') setFilter('all');
+          buildDateRibbon();
+          loadMatchesOnly();
+        };
+        container.appendChild(btn);
+      }
+      document.getElementById('datePicker').value = toInputDate(selectedDate);
+      const fullStr = selectedDate.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('currentDateLabel').textContent = '📅 ' + fullStr.charAt(0).toUpperCase() + fullStr.slice(1);
+    }
+
+    function onPickCustomDate(val) {
+      if (!val) return;
+      const parts = val.split('-');
+      selectedDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      buildDateRibbon();
+      loadMatchesOnly();
+    }
+
+    function setFilter(filterName) {
+      activeFilter = filterName;
+      document.querySelectorAll('.tab-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === filterName);
+      });
+      document.querySelectorAll('.nav-item').forEach(b => {
+        b.classList.toggle('active', b.dataset.nav === filterName);
+      });
+      document.getElementById('dateControlsBox').style.display =
+        (filterName === 'noticias' || filterName === 'roster') ? 'none' : 'flex';
+      renderAll();
+    }
+
+    async function getEventSummaryMeta(eventId, fallbackSlug, fallbackName) {
+      if (summaryCache.has(eventId)) return summaryCache.get(eventId);
+      try {
+        const resp = await fetch(`${ESPN_BASE}/all/summary?event=${eventId}&lang=es&region=mx`);
+        if (!resp.ok) throw new Error('summary err');
+        const data = await resp.json();
+        const lg = (data.header && data.header.league) || {};
+        const meta = {
+          slug: lg.slug || fallbackSlug || 'all',
+          name: lg.name || fallbackName || 'Torneo Oficial',
+          rosters: data.rosters || []
+        };
+        summaryCache.set(eventId, meta);
+        return meta;
+      } catch {
+        return { slug: fallbackSlug || 'all', name: fallbackName || 'Competición Oficial', rosters: [] };
+      }
+    }
+
+    async function fetchMatchesForDate(dt) {
+      const ymd = toYMD(dt);
+      const [allResp, mxResp] = await Promise.all([
+        fetch(`${ESPN_BASE}/all/scoreboard?dates=${ymd}&limit=900`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })),
+        fetch(`${ESPN_BASE}/mex.1/scoreboard?dates=${ymd}&lang=es&region=mx`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] }))
+      ]);
+
+      const eventMap = new Map();
+      for (const ev of (mxResp.events || [])) {
+        ev._forcedSlug = 'mex.1';
+        ev._forcedLeagueName = 'Liga BBVA MX';
+        eventMap.set(String(ev.id), ev);
+      }
+      for (const ev of (allResp.events || [])) {
+        if (!eventMap.has(String(ev.id))) {
+          eventMap.set(String(ev.id), ev);
+        }
+      }
+
+      const playerTeamMap = {};
+      PLAYERS_ABROAD.forEach(p => {
+        if (!playerTeamMap[p.TeamId]) playerTeamMap[p.TeamId] = [];
+        playerTeamMap[p.TeamId].push(p);
+      });
+
+      const candidateEvents = [];
+      for (const ev of eventMap.values()) {
+        const comp = (ev.competitions && ev.competitions[0]) || null;
+        if (!comp || !comp.competitors || comp.competitors.length < 2) continue;
+        const c0 = comp.competitors[0];
+        const c1 = comp.competitors[1];
+        const t0 = c0.team || {};
+        const t1 = c1.team || {};
+        const id0 = String(t0.id || '');
+        const id1 = String(t1.id || '');
+
+        const hasSeleccion = isMexicoNationalTeam(t0) || isMexicoNationalTeam(t1);
+        const hasMxClub = Boolean(LIGA_MX_CLUBS[id0] || LIGA_MX_CLUBS[id1] || ev._forcedSlug === 'mex.1');
+        const hasAbroad = Boolean(playerTeamMap[id0] || playerTeamMap[id1]);
+
+        if (hasSeleccion || hasMxClub || hasAbroad) {
+          candidateEvents.push(ev);
+        }
+      }
+
+      // Enrich matched candidate events in parallel for exact tournament names (e.g. FIFA Intercontinental Cup vs Liga MX)
+      const enriched = await Promise.all(candidateEvents.map(async ev => {
+        let linkSlug = ev._forcedSlug || '';
+        if (!linkSlug && ev.links) {
+          for (const l of ev.links) {
+            if (l.href && l.href.includes('/league/')) {
+              linkSlug = l.href.split('/league/')[1].split('/')[0];
+              break;
+            }
+          }
+        }
+        const meta = await getEventSummaryMeta(String(ev.id), linkSlug, ev._forcedLeagueName || '');
+        return { ev, meta };
+      }));
+
+      const items = [];
+      for (const { ev, meta } of enriched) {
+        const comp = ev.competitions[0];
+        const c0 = comp.competitors[0];
+        const c1 = comp.competitors[1];
+        const t0 = c0.team || {};
+        const t1 = c1.team || {};
+        const id0 = String(t0.id || '');
+        const id1 = String(t1.id || '');
+
+        const matchDate = new Date(ev.date);
+        const state = (ev.status && ev.status.type && ev.status.type.state) || 'pre';
+        const statusDetail = (ev.status && ev.status.type && ev.status.type.shortDetail) || '';
+        const clock = (ev.status && ev.status.displayClock) || '';
+        const venue = (comp.venue && comp.venue.displayName) || (ev.venue && ev.venue.displayName) || 'Estadio Oficial';
+        const slug = (meta.slug || '').toLowerCase();
+        const compName = meta.name || 'Torneo Oficial';
+        const statusLabel = state === 'in'
+          ? `🔴 EN VIVO ${clock || statusDetail}`
+          : (state === 'post' ? '✅ Finalizado' : '⏳ Programado');
+
+        // 1. Selección Mexicana (any category / tournament)
+        if (isMexicoNationalTeam(t0) || isMexicoNationalTeam(t1)) {
+          const mexSide = isMexicoNationalTeam(t0) ? c0 : c1;
+          const oppSide = isMexicoNationalTeam(t0) ? c1 : c0;
+          items.push({
+            category: 'seleccion',
+            priority: 1,
+            chipText: '🇲🇽 SELECCIÓN MEXICANA',
+            chipClass: 'chip-seleccion',
+            eventId: String(ev.id),
+            leagueSlug: slug || 'fifa.friendly',
+            competitionName: compName,
+            headline: `🇲🇽 ${mexSide.team.displayName || 'Selección Mexicana'}`,
+            submeta: `Competición Oficial • ${compName}`,
+            playerQuery: '',
+            primaryTeam: mexSide.team.displayName || 'México',
+            primaryLogo: mexSide.team.logo || '',
+            primaryScore: mexSide.score || '0',
+            primaryIsHome: mexSide.homeAway === 'home',
+            oppTeam: oppSide.team.displayName || 'Rival',
+            oppLogo: oppSide.team.logo || '',
+            oppScore: oppSide.score || '0',
+            matchDate,
+            state,
+            statusDetail: statusLabel,
+            venue
+          });
+          continue;
+        }
+
+        // 2. Liga MX vs International Club Tournament
+        if (LIGA_MX_CLUBS[id0] || LIGA_MX_CLUBS[id1] || slug === 'mex.1') {
+          const isDomestic = DOMESTIC_MX_SLUGS.has(slug);
+          if (!isDomestic) {
+            // MEXICAN CLUB IN INTERNATIONAL TOURNAMENT!
+            const mxSide = LIGA_MX_CLUBS[id0] ? c0 : c1;
+            const oppSide = LIGA_MX_CLUBS[id0] ? c1 : c0;
+            const mxName = LIGA_MX_CLUBS[String(mxSide.team.id)] || mxSide.team.displayName;
+            items.push({
+              category: 'internacional',
+              priority: 2,
+              chipText: '🌎 CLUB MX EN TORNEO INTERNACIONAL',
+              chipClass: 'chip-internacional',
+              eventId: String(ev.id),
+              leagueSlug: slug || 'all',
+              competitionName: compName,
+              headline: `🇲🇽 ${mxName} en ${compName}`,
+              submeta: `Representante de México • ${compName}`,
+              playerQuery: '',
+              primaryTeam: mxSide.team.displayName || mxName,
+              primaryLogo: mxSide.team.logo || '',
+              primaryScore: mxSide.score || '0',
+              primaryIsHome: mxSide.homeAway === 'home',
+              oppTeam: oppSide.team.displayName || 'Rival Internacional',
+              oppLogo: oppSide.team.logo || '',
+              oppScore: oppSide.score || '0',
+              matchDate,
+              state,
+              statusDetail: statusLabel,
+              venue
+            });
+          } else {
+            // LIGA MX MATCH
+            const homeSide = c0.homeAway === 'home' ? c0 : c1;
+            const awaySide = c0.homeAway === 'home' ? c1 : c0;
+            items.push({
+              category: 'ligamx',
+              priority: 3,
+              chipText: slug === 'mex.w.1' ? '🦅 LIGA MX FEMENIL' : '🦅 LIGA BBVA MX',
+              chipClass: 'chip-ligamx',
+              eventId: String(ev.id),
+              leagueSlug: slug || 'mex.1',
+              competitionName: compName,
+              headline: `${homeSide.team.displayName} vs ${awaySide.team.displayName}`,
+              submeta: compName,
+              playerQuery: '',
+              primaryTeam: homeSide.team.displayName,
+              primaryLogo: homeSide.team.logo || '',
+              primaryScore: homeSide.score || '0',
+              primaryIsHome: true,
+              oppTeam: awaySide.team.displayName,
+              oppLogo: awaySide.team.logo || '',
+              oppScore: awaySide.score || '0',
+              matchDate,
+              state,
+              statusDetail: statusLabel,
+              venue
+            });
+          }
+        }
+
+        // 3. Mexican Players Abroad (Europe, MLS, Saudi Arabia)
+        [c0, c1].forEach((sideComp, idx) => {
+          const oppComp = idx === 0 ? c1 : c0;
+          const tid = String(sideComp.team.id || '');
+          if (!playerTeamMap[tid]) return;
+
+          playerTeamMap[tid].forEach(player => {
+            items.push({
+              category: 'legionarios',
+              priority: 4,
+              chipText: '🌍 MEXICANO EN EL EXTRANJERO',
+              chipClass: 'chip-legionarios',
+              eventId: String(ev.id),
+              leagueSlug: slug || player.LeagueSlug,
+              competitionName: compName || player.LeagueName,
+              headline: `🇲🇽 ${player.PlayerName}`,
+              submeta: `${player.Position} • ${compName || player.LeagueName}`,
+              playerQuery: player.PlayerName,
+              primaryTeam: sideComp.team.displayName || player.TeamName,
+              primaryLogo: sideComp.team.logo || '',
+              primaryScore: sideComp.score || '0',
+              primaryIsHome: sideComp.homeAway === 'home',
+              oppTeam: oppComp.team.displayName,
+              oppLogo: oppComp.team.logo || '',
+              oppScore: oppComp.score || '0',
+              matchDate,
+              state,
+              statusDetail: statusLabel,
+              venue
+            });
+          });
+        });
+      }
+
+      items.sort((a, b) => (a.priority - b.priority) || (a.matchDate - b.matchDate));
+      return items;
+    }
+
+    async function loadNewsData() {
+      const merged = [];
+      // 1. Load automated noticias.json (updated by GitHub Actions from Google News Internacional)
+      try {
+        const r = await fetch('./noticias.json?t=' + Date.now());
+        if (r.ok) {
+          const data = await r.json();
+          newsHighlights = data.highlights || [];
+          if (Array.isArray(data.articles)) merged.push(...data.articles);
+        }
+      } catch {}
+
+      // 2. Also pull live Spanish articles directly from ESPN Web API (CORS='*')
+      const keywords = ['gimenez', 'giménez', 'alvarez', 'álvarez', 'jimenez', 'jiménez', 'quinones', 'quiñones', 'vasquez', 'vásquez', 'lozano', 'huescas', 'mateo chavez', 'mateo chávez', 'araujo', 'obed vargas', 'fidalgo', 'hormiga', 'montes', 'luis chavez', 'padilla', 'carrillo', 'mexicano', 'seleccion mexicana', 'selección mexicana', 'rafa marquez', 'rafa márquez', 'toluca', 'intercontinental'];
+      const leagues = ['mex.1', 'por.1', 'ned.1', 'esp.1', 'eng.1', 'ita.1', 'usa.1', 'uefa.champions'];
+
+      const espnLists = await Promise.all(leagues.map(lg =>
+        fetch(`${ESPN_BASE}/${lg}/news?lang=es&region=mx&limit=15`)
+          .then(r => r.ok ? r.json() : { articles: [] })
+          .catch(() => ({ articles: [] }))
+      ));
+
+      espnLists.forEach((res, idx) => {
+        const lg = leagues[idx];
+        (res.articles || []).forEach(art => {
+          const text = normStr(`${art.headline || ''} ${art.description || ''}`);
+          const isRelevant = keywords.some(k => text.includes(normStr(k)));
+          if (!isRelevant) return;
+          const href = (art.links && art.links.web && art.links.web.href) || 'https://www.espn.com.mx/futbol/';
+          merged.push({
+            title: art.headline,
+            source: 'ESPN Deportes',
+            url: href,
+            publishedAt: art.published || new Date().toISOString(),
+            category: lg === 'mex.1' ? 'seleccion' : 'legionarios',
+            tag: lg === 'mex.1' ? '🇲🇽 Fútbol Mexicano / Tri' : '🌍 ESPN Internacional'
+          });
+        });
+      });
+
+      const seen = new Set();
+      newsArticles = [];
+      for (const a of merged) {
+        const key = normStr(a.title).replace(/[^a-z0-9]/g, '').slice(0, 45);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        newsArticles.push(a);
+      }
+
+      newsArticles.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+      document.getElementById('statNewsCount').textContent = newsArticles.length;
+      updateTickerText();
+    }
+
+    function updateTickerText() {
+      const el = document.getElementById('newsTickerText');
+      if (!el) return;
+      if (newsArticles.length > 0) {
+        const item = newsArticles[tickerIdx % newsArticles.length];
+        el.textContent = `${item.tag}: ${item.title} (${item.source})`;
+      } else if (newsHighlights.length > 0) {
+        const h = newsHighlights[tickerIdx % newsHighlights.length];
+        el.textContent = `${h.player}: ${h.summary}`;
+      }
+    }
+
+    setInterval(() => {
+      tickerIdx++;
+      updateTickerText();
+    }, 4500);
+
+    async function loadMatchesOnly() {
+      document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Consultando partidos en vivo (Mexicanos en Europa, Liga MX, Selección Mexicana y Torneos Internacionales)...</div>`;
+      dayMatches = await fetchMatchesForDate(selectedDate);
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const nextPromises = [];
+      for (let i = 1; i <= 6; i++) {
+        const nd = new Date(today);
+        nd.setDate(today.getDate() + i);
+        nextPromises.push(fetchMatchesForDate(nd));
+      }
+      const nextRes = await Promise.all(nextPromises);
+      upcomingMatches = nextRes.flat();
+
+      const liveCount = dayMatches.filter(m => m.state === 'in').length;
+      const mxAndIntlCount = [...dayMatches, ...upcomingMatches].filter(m => m.category === 'ligamx' || m.category === 'internacional' || m.category === 'seleccion').length;
+
+      document.getElementById('statTodayCount').textContent = dayMatches.length;
+      document.getElementById('statLiveCount').textContent = liveCount;
+      document.getElementById('statLigaMxCount').textContent = mxAndIntlCount;
+
+      renderAll();
+    }
+
+    async function loadAllData() {
+      await Promise.all([loadMatchesOnly(), loadNewsData()]);
+    }
+
+    function matchesFilterAndSearch(m) {
+      if (activeFilter !== 'all' && m.category !== activeFilter) return false;
+      const q = normStr(document.getElementById('searchInput').value);
+      if (q) {
+        const hay = normStr(`${m.headline} ${m.primaryTeam} ${m.oppTeam} ${m.competitionName} ${m.chipText}`);
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    }
+
+    function renderMatchCard(m, showDate) {
+      const timeStr = m.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+      const time24 = m.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const dateStr = m.matchDate.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+      const statusClass = m.state === 'in' ? 'status-in' : (m.state === 'post' ? 'status-post' : 'status-pre');
+      const showScores = (m.state === 'in' || m.state === 'post');
+      const safePlayer = (m.playerQuery || '').replace(/'/g, "\\'");
+      const safeTitle = `${m.primaryTeam} vs ${m.oppTeam}`.replace(/'/g, "\\'");
+
+      return `
+        <div class="match-card cat-${m.category} ${m.state === 'in' ? 'is-live' : ''}" onclick="openMatchModal('${m.eventId}', '${m.leagueSlug}', '${safePlayer}', '${safeTitle}')">
+          <div class="card-top">
+            <div>
+              <span class="cat-chip ${m.chipClass}">${m.chipText}</span>
+              <div class="card-headline">${m.headline}</div>
+              <div class="card-submeta">🏆 ${m.competitionName}</div>
+            </div>
+            <span class="status-pill ${statusClass}">${m.statusDetail}</span>
+          </div>
+
+          <div class="matchup-box">
+            <div class="team-row">
+              <div class="team-info">
+                ${m.primaryLogo ? `<img src="${m.primaryLogo}" class="team-logo" alt="" />` : '🏟️'}
+                <span class="team-title highlight">${m.primaryTeam}</span>
+                <span class="role-tag">${m.primaryIsHome ? 'Local' : 'Visitante'}</span>
+              </div>
+              <span class="score-num">${showScores ? m.primaryScore : ''}</span>
+            </div>
+            <div class="team-row">
+              <div class="team-info">
+                ${m.oppLogo ? `<img src="${m.oppLogo}" class="team-logo" alt="" />` : '⚔️'}
+                <span class="team-title">vs ${m.oppTeam}</span>
+              </div>
+              <span class="score-num">${showScores ? m.oppScore : ''}</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <div class="time-row">
+              <span>🕒 ${showDate ? `${dateStr} • ` : ''}${timeStr} (${time24} hrs)</span>
+              <span style="color:#fde047; font-size:0.74rem;">Alineación ▶</span>
+            </div>
+            <div style="color:#94a3b8; font-size:0.76rem;">📍 ${m.venue}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSeleccionRadarBanner() {
+      return `
+        <div class="tri-alert-box">
+          <h3>🇲🇽 Radar Permanente — Selección Mexicana (Todas las Competiciones)</h3>
+          <p>
+            • <strong>Próximo partido confirmado:</strong> <strong>México vs Guatemala</strong> — <strong>Domingo 31 de enero de 2027</strong> en Texas (Amistoso de preparación fuera de Fecha FIFA con base Liga MX, DT <strong>Rafael Márquez</strong>).<br/>
+            • <strong>Siguiente torneo oficial:</strong> <strong>Concacaf Nations League (Marzo 2027)</strong> rumbo al duelo frente a Estados Unidos.<br/>
+            • <em>En cuanto haya partido de Selección Mayor, Femenil o Sub-20/Sub-17 en el día, aparecerá automáticamente hasta arriba con alerta prioritaria.</em>
+          </p>
+        </div>
+      `;
+    }
+
+    function renderNewsView() {
+      let html = `
+        <div class="section-banner" style="border-left-color:#fbbf24;">
+          <h2>🌟 Reporte Internacional Destacado — Jugadores Mexicanos y Selección</h2>
+        </div>
+        <div class="highlight-grid">
+      `;
+      (newsHighlights || []).forEach(h => {
+        html += `
+          <div class="highlight-card">
+            <span class="highlight-type">${h.type}</span>
+            <h4>🇲🇽 ${h.player}</h4>
+            <p>${h.summary}</p>
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      html += `
+        <div class="section-banner">
+          <h2>📰 Últimas Noticias Internacionales en Tiempo Real (${newsArticles.length})</h2>
+        </div>
+        <div class="cards-grid">
+      `;
+
+      if (newsArticles.length === 0) {
+        html += `<div class="empty-box">Cargando noticias internacionales...</div>`;
+      } else {
+        newsArticles.forEach(a => {
+          const dt = new Date(a.publishedAt);
+          const dateFmt = isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+          html += `
+            <a class="news-card" href="${a.url}" target="_blank" rel="noopener noreferrer">
+              <span class="news-tag">${a.tag || '🌍 Internacional'}</span>
+              <div class="news-title">${a.title}</div>
+              <div class="news-meta">
+                <span>🗞️ ${a.source}</span>
+                <span>${dateFmt} ↗</span>
+              </div>
+            </a>
+          `;
+        });
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function renderRosterView() {
+      let html = `
+        <div class="section-banner">
+          <h2>🌍 Legión Mexicana en el Extranjero (${PLAYERS_ABROAD.length} Registros)</h2>
+        </div>
+        <div class="cards-grid">
+      `;
+      PLAYERS_ABROAD.forEach(p => {
+        html += `
+          <div class="match-card">
+            <div class="card-top">
+              <div>
+                <span class="cat-chip chip-legionarios">${p.Position}</span>
+                <div class="card-headline">🇲🇽 ${p.PlayerName}</div>
+                <div class="card-submeta">🏟️ ${p.TeamName} • ${p.LeagueName}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      const mxClubs = Object.values(LIGA_MX_CLUBS);
+      html += `
+        <div class="section-banner" style="margin-top:24px; border-left-color:#fbbf24;">
+          <h2>🦅 Clubes de Liga MX Monitoreados (Liga Local + Torneos Internacionales: ${mxClubs.length})</h2>
+        </div>
+        <div class="empty-box" style="text-align:left; line-height:1.7;">
+          <strong>Equipos monitoreados automáticamente en Liga MX, Copa Intercontinental, Concacaf Champions Cup, Leagues Cup y Mundial de Clubes:</strong><br/>
+          ${mxClubs.map(c => `• ${c}`).join(' &nbsp; ')}
+        </div>
+      `;
+      return html;
+    }
+
+    function renderAll() {
+      const container = document.getElementById('mainContent');
+
+      if (activeFilter === 'noticias') {
+        container.innerHTML = renderNewsView();
+        return;
+      }
+
+      if (activeFilter === 'roster') {
+        container.innerHTML = renderRosterView();
+        return;
+      }
+
+      let html = '';
+      if (activeFilter === 'seleccion') {
+        html += renderSeleccionRadarBanner();
+      }
+
+      const fDay = dayMatches.filter(matchesFilterAndSearch);
+      const fUpcoming = upcomingMatches.filter(matchesFilterAndSearch);
+
+      html += `
+        <div class="section-banner">
+          <h2>⚽ Partidos en la Fecha Seleccionada (${fDay.length})</h2>
+        </div>
+      `;
+
+      if (fDay.length === 0) {
+        html += `<div class="empty-box">No hay partidos registrados exactamente en esta fecha para el filtro seleccionado. Revisa abajo los partidos confirmados de los próximos 6 días.</div>`;
+      } else {
+        html += `<div class="cards-grid">${fDay.map(m => renderMatchCard(m, false)).join('')}</div>`;
+      }
+
+      html += `
+        <div class="section-banner" style="margin-top: 26px; border-left-color: #fbbf24;">
+          <h2>📅 Próximos 6 Días — Liga MX, Internacionales y Mexicanos (${fUpcoming.length})</h2>
+        </div>
+      `;
+
+      if (fUpcoming.length === 0) {
+        html += `<div class="empty-box">No hay partidos en los próximos 6 días para este filtro.</div>`;
+      } else {
+        html += `<div class="cards-grid">${fUpcoming.map(m => renderMatchCard(m, true)).join('')}</div>`;
+      }
+
+      if (activeFilter === 'all') {
+        html += `<div style="margin-top:24px;">${renderSeleccionRadarBanner()}</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    async function openMatchModal(eventId, leagueSlug, playerName, matchTitle) {
+      const modal = document.getElementById('matchModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      title.textContent = playerName ? `🇲🇽 ${playerName} — ${matchTitle}` : `⚽ ${matchTitle}`;
+      body.innerHTML = `<p style="color:#fde047;">⏳ Consultando alineaciones oficiales en vivo...</p>`;
+      modal.classList.add('open');
+
+      const meta = await getEventSummaryMeta(eventId, leagueSlug, '');
+      const rosters = meta.rosters || [];
+      let playerStatusHtml = '';
+      let teamLineupHtml = '';
+
+      if (playerName) {
+        let playerStatus = 'Alineación aún por confirmarse (se publica ~1 hr antes del inicio)';
+        const lastName = normStr(playerName.replace(/\(.*?\)/g, '')).split(' ').filter(Boolean).slice(-1)[0] || '';
+        for (const r of rosters) {
+          for (const p of (r.roster || [])) {
+            const cand = normStr((p.athlete && p.athlete.displayName) || '');
+            if (lastName && cand.includes(lastName)) {
+              if (p.starter) playerStatus = '✅ TITULAR CONFIRMADO';
+              else if (p.subbedIn) playerStatus = '🔄 ENTRÓ DE CAMBIO';
+              else playerStatus = '🪑 EN LA BANCA (SUPLENTE)';
+            }
+          }
+        }
+        playerStatusHtml = `
+          <div style="background:rgba(16,185,129,0.18); border:1px solid #10b981; padding:12px 14px; border-radius:12px; margin-bottom:12px;">
+            <strong>Estado de ${playerName}:</strong> <span style="color:#fde047; font-weight:800;">${playerStatus}</span>
+          </div>
+        `;
+      }
+
+      for (const r of rosters) {
+        const rTeam = (r.team && r.team.displayName) || '';
+        const list = r.roster || [];
+        if (list.length === 0) continue;
+        const starters = list.filter(x => x.starter).map(x => `${x.jersey ? '#' + x.jersey + ' ' : ''}${x.athlete.displayName}`);
+        const bench = list.filter(x => !x.starter).map(x => `${x.jersey ? '#' + x.jersey + ' ' : ''}${x.athlete.displayName}`);
+
+        teamLineupHtml += `
+          <div style="margin-top:12px; background:rgba(30,41,59,0.68); padding:12px; border-radius:12px;">
+            <h4 style="color:#38bdf8; margin-bottom:6px;">🏟️ ${rTeam}</h4>
+            <p style="font-size:0.83rem; color:#e2e8f0;"><strong>Titulares:</strong> ${starters.join(', ') || 'Por confirmar'}</p>
+            <p style="font-size:0.79rem; color:#94a3b8; margin-top:6px;"><strong>Suplentes:</strong> ${bench.join(', ') || 'Por confirmar'}</p>
+          </div>
+        `;
+      }
+
+      body.innerHTML = playerStatusHtml + (teamLineupHtml || '<p style="color:#cbd5e1;">Las alineaciones oficiales se publican aproximadamente 1 hora antes del partido.</p>');
+    }
+
+    async function triggerNativeInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        closeModal('installModal');
+      }
+    }
+
+    function copyAppLink() {
+      const link = location.protocol.startsWith('http') ? location.href : APP_PUBLIC_URL;
+      navigator.clipboard.writeText(link).then(() => {
+        const btn = document.getElementById('btnCopyUrl');
+        if (btn) btn.textContent = '✅ ¡Link Copiado!';
+      }).catch(() => {});
+    }
+
+    function openInstallModal() {
+      const modal = document.getElementById('installModal');
+      const body = document.getElementById('installModalBody');
+      const targetUrl = location.protocol.startsWith('http') ? location.href : APP_PUBLIC_URL;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+      let directBtnHtml = '';
+      if (deferredInstallPrompt) {
+        directBtnHtml = `
+          <button class="btn-install" style="width:100%; justify-content:center; padding:14px; font-size:1rem;" onclick="triggerNativeInstall()">
+            📲 Instalar Aplicación Ahora (1 Toque)
+          </button>
+        `;
+      }
+
+      body.innerHTML = `
+        ${directBtnHtml}
+        <div class="step-box" style="text-align:center;">
+          <div style="font-weight:800; color:#fde047; margin-bottom:6px;">🔗 Link Directo para tu Celular:</div>
+          <a href="${targetUrl}" target="_blank" style="color:#38bdf8; word-break:break-all; font-weight:700;">${targetUrl}</a>
+          <div style="margin-top:10px;">
+            <button id="btnCopyUrl" class="btn-refresh" onclick="copyAppLink()">📋 Copiar Link</button>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="qr-wrap">
+              <img src="${qrSrc}" width="180" height="180" alt="QR para descargar en celular" />
+            </div>
+            <div style="font-size:0.78rem; color:#94a3b8; margin-top:4px;">Escanea este código QR con la cámara de tu celular</div>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <strong style="color:#6ee7b7;">🤖 En Android (Chrome / Samsung / Edge):</strong><br/>
+          Abre el link en tu celular, toca el botón <strong>"Instalar Aplicación"</strong> o el menú <strong>⋮</strong> (arriba a la derecha) y elige <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.
+        </div>
+
+        <div class="step-box" style="${isIOS ? 'border-color:#fbbf24;' : ''}">
+          <strong style="color:#fde047;">🍎 En iPhone / iPad (Safari):</strong><br/>
+          Abre el link en <strong>Safari</strong>, toca el icono <strong>Compartir ⬆️</strong> en la barra inferior y selecciona <strong>"Agregar a pantalla de inicio" ➕</strong>. ¡Quedará instalada con su icono tricolor como App nativa!
+        </div>
+      `;
+
+      modal.classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    buildDateRibbon();
+    loadAllData();
+    setInterval(loadAllData, 180000);
+  </script>
+</body>
+</html>
