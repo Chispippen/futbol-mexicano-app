@@ -141,6 +141,35 @@
       transform: translateY(-2px);
     }
 
+    .btn-whatsapp {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #4ade80;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(37, 211, 102, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.55);
+    }
+
+    .btn-whatsapp svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
     .btn-refresh {
       padding: 10px 14px;
       border-radius: 12px;
@@ -783,6 +812,10 @@
       </div>
 
       <div class="header-actions">
+        <button class="btn-whatsapp" onclick="shareViaWhatsApp()" title="Compartir aplicación por WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2.01c-5.518 0-9.998 4.48-9.998 9.998 0 1.763.46 3.485 1.333 5.003L2 22l5.122-1.343a9.957 9.957 0 0 0 4.908 1.296h.004c5.517 0 9.997-4.48 9.997-9.998 0-2.671-1.04-5.182-2.928-7.07A9.935 9.935 0 0 0 12.031 2.01zm5.826 14.324c-.246.693-1.431 1.326-1.996 1.41-.513.077-1.163.11-1.878-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.952-4.313-5.102-4.513-.15-.2-1.218-1.621-1.218-3.092 0-1.471.77-2.194 1.044-2.494.274-.3.598-.375.797-.375.2 0 .4.002.574.01.184.009.431-.07.674.515.25.6.848 2.071.923 2.221.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.314.39-.449.525-.15.15-.306.312-.131.612.175.3.777 1.282 1.668 2.077 1.146 1.022 2.112 1.339 2.412 1.489.3.15.474.125.649-.075.175-.2.748-.874.948-1.174.2-.3.399-.25.673-.15.275.1 1.746.824 2.046.974.3.15.499.225.574.35.074.125.074.724-.172 1.417z"/></svg>
+          <span>Compartir por WhatsApp</span>
+        </button>
         <button class="btn-install" id="btnInstallApp" onclick="openInstallModal()">📲 Bajar a mi Celular</button>
         <button class="btn-refresh" onclick="loadAllData()">🔄 En Vivo</button>
       </div>
@@ -1642,17 +1675,23 @@
     }
 
     function copyAppLink() {
-      const link = location.protocol.startsWith('http') ? location.href : APP_PUBLIC_URL;
-      navigator.clipboard.writeText(link).then(() => {
+      navigator.clipboard.writeText(APP_PUBLIC_URL).then(() => {
         const btn = document.getElementById('btnCopyUrl');
         if (btn) btn.textContent = '✅ ¡Link Copiado!';
       }).catch(() => {});
     }
 
+    function shareViaWhatsApp() {
+      const shareUrl = APP_PUBLIC_URL;
+      const text = `🇲🇽⚽ *¡Te comparto la App Fútbol Mexicano 360!*\n\nConsulta en vivo partidos y horarios de:\n• 🌍 Mexicanos en Europa y el extranjero\n• 🦅 Toda la Liga MX\n• 🇲🇽 Selección Mexicana\n• 🌎 Clubes de México en torneos internacionales\n• 📰 Noticias internacionales al momento\n\nÁbrela o bájala a tu celular aquí:\n👉 ${shareUrl}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
     function openInstallModal() {
       const modal = document.getElementById('installModal');
       const body = document.getElementById('installModalBody');
-      const targetUrl = location.protocol.startsWith('http') ? location.href : APP_PUBLIC_URL;
+      const targetUrl = APP_PUBLIC_URL;
       const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 
@@ -1670,8 +1709,9 @@
         <div class="step-box" style="text-align:center;">
           <div style="font-weight:800; color:#fde047; margin-bottom:6px;">🔗 Link Directo para tu Celular:</div>
           <a href="${targetUrl}" target="_blank" style="color:#38bdf8; word-break:break-all; font-weight:700;">${targetUrl}</a>
-          <div style="margin-top:10px;">
+          <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
             <button id="btnCopyUrl" class="btn-refresh" onclick="copyAppLink()">📋 Copiar Link</button>
+            <button class="btn-whatsapp" onclick="shareViaWhatsApp()">💬 Enviar por WhatsApp</button>
           </div>
           <div style="margin-top:12px;">
             <div class="qr-wrap">
