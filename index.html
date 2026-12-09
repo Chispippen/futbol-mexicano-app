@@ -571,6 +571,74 @@
       font-weight: 700;
     }
 
+    /* Post-Match Mexican Player Stats Box */
+    .player-stats-box {
+      margin: 6px 0 10px 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .player-stats-box.played-yes {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.42), rgba(15, 23, 42, 0.95));
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .player-stats-box.played-no {
+      background: rgba(15, 23, 42, 0.78);
+      border-color: rgba(100, 116, 139, 0.35);
+    }
+
+    .ps-header {
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ps-header.yes { color: #6ee7b7; }
+    .ps-header.no { color: #94a3b8; }
+
+    .ps-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .ps-pill {
+      background: rgba(7, 13, 25, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 9px;
+      padding: 6px 6px;
+      text-align: center;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .ps-pill.highlight-goal {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #fbbf24;
+      color: #fde047;
+      font-weight: 900;
+    }
+
+    .ps-pill.highlight-assist {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+      font-weight: 900;
+    }
+
+    .ps-pill.highlight-mins {
+      color: #f8fafc;
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
     /* News Cards */
     .highlight-grid {
       display: grid;
@@ -1033,13 +1101,13 @@
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
-      for (let offset = -1; offset <= 5; offset++) {
+      for (let offset = -3; offset <= 5; offset++) {
         const d = new Date(today);
         d.setDate(today.getDate() + offset);
         const btn = document.createElement('button');
         btn.className = 'date-btn' + (toYMD(d) === toYMD(selectedDate) ? ' active' : '');
         let label = d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' });
-        if (offset === -1) label = '◀ Ayer';
+        if (offset === -1) label = '◀ Ayer (' + d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) + ')';
         if (offset === 0) label = '🔥 HOY (' + d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }) + ')';
         if (offset === 1) label = 'Mañana (' + d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric' }) + ')';
         btn.textContent = label;
@@ -1078,22 +1146,241 @@
       renderAll();
     }
 
-    async function getEventSummaryMeta(eventId, fallbackSlug, fallbackName) {
-      if (summaryCache.has(eventId)) return summaryCache.get(eventId);
+    function parseClockBaseMinute(clockDisplay) {
+      if (!clockDisplay) return 0;
+      const m = String(clockDisplay).trim().match(/^(\d+)/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function namesMatchPlayer(targetName, candidateName) {
+      const cleanTarget = normStr((targetName || '').replace(/\(.*?\)/g, '').replace(/['"]/g, ' '));
+      const cleanCand = normStr((candidateName || '').replace(/['"]/g, ' '));
+      if (!cleanTarget || !cleanCand) return false;
+      if (cleanCand.includes(cleanTarget) || cleanTarget.includes(cleanCand)) return true;
+
+      const tParts = cleanTarget.split(/\s+/).filter(Boolean);
+      const cParts = cleanCand.split(/\s+/).filter(Boolean);
+      if (tParts.length >= 2 && cParts.length >= 2) {
+        const tFirst = tParts[0];
+        const tLast = tParts[tParts.length - 1];
+        if (cleanCand.includes(tLast) && cParts[0].startsWith(tFirst.slice(0, Math.min(3, tFirst.length)))) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function computePlayerMatchStats(meta, playerName, teamId, state, clockStr) {
+      const rosters = (meta && meta.rosters) || [];
+      let anyPopulated = false;
+      for (const r of rosters) {
+        if (r.roster && r.roster.length > 0) {
+          anyPopulated = true;
+          break;
+        }
+      }
+
+      if (!anyPopulated) {
+        return {
+          available: false,
+          preLineupKnown: false,
+          statusBadge: state === 'pre' ? '⏳ Alineación por confirmar' : 'ℹ️ Estadísticas no publicadas en este torneo'
+        };
+      }
+
+      // Determine full regulation / extra-time duration
+      let endMin = 90;
+      const hdrDetail = ((meta && meta.headerDetail) || '').toUpperCase();
+      if (hdrDetail.includes('AET') || hdrDetail.includes('PEN') || hdrDetail.includes('TE') || hdrDetail.includes('PRORROGA')) {
+        endMin = 120;
+      } else {
+        for (const r of rosters) {
+          for (const rp of (r.roster || [])) {
+            for (const pl of (rp.plays || [])) {
+              const bm = parseClockBaseMinute(pl.clock && pl.clock.displayValue);
+              if (bm > 95) endMin = 120;
+            }
+          }
+        }
+      }
+
+      if (state === 'in') {
+        const liveM = parseClockBaseMinute(clockStr);
+        if (liveM > 0) endMin = Math.max(1, liveM);
+      }
+
+      // Look inside the Mexican player's team roster first
+      let targetRoster = rosters.find(r => r.team && String(r.team.id) === String(teamId));
+      let pEntry = null;
+      if (targetRoster && targetRoster.roster) {
+        pEntry = targetRoster.roster.find(p => p.athlete && namesMatchPlayer(playerName, p.athlete.displayName));
+      }
+      if (!pEntry) {
+        for (const r of rosters) {
+          const found = (r.roster || []).find(p => p.athlete && namesMatchPlayer(playerName, p.athlete.displayName));
+          if (found) {
+            pEntry = found;
+            break;
+          }
+        }
+      }
+
+      // Not in matchday squad
+      if (!pEntry) {
+        return {
+          available: true,
+          preLineupKnown: true,
+          didPlay: false,
+          statusBadge: state === 'pre' ? '❌ Fuera de convocatoria' : '❌ No jugó (No convocado)',
+          minutes: 0,
+          goals: 0,
+          assists: 0,
+          goalTimes: [],
+          assistTimes: [],
+          shots: 0,
+          shotsOnTarget: 0,
+          yellowCards: 0,
+          redCards: 0
+        };
+      }
+
+      if (state === 'pre') {
+        return {
+          available: true,
+          preLineupKnown: true,
+          didPlay: Boolean(pEntry.starter),
+          statusBadge: pEntry.starter ? '✅ Titular confirmado' : '🪑 Suplente en la banca',
+          minutes: 0,
+          goals: 0,
+          assists: 0,
+          goalTimes: [],
+          assistTimes: [],
+          shots: 0,
+          shotsOnTarget: 0,
+          yellowCards: 0,
+          redCards: 0
+        };
+      }
+
+      const statsMap = {};
+      for (const st of (pEntry.stats || [])) {
+        if (st && st.name) statsMap[st.name] = Number(st.value || 0);
+      }
+
+      const plays = pEntry.plays || [];
+      const subPlays = [];
+      const goalTimes = [];
+      const assistTimes = [];
+      let redPlay = null;
+
+      for (const pl of plays) {
+        const raw = (pl.clock && pl.clock.displayValue) || '';
+        const min = parseClockBaseMinute(raw);
+        if (pl.substitution) subPlays.push({ raw, min });
+        if (pl.didScore && !pl.ownGoal) goalTimes.push(raw);
+        if (pl.didAssist) assistTimes.push(raw);
+        if (pl.redCard && !redPlay) redPlay = { raw, min };
+      }
+
+      const played = Boolean(pEntry.starter || pEntry.subbedIn || (statsMap.appearances && statsMap.appearances > 0));
+      const goals = Math.max(Number(statsMap.totalGoals || 0), goalTimes.length);
+      const assists = Math.max(Number(statsMap.goalAssists || 0), assistTimes.length);
+      const shots = Number(statsMap.totalShots || 0);
+      const shotsOnTarget = Number(statsMap.shotsOnTarget || 0);
+      const yellowCards = Number(statsMap.yellowCards || 0);
+      const redCards = Math.max(Number(statsMap.redCards || 0), redPlay ? 1 : 0);
+
+      if (!played) {
+        return {
+          available: true,
+          preLineupKnown: true,
+          didPlay: false,
+          statusBadge: state === 'post' ? '🪑 No jugó (Se quedó en la banca)' : '🪑 En la banca (Suplente)',
+          minutes: 0,
+          goals: 0,
+          assists: 0,
+          goalTimes: [],
+          assistTimes: [],
+          shots: 0,
+          shotsOnTarget: 0,
+          yellowCards,
+          redCards
+        };
+      }
+
+      let effectiveEnd = (redPlay && redPlay.min > 0) ? Math.min(endMin, redPlay.min) : endMin;
+      let minutes = 0;
+      let roleDetail = '';
+
+      if (pEntry.starter && !pEntry.subbedOut) {
+        minutes = Math.max(1, effectiveEnd);
+        if (redPlay) {
+          roleDetail = `Sí jugó • Titular (expulsado al ${redPlay.raw})`;
+        } else {
+          roleDetail = state === 'post' ? 'Sí jugó • Titular (Partido completo)' : 'En cancha • Titular';
+        }
+      } else if (pEntry.starter && pEntry.subbedOut) {
+        const outP = subPlays[0];
+        const outMin = (outP && outP.min > 0) ? Math.min(effectiveEnd, outP.min) : Math.min(70, effectiveEnd);
+        minutes = Math.max(1, outMin);
+        roleDetail = `Sí jugó • Titular (salió al ${outP && outP.raw ? outP.raw : outMin + "'"})`;
+      } else if (!pEntry.starter && pEntry.subbedIn && !pEntry.subbedOut) {
+        const inP = subPlays[0];
+        const inMin = (inP && inP.min > 0) ? inP.min : Math.min(65, effectiveEnd);
+        minutes = (inMin === 46 && effectiveEnd === 90) ? 45 : Math.max(1, effectiveEnd - inMin);
+        const prefix = state === 'post' ? 'Sí jugó • Entró al ' : 'En cancha • Entró al ';
+        roleDetail = prefix + (inP && inP.raw ? inP.raw : inMin + "'");
+      } else {
+        const inP = subPlays[0];
+        const outP = subPlays[1];
+        const inMin = (inP && inP.min > 0) ? inP.min : 46;
+        const outMin = (outP && outP.min > 0) ? outP.min : effectiveEnd;
+        minutes = Math.max(1, outMin - inMin);
+        roleDetail = `Sí jugó • Entró al ${inP && inP.raw ? inP.raw : inMin + "'"} y salió al ${outP && outP.raw ? outP.raw : outMin + "'"}`;
+      }
+
+      return {
+        available: true,
+        preLineupKnown: true,
+        didPlay: true,
+        statusBadge: '✅ ' + roleDetail,
+        minutes,
+        goals,
+        assists,
+        goalTimes,
+        assistTimes,
+        shots,
+        shotsOnTarget,
+        yellowCards,
+        redCards
+      };
+    }
+
+    async function getEventSummaryMeta(eventId, fallbackSlug, fallbackName, currentState) {
+      if (summaryCache.has(eventId)) {
+        const cached = summaryCache.get(eventId);
+        if (cached.cachedState === 'post' || (currentState === 'pre' && cached.rosters && cached.rosters.length > 0)) {
+          return cached;
+        }
+      }
       try {
         const resp = await fetch(`${ESPN_BASE}/all/summary?event=${eventId}&lang=es&region=mx`);
         if (!resp.ok) throw new Error('summary err');
         const data = await resp.json();
         const lg = (data.header && data.header.league) || {};
+        const hComp = (data.header && data.header.competitions && data.header.competitions[0]) || {};
+        const hDetail = (hComp.status && hComp.status.type && (hComp.status.type.shortDetail || hComp.status.type.detail)) || '';
         const meta = {
           slug: lg.slug || fallbackSlug || 'all',
           name: lg.name || fallbackName || 'Torneo Oficial',
-          rosters: data.rosters || []
+          rosters: data.rosters || [],
+          headerDetail: hDetail,
+          cachedState: currentState || ''
         };
         summaryCache.set(eventId, meta);
         return meta;
       } catch {
-        return { slug: fallbackSlug || 'all', name: fallbackName || 'Competición Oficial', rosters: [] };
+        return { slug: fallbackSlug || 'all', name: fallbackName || 'Competición Oficial', rosters: [], headerDetail: '', cachedState: '' };
       }
     }
 
@@ -1142,7 +1429,7 @@
         }
       }
 
-      // Enrich matched candidate events in parallel for exact tournament names (e.g. FIFA Intercontinental Cup vs Liga MX)
+      // Enrich matched candidate events in parallel for exact tournament names & player stats
       const enriched = await Promise.all(candidateEvents.map(async ev => {
         let linkSlug = ev._forcedSlug || '';
         if (!linkSlug && ev.links) {
@@ -1153,7 +1440,8 @@
             }
           }
         }
-        const meta = await getEventSummaryMeta(String(ev.id), linkSlug, ev._forcedLeagueName || '');
+        const evState = (ev.status && ev.status.type && ev.status.type.state) || 'pre';
+        const meta = await getEventSummaryMeta(String(ev.id), linkSlug, ev._forcedLeagueName || '', evState);
         return { ev, meta };
       }));
 
@@ -1193,6 +1481,8 @@
             headline: `🇲🇽 ${mexSide.team.displayName || 'Selección Mexicana'}`,
             submeta: `Competición Oficial • ${compName}`,
             playerQuery: '',
+            playerTeamId: '',
+            playerStats: null,
             primaryTeam: mexSide.team.displayName || 'México',
             primaryLogo: mexSide.team.logo || '',
             primaryScore: mexSide.score || '0',
@@ -1202,6 +1492,7 @@
             oppScore: oppSide.score || '0',
             matchDate,
             state,
+            clock,
             statusDetail: statusLabel,
             venue
           });
@@ -1227,6 +1518,8 @@
               headline: `🇲🇽 ${mxName} en ${compName}`,
               submeta: `Representante de México • ${compName}`,
               playerQuery: '',
+              playerTeamId: '',
+              playerStats: null,
               primaryTeam: mxSide.team.displayName || mxName,
               primaryLogo: mxSide.team.logo || '',
               primaryScore: mxSide.score || '0',
@@ -1236,6 +1529,7 @@
               oppScore: oppSide.score || '0',
               matchDate,
               state,
+              clock,
               statusDetail: statusLabel,
               venue
             });
@@ -1254,6 +1548,8 @@
               headline: `${homeSide.team.displayName} vs ${awaySide.team.displayName}`,
               submeta: compName,
               playerQuery: '',
+              playerTeamId: '',
+              playerStats: null,
               primaryTeam: homeSide.team.displayName,
               primaryLogo: homeSide.team.logo || '',
               primaryScore: homeSide.score || '0',
@@ -1263,6 +1559,7 @@
               oppScore: awaySide.score || '0',
               matchDate,
               state,
+              clock,
               statusDetail: statusLabel,
               venue
             });
@@ -1276,6 +1573,7 @@
           if (!playerTeamMap[tid]) return;
 
           playerTeamMap[tid].forEach(player => {
+            const pStats = computePlayerMatchStats(meta, player.PlayerName, tid, state, clock);
             items.push({
               category: 'legionarios',
               priority: 4,
@@ -1287,6 +1585,8 @@
               headline: `🇲🇽 ${player.PlayerName}`,
               submeta: `${player.Position} • ${compName || player.LeagueName}`,
               playerQuery: player.PlayerName,
+              playerTeamId: tid,
+              playerStats: pStats,
               primaryTeam: sideComp.team.displayName || player.TeamName,
               primaryLogo: sideComp.team.logo || '',
               primaryScore: sideComp.score || '0',
@@ -1296,6 +1596,7 @@
               oppScore: oppComp.score || '0',
               matchDate,
               state,
+              clock,
               statusDetail: statusLabel,
               venue
             });
@@ -1378,20 +1679,39 @@
       updateTickerText();
     }, 4500);
 
-    async function loadMatchesOnly() {
-      document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Consultando partidos en vivo (Mexicanos en Europa, Liga MX, Selección Mexicana y Torneos Internacionales)...</div>`;
-      dayMatches = await fetchMatchesForDate(selectedDate);
+    let recentConcludedMatches = [];
 
+    async function loadMatchesOnly() {
+      document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Consultando partidos y estadísticas de jugadores mexicanos en vivo...</div>`;
       const today = new Date();
       today.setHours(0, 0, 0, 0);
+
       const nextPromises = [];
       for (let i = 1; i <= 6; i++) {
         const nd = new Date(today);
         nd.setDate(today.getDate() + i);
         nextPromises.push(fetchMatchesForDate(nd));
       }
-      const nextRes = await Promise.all(nextPromises);
+
+      const pastPromises = [];
+      for (let i = 1; i <= 3; i++) {
+        const pd = new Date(today);
+        pd.setDate(today.getDate() - i);
+        pastPromises.push(fetchMatchesForDate(pd));
+      }
+
+      const [selMatches, nextRes, pastRes] = await Promise.all([
+        fetchMatchesForDate(selectedDate),
+        Promise.all(nextPromises),
+        Promise.all(pastPromises)
+      ]);
+
+      dayMatches = selMatches;
       upcomingMatches = nextRes.flat();
+      recentConcludedMatches = pastRes
+        .flat()
+        .filter(m => m.category === 'legionarios' && m.state === 'post')
+        .sort((a, b) => b.matchDate - a.matchDate);
 
       const liveCount = dayMatches.filter(m => m.state === 'in').length;
       const mxAndIntlCount = [...dayMatches, ...upcomingMatches].filter(m => m.category === 'ligamx' || m.category === 'internacional' || m.category === 'seleccion').length;
@@ -1417,6 +1737,54 @@
       return true;
     }
 
+    function renderPlayerStatsBlock(m) {
+      if (m.category !== 'legionarios' || !m.playerStats) return '';
+      const ps = m.playerStats;
+
+      if (m.state === 'pre') {
+        if (!ps.preLineupKnown) return '';
+        return `
+          <div class="player-stats-box ${ps.didPlay ? 'played-yes' : 'played-no'}">
+            <div class="ps-header ${ps.didPlay ? 'yes' : 'no'}" style="margin-bottom:0;">
+              <span>📋 Alineación oficial: ${ps.statusBadge}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!ps.available) {
+        return `
+          <div class="player-stats-box played-no">
+            <div class="ps-header no" style="margin-bottom:0;">
+              <span>${ps.statusBadge}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const goalText = ps.goals === 1
+        ? `⚽ 1 Gol${ps.goalTimes && ps.goalTimes.length ? ' (' + ps.goalTimes.join(', ') + ')' : ''}`
+        : `⚽ ${ps.goals} Goles${ps.goalTimes && ps.goalTimes.length ? ' (' + ps.goalTimes.join(', ') + ')' : ''}`;
+
+      const assistText = ps.assists === 1
+        ? `🎯 1 Asist.${ps.assistTimes && ps.assistTimes.length ? ' (' + ps.assistTimes.join(', ') + ')' : ''}`
+        : `🎯 ${ps.assists} Asist.${ps.assistTimes && ps.assistTimes.length ? ' (' + ps.assistTimes.join(', ') + ')' : ''}`;
+
+      return `
+        <div class="player-stats-box ${ps.didPlay ? 'played-yes' : 'played-no'}">
+          <div class="ps-header ${ps.didPlay ? 'yes' : 'no'}">
+            <span>${ps.statusBadge}</span>
+            <span style="font-size:0.7rem; opacity:0.85;">${m.state === 'post' ? 'REPORTE FINAL' : 'EN CURSO'}</span>
+          </div>
+          <div class="ps-metrics">
+            <div class="ps-pill ${ps.minutes > 0 ? 'highlight-mins' : ''}">⏱️ ${ps.minutes} min</div>
+            <div class="ps-pill ${ps.goals > 0 ? 'highlight-goal' : ''}">${goalText}</div>
+            <div class="ps-pill ${ps.assists > 0 ? 'highlight-assist' : ''}">${assistText}</div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderMatchCard(m, showDate) {
       const timeStr = m.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
       const time24 = m.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -1425,9 +1793,12 @@
       const showScores = (m.state === 'in' || m.state === 'post');
       const safePlayer = (m.playerQuery || '').replace(/'/g, "\\'");
       const safeTitle = `${m.primaryTeam} vs ${m.oppTeam}`.replace(/'/g, "\\'");
+      const safeTeamId = (m.playerTeamId || '').replace(/'/g, "\\'");
+      const safeState = (m.state || 'pre').replace(/'/g, "\\'");
+      const safeClock = (m.clock || '').replace(/'/g, "\\'");
 
       return `
-        <div class="match-card cat-${m.category} ${m.state === 'in' ? 'is-live' : ''}" onclick="openMatchModal('${m.eventId}', '${m.leagueSlug}', '${safePlayer}', '${safeTitle}')">
+        <div class="match-card cat-${m.category} ${m.state === 'in' ? 'is-live' : ''}" onclick="openMatchModal('${m.eventId}', '${m.leagueSlug}', '${safePlayer}', '${safeTitle}', '${safeTeamId}', '${safeState}', '${safeClock}')">
           <div class="card-top">
             <div>
               <span class="cat-chip ${m.chipClass}">${m.chipText}</span>
@@ -1455,10 +1826,12 @@
             </div>
           </div>
 
+          ${renderPlayerStatsBlock(m)}
+
           <div class="card-footer">
             <div class="time-row">
               <span>🕒 ${showDate ? `${dateStr} • ` : ''}${timeStr} (${time24} hrs)</span>
-              <span style="color:#fde047; font-size:0.74rem;">Alineación ▶</span>
+              <span style="color:#fde047; font-size:0.74rem;">${m.state === 'post' ? 'Estadísticas ▶' : 'Alineación ▶'}</span>
             </div>
             <div style="color:#94a3b8; font-size:0.76rem;">📍 ${m.venue}</div>
           </div>
@@ -1581,6 +1954,9 @@
 
       const fDay = dayMatches.filter(matchesFilterAndSearch);
       const fUpcoming = upcomingMatches.filter(matchesFilterAndSearch);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const isViewingToday = toYMD(selectedDate) === toYMD(today);
 
       html += `
         <div class="section-banner">
@@ -1589,9 +1965,22 @@
       `;
 
       if (fDay.length === 0) {
-        html += `<div class="empty-box">No hay partidos registrados exactamente en esta fecha para el filtro seleccionado. Revisa abajo los partidos confirmados de los próximos 6 días.</div>`;
+        html += `<div class="empty-box">No hay partidos registrados exactamente en esta fecha para el filtro seleccionado. Revisa abajo los partidos recientes o los próximos 6 días.</div>`;
       } else {
         html += `<div class="cards-grid">${fDay.map(m => renderMatchCard(m, false)).join('')}</div>`;
+      }
+
+      // Show Recent Concluded Matches of Mexican Players Abroad (last 3 days) when on HOY + Todos or Legionarios
+      if (isViewingToday && (activeFilter === 'all' || activeFilter === 'legionarios')) {
+        const fRecent = recentConcludedMatches.filter(matchesFilterAndSearch);
+        if (fRecent.length > 0) {
+          html += `
+            <div class="section-banner" style="margin-top: 26px; border-left-color: #a855f7;">
+              <h2>📊 Partidos Recién Concluidos — Reporte de Mexicanos en el Extranjero (${fRecent.length})</h2>
+            </div>
+            <div class="cards-grid">${fRecent.map(m => renderMatchCard(m, true)).join('')}</div>
+          `;
+        }
       }
 
       html += `
@@ -1613,37 +2002,58 @@
       container.innerHTML = html;
     }
 
-    async function openMatchModal(eventId, leagueSlug, playerName, matchTitle) {
+    async function openMatchModal(eventId, leagueSlug, playerName, matchTitle, teamId, state, clockStr) {
       const modal = document.getElementById('matchModal');
       const title = document.getElementById('modalTitle');
       const body = document.getElementById('modalBody');
       title.textContent = playerName ? `🇲🇽 ${playerName} — ${matchTitle}` : `⚽ ${matchTitle}`;
-      body.innerHTML = `<p style="color:#fde047;">⏳ Consultando alineaciones oficiales en vivo...</p>`;
+      body.innerHTML = `<p style="color:#fde047;">⏳ Consultando estadísticas y alineaciones oficiales en vivo...</p>`;
       modal.classList.add('open');
 
-      const meta = await getEventSummaryMeta(eventId, leagueSlug, '');
+      const meta = await getEventSummaryMeta(eventId, leagueSlug, '', state || 'post');
       const rosters = meta.rosters || [];
       let playerStatusHtml = '';
       let teamLineupHtml = '';
 
       if (playerName) {
-        let playerStatus = 'Alineación aún por confirmarse (se publica ~1 hr antes del inicio)';
-        const lastName = normStr(playerName.replace(/\(.*?\)/g, '')).split(' ').filter(Boolean).slice(-1)[0] || '';
-        for (const r of rosters) {
-          for (const p of (r.roster || [])) {
-            const cand = normStr((p.athlete && p.athlete.displayName) || '');
-            if (lastName && cand.includes(lastName)) {
-              if (p.starter) playerStatus = '✅ TITULAR CONFIRMADO';
-              else if (p.subbedIn) playerStatus = '🔄 ENTRÓ DE CAMBIO';
-              else playerStatus = '🪑 EN LA BANCA (SUPLENTE)';
-            }
-          }
+        const ps = computePlayerMatchStats(meta, playerName, teamId || '', state || 'post', clockStr || '');
+        if (state === 'post' || state === 'in') {
+          const gStr = ps.goalTimes && ps.goalTimes.length ? ` (${ps.goalTimes.join(', ')})` : '';
+          const aStr = ps.assistTimes && ps.assistTimes.length ? ` (${ps.assistTimes.join(', ')})` : '';
+          playerStatusHtml = `
+            <div style="background:rgba(16,185,129,0.16); border:1.5px solid ${ps.didPlay ? '#10b981' : '#64748b'}; padding:14px 16px; border-radius:14px; margin-bottom:14px;">
+              <div style="font-weight:800; color:#fde047; font-size:0.98rem; margin-bottom:8px;">
+                📊 Reporte de ${playerName}:
+              </div>
+              <div style="font-weight:800; color:${ps.didPlay ? '#6ee7b7' : '#cbd5e1'}; margin-bottom:10px;">
+                ${ps.statusBadge}
+              </div>
+              ${ps.available ? `
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+                  <div style="background:#070d19; padding:8px; border-radius:10px; border:1px solid rgba(255,255,255,0.12);">
+                    <div style="font-size:1.15rem; font-weight:900; color:#ffffff;">⏱️ ${ps.minutes}'</div>
+                    <div style="font-size:0.72rem; color:#94a3b8;">Minutos Jugados</div>
+                  </div>
+                  <div style="background:#070d19; padding:8px; border-radius:10px; border:1px solid ${ps.goals > 0 ? '#fbbf24' : 'rgba(255,255,255,0.12)'};">
+                    <div style="font-size:1.15rem; font-weight:900; color:${ps.goals > 0 ? '#fde047' : '#ffffff'};">⚽ ${ps.goals}${gStr}</div>
+                    <div style="font-size:0.72rem; color:#94a3b8;">Goles</div>
+                  </div>
+                  <div style="background:#070d19; padding:8px; border-radius:10px; border:1px solid ${ps.assists > 0 ? '#38bdf8' : 'rgba(255,255,255,0.12)'};">
+                    <div style="font-size:1.15rem; font-weight:900; color:${ps.assists > 0 ? '#7dd3fc' : '#ffffff'};">🎯 ${ps.assists}${aStr}</div>
+                    <div style="font-size:0.72rem; color:#94a3b8;">Asistencias</div>
+                  </div>
+                </div>
+                ${ps.didPlay ? `<div style="margin-top:8px; font-size:0.8rem; color:#cbd5e1;">🎯 Tiros totales: <strong>${ps.shots}</strong> (A puerta: <strong>${ps.shotsOnTarget}</strong>) ${ps.yellowCards > 0 ? ' • 🟨 Amarilla' : ''} ${ps.redCards > 0 ? ' • 🟥 Roja' : ''}</div>` : ''}
+              ` : ''}
+            </div>
+          `;
+        } else {
+          playerStatusHtml = `
+            <div style="background:rgba(16,185,129,0.18); border:1px solid #10b981; padding:12px 14px; border-radius:12px; margin-bottom:12px;">
+              <strong>Estado de ${playerName}:</strong> <span style="color:#fde047; font-weight:800;">${ps.statusBadge}</span>
+            </div>
+          `;
         }
-        playerStatusHtml = `
-          <div style="background:rgba(16,185,129,0.18); border:1px solid #10b981; padding:12px 14px; border-radius:12px; margin-bottom:12px;">
-            <strong>Estado de ${playerName}:</strong> <span style="color:#fde047; font-weight:800;">${playerStatus}</span>
-          </div>
-        `;
       }
 
       for (const r of rosters) {
