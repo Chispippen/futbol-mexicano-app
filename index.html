@@ -1214,8 +1214,7 @@
       let pEntry = null;
       if (targetRoster && targetRoster.roster) {
         pEntry = targetRoster.roster.find(p => p.athlete && namesMatchPlayer(playerName, p.athlete.displayName));
-      }
-      if (!pEntry) {
+      } else if (!targetRoster) {
         for (const r of rosters) {
           const found = (r.roster || []).find(p => p.athlete && namesMatchPlayer(playerName, p.athlete.displayName));
           if (found) {
