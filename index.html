@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>🇲🇽 Fútbol Mexicano 360 — Europa, Liga MX, Selección y Noticias</title>
-  <meta name="description" content="Monitor en vivo de Mexicanos en Europa y el Extranjero, Liga MX, Selección Mexicana, Clubes Mexicanos en Torneos Internacionales y Noticias." />
+  <title>🇲🇽 Mexicanos en Europa & Fútbol MX 360 + NFL, NBA, MLB, NHL y F1</title>
+  <meta name="description" content="Los Mexicanos en Europa ante todo, Liga MX, Selección Mexicana y Noticias, además de todos los partidos en vivo de NFL, NBA, MLB, NHL y Fórmula 1." />
   <meta name="theme-color" content="#046c4e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -751,43 +751,342 @@
       font-size: 0.9rem;
     }
 
-    /* Mobile Sticky Bottom Navigation */
+    /* Mobile & Desktop Sticky Multi-Sport Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(10, 17, 32, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(251, 191, 36, 0.28);
-      display: flex;
-      justify-content: space-around;
-      padding: 7px 6px calc(7px + var(--safe-bottom));
-      z-index: 150;
+      background: rgba(8, 14, 27, 0.97);
+      backdrop-filter: blur(14px);
+      border-top: 1.5px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+      padding: 6px 8px calc(7px + var(--safe-bottom));
+      z-index: 160;
+    }
+
+    .bottom-nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .nav-item {
-      background: none;
-      border: none;
-      color: #94a3b8;
+      background: rgba(22, 33, 56, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
-      font-size: 0.69rem;
-      font-weight: 700;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
       cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 10px;
+      padding: 5px 3px;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .nav-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #ffffff;
     }
 
     .nav-item .ico {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
+      line-height: 1.1;
+    }
+
+    .nav-item.nav-primary-mx {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(145deg, rgba(4, 108, 78, 0.36), rgba(15, 23, 42, 0.92));
+    }
+
+    .nav-item.nav-primary-mx::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #00a859 0%, #00a859 33.3%, #ffffff 33.3%, #ffffff 66.6%, #ef2b2d 66.6%, #ef2b2d 100%);
     }
 
     .nav-item.active {
-      color: var(--mx-gold);
-      background: rgba(251, 191, 36, 0.12);
+      color: #fde047;
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.24), rgba(16, 185, 129, 0.22));
+      border-color: var(--mx-gold);
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.28);
+    }
+
+    .nav-item[data-sport="nfl"].active {
+      color: #93c5fd;
+      border-color: #60a5fa;
+      background: linear-gradient(145deg, rgba(30, 64, 175, 0.45), rgba(185, 28, 28, 0.28));
+      box-shadow: 0 0 16px rgba(96, 165, 250, 0.32);
+    }
+
+    .nav-item[data-sport="nba"].active {
+      color: #fdba74;
+      border-color: #fb923c;
+      background: linear-gradient(145deg, rgba(194, 65, 12, 0.42), rgba(30, 58, 138, 0.32));
+      box-shadow: 0 0 16px rgba(251, 146, 60, 0.32);
+    }
+
+    .nav-item[data-sport="mlb"].active {
+      color: #7dd3fc;
+      border-color: #38bdf8;
+      background: linear-gradient(145deg, rgba(3, 105, 161, 0.45), rgba(185, 28, 28, 0.25));
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.32);
+    }
+
+    .nav-item[data-sport="nhl"].active {
+      color: #e0f2fe;
+      border-color: #7dd3fc;
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.45), rgba(30, 41, 59, 0.9));
+      box-shadow: 0 0 16px rgba(125, 211, 252, 0.3);
+    }
+
+    .nav-item[data-sport="f1"].active {
+      color: #fecaca;
+      border-color: #ef4444;
+      background: linear-gradient(145deg, rgba(185, 28, 28, 0.48), rgba(15, 23, 42, 0.92));
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
+    }
+
+    /* Priority Return Banner ("Los Mexicanos en Europa ante todo") */
+    .priority-mx-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(95deg, rgba(4, 108, 78, 0.85), rgba(15, 23, 42, 0.95), rgba(153, 27, 27, 0.78));
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease;
+    }
+
+    .priority-mx-banner:hover {
+      transform: translateY(-1px);
+    }
+
+    .priority-mx-banner .pmx-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fef08a;
+    }
+
+    .priority-mx-banner .pmx-btn {
+      background: var(--mx-gold);
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Pro Sports Cards & Controls */
+    .sport-hero-strip {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .week-ribbon {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .week-ribbon::-webkit-scrollbar {
+      display: none;
+    }
+
+    .week-pill {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .week-pill.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 3px 12px rgba(37, 99, 235, 0.38);
+    }
+
+    .week-pill.f1-active {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #ffffff;
+      border-color: #fca5a5;
+      box-shadow: 0 3px 12px rgba(220, 38, 38, 0.38);
+    }
+
+    .match-card.cat-nfl::before { background: linear-gradient(180deg, #1d4ed8, #ffffff, #dc2626); }
+    .match-card.cat-nba::before { background: linear-gradient(180deg, #ea580c, #fb923c, #1d4ed8); }
+    .match-card.cat-mlb::before { background: linear-gradient(180deg, #0284c7, #ffffff, #dc2626); }
+    .match-card.cat-nhl::before { background: linear-gradient(180deg, #0891b2, #bae6fd, #334155); }
+    .match-card.cat-f1::before { background: linear-gradient(180deg, #ef4444, #ffffff, #111827); }
+    .match-card.cat-f1-mx {
+      border-color: rgba(16, 185, 129, 0.72);
+      background: linear-gradient(145deg, rgba(4, 108, 78, 0.36), rgba(17, 27, 48, 0.96));
+    }
+
+    .chip-nfl { background: rgba(37, 99, 235, 0.24); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.5); }
+    .chip-nba { background: rgba(234, 88, 12, 0.24); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.5); }
+    .chip-mlb { background: rgba(2, 132, 199, 0.24); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.5); }
+    .chip-nhl { background: rgba(8, 145, 178, 0.24); color: #a5f3fc; border: 1px solid rgba(103, 232, 249, 0.45); }
+    .chip-f1 { background: rgba(220, 38, 38, 0.25); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.55); }
+
+    .team-record {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .linescore-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+      margin: 6px 0 8px 6px;
+      background: rgba(7, 13, 25, 0.75);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .linescore-table th, .linescore-table td {
+      padding: 4px 6px;
+      text-align: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .linescore-table th {
+      color: #94a3b8;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .linescore-table td.ls-team {
+      text-align: left;
+      font-weight: 800;
+      color: #e2e8f0;
+      padding-left: 8px;
+    }
+
+    .linescore-table td.ls-total {
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .leader-box {
+      margin: 4px 0 8px 6px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      line-height: 1.38;
+    }
+
+    .f1-podium-list {
+      margin: 8px 0 10px 6px;
+      background: rgba(9, 15, 28, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+    }
+
+    .f1-driver-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .f1-driver-row.is-checo {
+      background: linear-gradient(90deg, rgba(0, 168, 89, 0.25), rgba(251, 191, 36, 0.16));
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      border-radius: 8px;
+      padding: 4px 8px;
+      color: #fde047;
+      font-weight: 800;
+    }
+
+    .standings-wrap {
+      background: var(--card-bg);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      overflow-x: auto;
+      margin-bottom: 18px;
+    }
+
+    .standings-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .standings-tbl th, .standings-tbl td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .standings-tbl th {
+      background: rgba(9, 15, 28, 0.92);
+      color: #fde047;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .standings-tbl tr.checo-tr {
+      background: linear-gradient(90deg, rgba(0, 168, 89, 0.28), rgba(251, 191, 36, 0.14));
+      font-weight: 800;
+    }
+
+    @media (max-width: 400px) {
+      .nav-item {
+        font-size: 0.62rem;
+        padding: 5px 2px;
+      }
+      .nav-item .ico {
+        font-size: 1.06rem;
+      }
     }
 
     /* Modals */
@@ -872,10 +1171,10 @@
   <div class="container">
     <header>
       <div class="brand">
-        <div class="soccer-crest" onclick="loadAllData()" title="Actualizar marcadores en vivo">⚽</div>
+        <div class="soccer-crest" id="headerCrestIcon" onclick="switchSport('futbol')" title="Ir a Los Mexicanos en Europa (Principal)">⚽</div>
         <div class="brand-text">
-          <h1>🇲🇽 FÚTBOL MEXICANO 360</h1>
-          <p id="currentDateLabel">Europa • Liga MX • Selección Mexicana • Noticias</p>
+          <h1 id="headerBrandTitle">🇲🇽 MEXICANOS EN EUROPA • FÚTBOL 360</h1>
+          <p id="currentDateLabel">Mexicanos en Europa • Liga MX • Selección • Noticias</p>
         </div>
       </div>
 
@@ -885,53 +1184,67 @@
           <span>Compartir por WhatsApp</span>
         </button>
         <button class="btn-install" id="btnInstallApp" onclick="openInstallModal()">📲 Bajar a mi Celular</button>
-        <button class="btn-refresh" onclick="loadAllData()">🔄 En Vivo</button>
+        <button class="btn-refresh" onclick="refreshCurrentSport()">🔄 En Vivo</button>
       </div>
     </header>
 
-    <!-- Live Counters -->
-    <div class="stats-grid">
-      <div class="stat-card" onclick="setFilter('all')">
-        <div class="num" id="statTodayCount">-</div>
-        <div class="lbl">Partidos Fecha</div>
+    <!-- Always-accessible priority banner when viewing another sport -->
+    <div class="priority-mx-banner" id="returnToMexicanosBar" onclick="switchSport('futbol')">
+      <div class="pmx-left">
+        <span>🇲🇽⚽</span>
+        <span>Los Mexicanos en Europa ante todo • Volver a Mexicanos en el Extranjero, Liga MX y Selección</span>
       </div>
-      <div class="stat-card live" onclick="setFilter('all')">
-        <div class="num" id="statLiveCount">0</div>
-        <div class="lbl">🔴 En Vivo</div>
+      <span class="pmx-btn">◀ Ir a Mexicanos</span>
+    </div>
+
+    <div id="futbolTopStatsAndTicker">
+      <!-- Live Counters -->
+      <div class="stats-grid">
+        <div class="stat-card" onclick="setFilter('all')">
+          <div class="num" id="statTodayCount">-</div>
+          <div class="lbl">Partidos Fecha</div>
+        </div>
+        <div class="stat-card live" onclick="setFilter('all')">
+          <div class="num" id="statLiveCount">0</div>
+          <div class="lbl">🔴 En Vivo</div>
+        </div>
+        <div class="stat-card" onclick="setFilter('legionarios')">
+          <div class="num" id="statLigaMxCount">-</div>
+          <div class="lbl">🌍 Europa / MX</div>
+        </div>
+        <div class="stat-card" onclick="setFilter('noticias')">
+          <div class="num" id="statNewsCount">-</div>
+          <div class="lbl">📰 Noticias Intl</div>
+        </div>
       </div>
-      <div class="stat-card" onclick="setFilter('ligamx')">
-        <div class="num" id="statLigaMxCount">-</div>
-        <div class="lbl">🦅 Liga MX / Intl</div>
-      </div>
-      <div class="stat-card" onclick="setFilter('noticias')">
-        <div class="num" id="statNewsCount">-</div>
-        <div class="lbl">📰 Noticias Intl</div>
+
+      <!-- Breaking International News Ticker -->
+      <div class="news-ticker-bar" onclick="setFilter('noticias')">
+        <span class="ticker-badge">🌎 NOTICIA INTL</span>
+        <div class="ticker-text" id="newsTickerText">Cargando últimas noticias internacionales de futbolistas mexicanos...</div>
+        <span class="ticker-more">Ver todas ▶</span>
       </div>
     </div>
 
-    <!-- Breaking International News Ticker -->
-    <div class="news-ticker-bar" onclick="setFilter('noticias')">
-      <span class="ticker-badge">🌎 NOTICIA INTL</span>
-      <div class="ticker-text" id="newsTickerText">Cargando últimas noticias internacionales de futbolistas mexicanos...</div>
-      <span class="ticker-more">Ver todas ▶</span>
-    </div>
+    <!-- Dynamic Controls for NFL / NBA / MLB / NHL / F1 -->
+    <div id="proSportTopControls" style="display:none;"></div>
 
     <!-- Date Selector & Search -->
     <div class="date-ribbon" id="dateControlsBox">
       <div class="date-buttons" id="quickDateButtons"></div>
       <div class="search-row">
         <input type="date" id="datePicker" class="date-picker" onchange="onPickCustomDate(this.value)" />
-        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Buscar jugador, club Liga MX, Selección o torneo..." oninput="renderAll()" />
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Buscar jugador mexicano, club, equipo o torneo..." oninput="onSearchInputChanged()" />
       </div>
     </div>
 
-    <!-- Category Filter Pills -->
-    <div class="filter-tabs">
-      <button class="tab-pill active" data-filter="all" onclick="setFilter('all')">🌟 Todo (Hoy y Próximos)</button>
+    <!-- Category Filter Pills (Fútbol Mexicano 360 — Mexicanos en Europa ante todo) -->
+    <div class="filter-tabs" id="futbolFilterTabs">
+      <button class="tab-pill active" data-filter="all" onclick="setFilter('all')">🌟 Todo (Mexicanos en Europa + Fútbol MX)</button>
+      <button class="tab-pill" data-filter="legionarios" onclick="setFilter('legionarios')">🌍 Mexicanos en Europa y Extranjero (23)</button>
       <button class="tab-pill" data-filter="seleccion" onclick="setFilter('seleccion')">🇲🇽 Selección Mexicana</button>
       <button class="tab-pill" data-filter="internacional" onclick="setFilter('internacional')">🌎 Clubes MX Internacional</button>
       <button class="tab-pill" data-filter="ligamx" onclick="setFilter('ligamx')">🦅 Liga MX</button>
-      <button class="tab-pill" data-filter="legionarios" onclick="setFilter('legionarios')">🌍 Mexicanos en el Extranjero (23)</button>
       <button class="tab-pill" data-filter="noticias" onclick="setFilter('noticias')">📰 Noticias Internacionales</button>
       <button class="tab-pill" data-filter="roster" onclick="setFilter('roster')">📋 Plantilla y Clubes</button>
     </div>
@@ -940,28 +1253,34 @@
     <main id="mainContent"></main>
   </div>
 
-  <!-- Mobile Native-Feel Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-nav="all" onclick="setFilter('all')">
-      <span class="ico">⚽</span>
-      <span>Partidos</span>
-    </button>
-    <button class="nav-item" data-nav="seleccion" onclick="setFilter('seleccion')">
-      <span class="ico">🇲🇽</span>
-      <span>Selección</span>
-    </button>
-    <button class="nav-item" data-nav="internacional" onclick="setFilter('internacional')">
-      <span class="ico">🌎</span>
-      <span>Intl MX</span>
-    </button>
-    <button class="nav-item" data-nav="ligamx" onclick="setFilter('ligamx')">
-      <span class="ico">🦅</span>
-      <span>Liga MX</span>
-    </button>
-    <button class="nav-item" data-nav="noticias" onclick="setFilter('noticias')">
-      <span class="ico">📰</span>
-      <span>Noticias</span>
-    </button>
+  <!-- Bottom Multi-Sport Bar: Mexicanos en Europa (#1 Principal) + NFL + NBA + MLB + NHL + F1 -->
+  <nav class="bottom-nav" aria-label="Navegación de Deportes">
+    <div class="bottom-nav-inner">
+      <button class="nav-item nav-primary-mx active" data-sport="futbol" onclick="switchSport('futbol')" title="Mexicanos en Europa, Liga MX y Selección Mexicana">
+        <span class="ico">🇲🇽⚽</span>
+        <span>Mexicanos</span>
+      </button>
+      <button class="nav-item" data-sport="nfl" onclick="switchSport('nfl')" title="Todos los partidos de la NFL">
+        <span class="ico">🏈</span>
+        <span>NFL</span>
+      </button>
+      <button class="nav-item" data-sport="nba" onclick="switchSport('nba')" title="Todos los partidos de la NBA">
+        <span class="ico">🏀</span>
+        <span>NBA</span>
+      </button>
+      <button class="nav-item" data-sport="mlb" onclick="switchSport('mlb')" title="Major League Baseball (MLB)">
+        <span class="ico">⚾</span>
+        <span>MLB</span>
+      </button>
+      <button class="nav-item" data-sport="nhl" onclick="switchSport('nhl')" title="Todos los partidos de la NHL">
+        <span class="ico">🏒</span>
+        <span>NHL</span>
+      </button>
+      <button class="nav-item" data-sport="f1" onclick="switchSport('f1')" title="Fórmula 1 — Calendario, Resultados y Campeonatos">
+        <span class="ico">🏎️</span>
+        <span>F1</span>
+      </button>
+    </div>
   </nav>
 
   <!-- Match Lineup & Details Modal -->
@@ -989,6 +1308,8 @@
   <script>
     const APP_PUBLIC_URL = 'https://chispippen.github.io/futbol-mexicano-app/';
     const ESPN_BASE = 'https://site.web.api.espn.com/apis/site/v2/sports/soccer';
+    const ESPN_SPORTS_BASE = 'https://site.web.api.espn.com/apis/site/v2/sports';
+    const ESPN_V2_BASE = 'https://site.web.api.espn.com/apis/v2/sports';
 
     // 23 Tracked Mexican Players Abroad (Europe, MLS, Saudi Arabia)
     const PLAYERS_ABROAD = [
@@ -1043,6 +1364,7 @@
     const DOMESTIC_MX_SLUGS = new Set(['mex.1', 'mex.2', 'mex.copa_mx', 'mex.campeon', 'mex.w.1']);
 
     let selectedDate = new Date();
+    let activeSport = 'futbol'; // 'futbol' (Mexicanos en Europa ante todo!), 'nfl', 'nba', 'mlb', 'nhl', 'f1'
     let activeFilter = 'all';
     let dayMatches = [];
     let upcomingMatches = [];
@@ -1051,6 +1373,45 @@
     let tickerIdx = 0;
     let deferredInstallPrompt = null;
     const summaryCache = new Map();
+
+    // Multi-sport state caches
+    const nflState = {
+      loaded: false,
+      seasonYear: new Date().getFullYear(),
+      currentSeasonType: '2',
+      currentWeek: '1',
+      selectedSeasonType: '',
+      selectedWeek: '',
+      onlyToday: false,
+      searchQuery: '',
+      calendar: [],
+      events: []
+    };
+
+    const dailyProState = {
+      nba: { dayEvents: [], upcomingEvents: [], loadedYmd: '' },
+      nhl: { dayEvents: [], upcomingEvents: [], loadedYmd: '' }
+    };
+
+    const mlbState = {
+      subTab: 'games', // 'games' | 'standings' | 'news'
+      dayEvents: [],
+      nextSlateEvents: [],
+      nextSlateDateStr: '',
+      standingsChildren: [],
+      newsArticles: [],
+      loadedYmd: ''
+    };
+
+    const f1State = {
+      loaded: false,
+      subTab: '2027', // '2027' | '2026' | 'drivers' | 'constructors'
+      searchQuery: '',
+      events2026: [],
+      events2027: [],
+      driversStandings: [],
+      constructorsStandings: []
+    };
 
     // Register Service Worker for Mobile Install
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -1114,15 +1475,46 @@
         btn.onclick = () => {
           selectedDate = d;
           document.getElementById('datePicker').value = toInputDate(d);
-          if (activeFilter === 'noticias' || activeFilter === 'roster') setFilter('all');
+          if (activeSport === 'futbol' && (activeFilter === 'noticias' || activeFilter === 'roster')) {
+            setFilter('all');
+          }
           buildDateRibbon();
-          loadMatchesOnly();
+          reloadDateBoundSport();
         };
         container.appendChild(btn);
       }
       document.getElementById('datePicker').value = toInputDate(selectedDate);
+      updateHeaderSubtitle();
+    }
+
+    function updateHeaderSubtitle() {
+      const lbl = document.getElementById('currentDateLabel');
+      if (!lbl) return;
       const fullStr = selectedDate.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      document.getElementById('currentDateLabel').textContent = '📅 ' + fullStr.charAt(0).toUpperCase() + fullStr.slice(1);
+      const dateCap = fullStr.charAt(0).toUpperCase() + fullStr.slice(1);
+      if (activeSport === 'futbol') {
+        lbl.textContent = `🌍 Mexicanos en Europa ante todo • 📅 ${dateCap}`;
+      } else if (activeSport === 'nfl') {
+        lbl.textContent = `🏈 Todos los Partidos de la NFL • Temporada, Semanas y Playoffs`;
+      } else if (activeSport === 'nba') {
+        lbl.textContent = `🏀 NBA en Vivo • 📅 ${dateCap}`;
+      } else if (activeSport === 'mlb') {
+        lbl.textContent = `⚾ Major League Baseball (MLB) • 📅 ${dateCap}`;
+      } else if (activeSport === 'nhl') {
+        lbl.textContent = `🏒 NHL Hockey sobre Hielo • 📅 ${dateCap}`;
+      } else if (activeSport === 'f1') {
+        lbl.textContent = `🏎️ Fórmula 1 • Calendario, Resultados y 🇲🇽 Checo Pérez`;
+      }
+    }
+
+    function reloadDateBoundSport() {
+      if (activeSport === 'futbol') {
+        loadMatchesOnly();
+      } else if (activeSport === 'nba' || activeSport === 'nhl') {
+        loadDailyLeagueData(activeSport, true);
+      } else if (activeSport === 'mlb') {
+        loadMlbData(true);
+      }
     }
 
     function onPickCustomDate(val) {
@@ -1130,16 +1522,23 @@
       const parts = val.split('-');
       selectedDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
       buildDateRibbon();
-      loadMatchesOnly();
+      reloadDateBoundSport();
+    }
+
+    function onSearchInputChanged() {
+      if (activeSport === 'futbol') renderAll();
+      else if (activeSport === 'nba' || activeSport === 'nhl') renderDailyLeagueView(activeSport);
+      else if (activeSport === 'mlb') renderMlbView();
     }
 
     function setFilter(filterName) {
+      if (activeSport !== 'futbol') {
+        switchSport('futbol', filterName);
+        return;
+      }
       activeFilter = filterName;
-      document.querySelectorAll('.tab-pill').forEach(b => {
+      document.querySelectorAll('#futbolFilterTabs .tab-pill').forEach(b => {
         b.classList.toggle('active', b.dataset.filter === filterName);
-      });
-      document.querySelectorAll('.nav-item').forEach(b => {
-        b.classList.toggle('active', b.dataset.nav === filterName);
       });
       document.getElementById('dateControlsBox').style.display =
         (filterName === 'noticias' || filterName === 'roster') ? 'none' : 'flex';
@@ -1575,8 +1974,8 @@
             const pStats = computePlayerMatchStats(meta, player.PlayerName, tid, state, clock);
             items.push({
               category: 'legionarios',
-              priority: 4,
-              chipText: '🌍 MEXICANO EN EL EXTRANJERO',
+              priority: 1,
+              chipText: '🌍 MEXICANO EN EUROPA / EXTRANJERO',
               chipClass: 'chip-legionarios',
               eventId: String(ev.id),
               leagueSlug: slug || player.LeagueSlug,
@@ -1681,7 +2080,9 @@
     let recentConcludedMatches = [];
 
     async function loadMatchesOnly() {
-      document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Consultando partidos y estadísticas de jugadores mexicanos en vivo...</div>`;
+      if (activeSport === 'futbol') {
+        document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Consultando partidos y estadísticas de Mexicanos en Europa, Liga MX y Selección en vivo...</div>`;
+      }
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
@@ -1713,17 +2114,33 @@
         .sort((a, b) => b.matchDate - a.matchDate);
 
       const liveCount = dayMatches.filter(m => m.state === 'in').length;
-      const mxAndIntlCount = [...dayMatches, ...upcomingMatches].filter(m => m.category === 'ligamx' || m.category === 'internacional' || m.category === 'seleccion').length;
+      const abroadAndMxCount = [...dayMatches, ...upcomingMatches].filter(m => m.category === 'legionarios' || m.category === 'ligamx' || m.category === 'internacional' || m.category === 'seleccion').length;
 
       document.getElementById('statTodayCount').textContent = dayMatches.length;
       document.getElementById('statLiveCount').textContent = liveCount;
-      document.getElementById('statLigaMxCount').textContent = mxAndIntlCount;
+      document.getElementById('statLigaMxCount').textContent = abroadAndMxCount;
 
-      renderAll();
+      if (activeSport === 'futbol') {
+        renderAll();
+      }
     }
 
     async function loadAllData() {
       await Promise.all([loadMatchesOnly(), loadNewsData()]);
+    }
+
+    async function refreshCurrentSport() {
+      if (activeSport === 'futbol') {
+        await loadAllData();
+      } else if (activeSport === 'nfl') {
+        await loadNflData(nflState.selectedSeasonType, nflState.selectedWeek, true);
+      } else if (activeSport === 'nba' || activeSport === 'nhl') {
+        await loadDailyLeagueData(activeSport, true);
+      } else if (activeSport === 'mlb') {
+        await loadMlbData(true);
+      } else if (activeSport === 'f1') {
+        await loadF1Data(true);
+      }
     }
 
     function matchesFilterAndSearch(m) {
@@ -2092,9 +2509,1312 @@
 
     function shareViaWhatsApp() {
       const shareUrl = APP_PUBLIC_URL;
-      const text = `🇲🇽⚽ *¡Te comparto la App Fútbol Mexicano 360!*\n\nConsulta en vivo partidos y horarios de:\n• 🌍 Mexicanos en Europa y el extranjero\n• 🦅 Toda la Liga MX\n• 🇲🇽 Selección Mexicana\n• 🌎 Clubes de México en torneos internacionales\n• 📰 Noticias internacionales al momento\n\nÁbrela o bájala a tu celular aquí:\n👉 ${shareUrl}`;
+      const text = `🇲🇽⚽ *¡Te comparto la App Mexicanos en Europa & Deportes 360!*\n\nConsulta en vivo horarios, marcadores y estadísticas de:\n• 🌍 *Los Mexicanos en Europa y el extranjero (ante todo)*\n• 🦅 Toda la Liga MX y Selección Mexicana\n• 🏈 Todos los partidos de la NFL\n• 🏀 NBA • ⚾ MLB • 🏒 NHL • 🏎️ Fórmula 1\n\nÁbrela o bájala a tu celular aquí:\n👉 ${shareUrl}`;
       const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // MULTI-SPORT NAVIGATION & LIVE ENGINES (NFL, NBA, MLB, NHL, FÓRMULA 1)
+    // =========================================================================
+
+    const SPORT_BRAND_META = {
+      futbol: { icon: '⚽', title: '🇲🇽 MEXICANOS EN EUROPA • FÚTBOL 360', placeholder: '🔍 Buscar jugador mexicano, club Liga MX, Selección o torneo...' },
+      nfl:    { icon: '🏈', title: '🏈 NFL EN VIVO • TODOS LOS PARTIDOS', placeholder: '🔍 Buscar equipo NFL (Chiefs, Cowboys, 49ers, Bills...)...' },
+      nba:    { icon: '🏀', title: '🏀 NBA EN VIVO • TODOS LOS PARTIDOS', placeholder: '🔍 Buscar equipo o estrella de la NBA...' },
+      mlb:    { icon: '⚾', title: '⚾ MAJOR LEAGUE BASEBALL (MLB)', placeholder: '🔍 Buscar equipo de Grandes Ligas (Dodgers, Yankees...)...' },
+      nhl:    { icon: '🏒', title: '🏒 NHL EN VIVO • TODOS LOS PARTIDOS', placeholder: '🔍 Buscar equipo de la NHL...' },
+      f1:     { icon: '🏎️', title: '🏎️ FÓRMULA 1 • CALENDARIO Y CAMPEONATOS', placeholder: '🔍 Buscar Gran Premio, circuito o piloto (Checo Pérez)...' }
+    };
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function switchSport(sport, optionalFutbolFilter) {
+      const valid = ['futbol', 'nfl', 'nba', 'mlb', 'nhl', 'f1'];
+      if (!valid.includes(sport)) sport = 'futbol';
+      activeSport = sport;
+
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.sport === sport);
+      });
+
+      const meta = SPORT_BRAND_META[sport] || SPORT_BRAND_META.futbol;
+      const crestEl = document.getElementById('headerCrestIcon');
+      const titleEl = document.getElementById('headerBrandTitle');
+      const searchEl = document.getElementById('searchInput');
+      if (crestEl) crestEl.textContent = meta.icon;
+      if (titleEl) titleEl.textContent = meta.title;
+      if (searchEl) searchEl.placeholder = meta.placeholder;
+
+      updateHeaderSubtitle();
+
+      const isFutbol = (sport === 'futbol');
+      document.getElementById('returnToMexicanosBar').style.display = isFutbol ? 'none' : 'flex';
+      document.getElementById('futbolTopStatsAndTicker').style.display = isFutbol ? 'block' : 'none';
+      document.getElementById('futbolFilterTabs').style.display = isFutbol ? 'flex' : 'none';
+      document.getElementById('proSportTopControls').style.display = isFutbol ? 'none' : 'block';
+
+      if (isFutbol) {
+        if (optionalFutbolFilter) activeFilter = optionalFutbolFilter;
+        document.querySelectorAll('#futbolFilterTabs .tab-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.filter === activeFilter);
+        });
+        document.getElementById('dateControlsBox').style.display =
+          (activeFilter === 'noticias' || activeFilter === 'roster') ? 'none' : 'flex';
+        try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+        if (dayMatches.length === 0 && upcomingMatches.length === 0) {
+          loadMatchesOnly();
+        } else {
+          renderAll();
+        }
+        return;
+      }
+
+      try { history.replaceState(null, '', '#' + sport); } catch {}
+
+      if (sport === 'nfl') {
+        document.getElementById('dateControlsBox').style.display = 'none';
+        loadNflData(nflState.selectedSeasonType, nflState.selectedWeek, false);
+      } else if (sport === 'nba' || sport === 'nhl') {
+        document.getElementById('dateControlsBox').style.display = 'flex';
+        loadDailyLeagueData(sport, false);
+      } else if (sport === 'mlb') {
+        document.getElementById('dateControlsBox').style.display = (mlbState.subTab === 'games') ? 'flex' : 'none';
+        loadMlbData(false);
+      } else if (sport === 'f1') {
+        document.getElementById('dateControlsBox').style.display = 'none';
+        loadF1Data(false);
+      }
+    }
+
+    function parseEspnTeamEvent(ev, sportKey, sportPath, chipLabel, chipClass) {
+      const comp = (ev.competitions && ev.competitions[0]) || null;
+      if (!comp || !comp.competitors || comp.competitors.length < 2) return null;
+
+      const awayComp = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[1];
+      const homeComp = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[0];
+      const awayTeam = awayComp.team || {};
+      const homeTeam = homeComp.team || {};
+
+      const getRecord = (c) => {
+        const recs = c.records || [];
+        const total = recs.find(r => r.type === 'total' || r.name === 'overall' || r.name === 'Total') || recs[0];
+        return total && total.summary ? total.summary : '';
+      };
+
+      const state = (ev.status && ev.status.type && ev.status.type.state) || 'pre';
+      const shortDetail = (ev.status && ev.status.type && (ev.status.type.shortDetail || ev.status.type.detail)) || '';
+      const desc = (ev.status && ev.status.type && ev.status.type.description) || '';
+      const period = (ev.status && ev.status.period) || 0;
+      const clock = (ev.status && ev.status.displayClock) || '';
+
+      let statusBadge = '⏳ Programado';
+      if (state === 'in') {
+        statusBadge = `🔴 EN VIVO • ${shortDetail || (clock ? clock : desc)}`;
+      } else if (state === 'post') {
+        statusBadge = `✅ ${shortDetail || 'Finalizado'}`;
+      }
+
+      const broadcasts = [];
+      for (const b of (comp.broadcasts || [])) {
+        if (Array.isArray(b.names)) broadcasts.push(...b.names);
+      }
+      const tvStr = [...new Set(broadcasts)].slice(0, 3).join(', ');
+
+      const venueObj = comp.venue || ev.venue || {};
+      const city = (venueObj.address && (venueObj.address.city || venueObj.address.state)) || '';
+      const venueName = venueObj.fullName || venueObj.displayName || 'Estadio Oficial';
+      const venueFull = city ? `${venueName} (${city})` : venueName;
+
+      // Extract top leaders preview
+      const leaderLines = [];
+      if (Array.isArray(comp.leaders) && comp.leaders.length > 0) {
+        comp.leaders.slice(0, 2).forEach(cat => {
+          const top = cat.leaders && cat.leaders[0];
+          if (top && top.athlete) {
+            leaderLines.push(`<strong>${escapeHtml(cat.displayName || cat.name)}:</strong> ${escapeHtml(top.athlete.shortName || top.athlete.displayName)} (${escapeHtml(top.displayValue || '')})`);
+          }
+        });
+      } else {
+        [awayComp, homeComp].forEach(side => {
+          const lArr = side.leaders || [];
+          const rating = lArr.find(x => x.name === 'rating') || lArr[0];
+          const top = rating && rating.leaders && rating.leaders[0];
+          if (top && top.athlete) {
+            const tAbbr = (side.team && side.team.abbreviation) || '';
+            leaderLines.push(`<strong>⭐ ${escapeHtml(tAbbr)}:</strong> ${escapeHtml(top.athlete.shortName || top.athlete.displayName)} (${escapeHtml(top.displayValue || '')})`);
+          }
+        });
+      }
+
+      const notes = (comp.notes && comp.notes[0] && comp.notes[0].headline) || '';
+
+      return {
+        eventId: String(ev.id),
+        sportKey,
+        sportPath,
+        chipLabel,
+        chipClass,
+        notes,
+        matchDate: new Date(ev.date),
+        state,
+        period,
+        clock,
+        statusBadge,
+        tvStr,
+        venueFull,
+        leaderLines,
+        away: {
+          id: String(awayTeam.id || ''),
+          name: awayTeam.displayName || awayTeam.name || 'Visitante',
+          abbr: awayTeam.abbreviation || 'VIS',
+          logo: awayTeam.logo || '',
+          score: awayComp.score != null ? String(awayComp.score) : '0',
+          winner: Boolean(awayComp.winner),
+          record: getRecord(awayComp),
+          linescores: awayComp.linescores || []
+        },
+        home: {
+          id: String(homeTeam.id || ''),
+          name: homeTeam.displayName || homeTeam.name || 'Local',
+          abbr: homeTeam.abbreviation || 'LOC',
+          logo: homeTeam.logo || '',
+          score: homeComp.score != null ? String(homeComp.score) : '0',
+          winner: Boolean(homeComp.winner),
+          record: getRecord(homeComp),
+          linescores: homeComp.linescores || []
+        }
+      };
+    }
+
+    function renderLinescoreMiniTable(g) {
+      if (g.state === 'pre') return '';
+      const aLs = g.away.linescores || [];
+      const hLs = g.home.linescores || [];
+      const maxCols = Math.max(aLs.length, hLs.length);
+      if (maxCols === 0 || maxCols > 12) return '';
+
+      let headers = '';
+      for (let i = 0; i < maxCols; i++) {
+        let lbl = String(i + 1);
+        if (g.sportKey === 'nfl' || g.sportKey === 'nba') {
+          lbl = i < 4 ? `${i + 1}C` : `TE${i - 3}`;
+        } else if (g.sportKey === 'nhl') {
+          lbl = i < 3 ? `${i + 1}P` : (i === 3 ? 'TE' : 'SO');
+        }
+        headers += `<th>${lbl}</th>`;
+      }
+
+      const rowCells = (arr) => {
+        let tds = '';
+        for (let i = 0; i < maxCols; i++) {
+          const v = arr[i] && arr[i].displayValue != null ? arr[i].displayValue : (arr[i] && arr[i].value != null ? arr[i].value : '-');
+          tds += `<td>${escapeHtml(v)}</td>`;
+        }
+        return tds;
+      };
+
+      return `
+        <table class="linescore-table">
+          <thead>
+            <tr><th style="text-align:left; padding-left:8px;">Equipo</th>${headers}<th>TOT</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ls-team">${escapeHtml(g.away.abbr)}</td>
+              ${rowCells(aLs)}
+              <td class="ls-total">${escapeHtml(g.away.score)}</td>
+            </tr>
+            <tr>
+              <td class="ls-team">${escapeHtml(g.home.abbr)}</td>
+              ${rowCells(hLs)}
+              <td class="ls-total">${escapeHtml(g.home.score)}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderProGameCard(g, showDate) {
+      const timeStr = g.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+      const time24 = g.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const dateStr = g.matchDate.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+      const statusClass = g.state === 'in' ? 'status-in' : (g.state === 'post' ? 'status-post' : 'status-pre');
+      const showScores = (g.state === 'in' || g.state === 'post');
+      const safeTitle = `${g.away.name} vs ${g.home.name}`.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+      const leaderHtml = g.leaderLines && g.leaderLines.length > 0
+        ? `<div class="leader-box">${g.leaderLines.join('<br/>')}</div>`
+        : '';
+
+      return `
+        <div class="match-card cat-${g.sportKey} ${g.state === 'in' ? 'is-live' : ''}" onclick="openProSportModal('${g.sportPath}', '${g.eventId}', '${safeTitle}')">
+          <div class="card-top">
+            <div>
+              <span class="cat-chip ${g.chipClass}">${escapeHtml(g.chipLabel)}</span>
+              <div class="card-headline">${escapeHtml(g.away.abbr)} @ ${escapeHtml(g.home.abbr)}</div>
+              ${g.notes ? `<div class="card-submeta">🏆 ${escapeHtml(g.notes)}</div>` : ''}
+            </div>
+            <span class="status-pill ${statusClass}">${escapeHtml(g.statusBadge)}</span>
+          </div>
+
+          <div class="matchup-box">
+            <div class="team-row">
+              <div class="team-info">
+                ${g.away.logo ? `<img src="${g.away.logo}" class="team-logo" alt="" />` : '🏟️'}
+                <span class="team-title ${g.away.winner ? 'highlight' : ''}">${escapeHtml(g.away.name)}</span>
+                ${g.away.record ? `<span class="team-record">(${escapeHtml(g.away.record)})</span>` : ''}
+                <span class="role-tag">Visita</span>
+              </div>
+              <span class="score-num" style="${g.away.winner ? 'color:#fde047;' : ''}">${showScores ? escapeHtml(g.away.score) : ''}</span>
+            </div>
+            <div class="team-row">
+              <div class="team-info">
+                ${g.home.logo ? `<img src="${g.home.logo}" class="team-logo" alt="" />` : '🏟️'}
+                <span class="team-title ${g.home.winner ? 'highlight' : ''}">${escapeHtml(g.home.name)}</span>
+                ${g.home.record ? `<span class="team-record">(${escapeHtml(g.home.record)})</span>` : ''}
+                <span class="role-tag">Local</span>
+              </div>
+              <span class="score-num" style="${g.home.winner ? 'color:#fde047;' : ''}">${showScores ? escapeHtml(g.home.score) : ''}</span>
+            </div>
+          </div>
+
+          ${renderLinescoreMiniTable(g)}
+          ${leaderHtml}
+
+          <div class="card-footer">
+            <div class="time-row">
+              <span>🕒 ${showDate ? `${dateStr} • ` : ''}${timeStr} (${time24} hrs)</span>
+              <span style="color:#fde047; font-size:0.74rem;">Detalles ▶</span>
+            </div>
+            <div style="color:#94a3b8; font-size:0.76rem;">
+              📍 ${escapeHtml(g.venueFull)}${g.tvStr ? ` • 📺 ${escapeHtml(g.tvStr)}` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function openProSportModal(sportPath, eventId, matchTitle) {
+      const modal = document.getElementById('matchModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      const sportIcon = sportPath.includes('nfl') ? '🏈' : (sportPath.includes('nba') ? '🏀' : (sportPath.includes('mlb') ? '⚾' : '🏒'));
+      title.textContent = `${sportIcon} ${matchTitle}`;
+      body.innerHTML = `<p style="color:#fde047;">⏳ Consultando marcador detallado, líderes y jugadas en vivo...</p>`;
+      modal.classList.add('open');
+
+      try {
+        const resp = await fetch(`${ESPN_SPORTS_BASE}/${sportPath}/summary?event=${eventId}&lang=es&region=mx`);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+
+        let html = '';
+        const hComp = (data.header && data.header.competitions && data.header.competitions[0]) || null;
+        if (hComp && hComp.competitors && hComp.competitors.length >= 2) {
+          const parsed = parseEspnTeamEvent({
+            id: eventId,
+            date: hComp.date || new Date().toISOString(),
+            status: hComp.status,
+            competitions: [hComp]
+          }, sportPath.split('/')[1] || 'nfl', sportPath, '', '');
+          if (parsed) {
+            html += `
+              <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(251,191,36,0.35); border-radius:14px; padding:12px 14px; margin-bottom:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <strong style="color:#fde047;">${escapeHtml(parsed.statusBadge)}</strong>
+                  ${parsed.tvStr ? `<span style="font-size:0.76rem; color:#93c5fd;">📺 ${escapeHtml(parsed.tvStr)}</span>` : ''}
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:1.02rem; font-weight:800; padding:4px 0;">
+                  <span>${escapeHtml(parsed.away.name)} ${parsed.away.record ? `<small style="color:#94a3b8;">(${escapeHtml(parsed.away.record)})</small>` : ''}</span>
+                  <span style="color:#fde047;">${parsed.state !== 'pre' ? escapeHtml(parsed.away.score) : '-'}</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:1.02rem; font-weight:800; padding:4px 0;">
+                  <span>${escapeHtml(parsed.home.name)} ${parsed.home.record ? `<small style="color:#94a3b8;">(${escapeHtml(parsed.home.record)})</small>` : ''}</span>
+                  <span style="color:#fde047;">${parsed.state !== 'pre' ? escapeHtml(parsed.home.score) : '-'}</span>
+                </div>
+                ${renderLinescoreMiniTable(parsed)}
+              </div>
+            `;
+          }
+        }
+
+        // Team Leaders
+        const leaders = data.leaders || [];
+        if (leaders.length > 0) {
+          html += `<h4 style="color:#fde047; margin:12px 0 8px;">⭐ Líderes del Partido</h4>`;
+          leaders.forEach(teamBlock => {
+            const tName = (teamBlock.team && teamBlock.team.displayName) || '';
+            const cats = (teamBlock.leaders || []).slice(0, 4);
+            if (cats.length === 0) return;
+            html += `<div style="background:rgba(30,41,59,0.72); border-radius:12px; padding:10px 12px; margin-bottom:10px;">`;
+            html += `<div style="color:#7dd3fc; font-weight:800; margin-bottom:6px;">${escapeHtml(tName)}</div>`;
+            cats.forEach(c => {
+              const top = c.leaders && c.leaders[0];
+              if (top && top.athlete) {
+                html += `<div style="font-size:0.82rem; color:#e2e8f0; margin-bottom:3px;">• <strong>${escapeHtml(c.displayName || c.name)}:</strong> ${escapeHtml(top.athlete.displayName)} — <span style="color:#fde047;">${escapeHtml(top.displayValue || '')}</span></div>`;
+              }
+            });
+            html += `</div>`;
+          });
+        }
+
+        // Scoring Plays (NFL Touchdowns/FGs, NHL/MLB Scoring Plays)
+        let scoringList = Array.isArray(data.scoringPlays) ? data.scoringPlays : [];
+        if (scoringList.length === 0 && Array.isArray(data.plays)) {
+          scoringList = data.plays.filter(p => p && p.scoringPlay).slice(-15);
+        }
+        if (scoringList.length > 0) {
+          html += `<h4 style="color:#6ee7b7; margin:14px 0 8px;">🔥 Resumen de Anotaciones (${scoringList.length})</h4>`;
+          html += `<div style="display:flex; flex-direction:column; gap:7px;">`;
+          scoringList.slice(0, 18).forEach(sp => {
+            const tAbbr = (sp.team && sp.team.abbreviation) || '';
+            const pNum = (sp.period && sp.period.number) ? `P${sp.period.number}` : '';
+            const clk = (sp.clock && sp.clock.displayValue) || '';
+            const typeAbbr = (sp.type && sp.type.abbreviation) ? `[${sp.type.abbreviation}] ` : '';
+            const scoreTag = (sp.awayScore != null && sp.homeScore != null) ? `(${sp.awayScore}-${sp.homeScore})` : '';
+            html += `
+              <div style="background:rgba(15,23,42,0.85); border-left:3px solid #fbbf24; padding:8px 10px; border-radius:8px; font-size:0.8rem;">
+                <div style="display:flex; justify-content:space-between; color:#fde047; font-weight:800; margin-bottom:2px;">
+                  <span>${escapeHtml(tAbbr)} ${escapeHtml(typeAbbr)}${escapeHtml(pNum)} ${escapeHtml(clk)}</span>
+                  <span>${escapeHtml(scoreTag)}</span>
+                </div>
+                <div style="color:#e2e8f0;">${escapeHtml(sp.text || '')}</div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        if (!html) {
+          html = `<p style="color:#cbd5e1;">Partido programado. Las estadísticas en vivo y jugadas aparecerán en cuanto inicie el encuentro.</p>`;
+        }
+        body.innerHTML = html;
+      } catch {
+        body.innerHTML = `<p style="color:#cbd5e1;">Los detalles estadísticos estarán disponibles al acercarse o iniciar el encuentro.</p>`;
+      }
+    }
+
+    // =========================================================================
+    // 1. NFL ENGINE — TODOS LOS PARTIDOS DE LA NFL (SEMANAS + PLAYOFFS + HOY)
+    // =========================================================================
+
+    async function loadNflData(seasonType, weekNum, forceRefresh) {
+      if (activeSport === 'nfl' && (!nflState.loaded || forceRefresh)) {
+        document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Cargando todos los partidos de la NFL en vivo...</div>`;
+      }
+
+      let url = `${ESPN_SPORTS_BASE}/football/nfl/scoreboard?lang=es&region=mx&limit=100`;
+      if (seasonType && weekNum) {
+        url += `&seasontype=${encodeURIComponent(seasonType)}&week=${encodeURIComponent(weekNum)}&year=${encodeURIComponent(nflState.seasonYear)}`;
+      }
+
+      try {
+        const resp = await fetch(url);
+        const data = resp.ok ? await resp.json() : { events: [] };
+
+        if (data.season && data.season.year) nflState.seasonYear = data.season.year;
+        const respSt = String((data.season && data.season.type) || seasonType || '2');
+        const respWk = String((data.week && data.week.number) || weekNum || '1');
+
+        if (!nflState.loaded) {
+          nflState.currentSeasonType = respSt;
+          nflState.currentWeek = respWk;
+        }
+        nflState.selectedSeasonType = seasonType ? String(seasonType) : respSt;
+        nflState.selectedWeek = weekNum ? String(weekNum) : respWk;
+
+        const lg0 = (data.leagues && data.leagues[0]) || {};
+        if (Array.isArray(lg0.calendar) && lg0.calendar.length > 0) {
+          nflState.calendar = lg0.calendar.filter(c => Array.isArray(c.entries) && c.entries.length > 0);
+        }
+
+        nflState.events = (data.events || [])
+          .map(ev => parseEspnTeamEvent(ev, 'nfl', 'football/nfl', '🏈 NFL', 'chip-nfl'))
+          .filter(Boolean)
+          .sort((a, b) => a.matchDate - b.matchDate);
+
+        nflState.loaded = true;
+      } catch {
+        nflState.events = [];
+      }
+
+      if (activeSport === 'nfl') {
+        renderNflControls();
+        renderNflView();
+      }
+    }
+
+    function selectNflPhase(seasonType) {
+      const calBlock = nflState.calendar.find(c => String(c.value) === String(seasonType));
+      const firstWk = (calBlock && calBlock.entries && calBlock.entries[0] && calBlock.entries[0].value) || '1';
+      const targetWk = (String(seasonType) === String(nflState.currentSeasonType)) ? nflState.currentWeek : String(firstWk);
+      nflState.onlyToday = false;
+      loadNflData(String(seasonType), targetWk, true);
+    }
+
+    function selectNflWeek(seasonType, weekVal) {
+      nflState.onlyToday = false;
+      loadNflData(String(seasonType), String(weekVal), true);
+    }
+
+    function toggleNflOnlyToday(flag) {
+      nflState.onlyToday = Boolean(flag);
+      renderNflControls();
+      renderNflView();
+    }
+
+    function onNflSearch(val) {
+      nflState.searchQuery = val || '';
+      renderNflView();
+    }
+
+    function getActiveNflWeekLabel() {
+      const phase = nflState.calendar.find(c => String(c.value) === String(nflState.selectedSeasonType));
+      const entry = phase && (phase.entries || []).find(e => String(e.value) === String(nflState.selectedWeek));
+      if (entry) return `${phase.label} • ${entry.label}${entry.detail ? ' (' + entry.detail + ')' : ''}`;
+      return `Semana ${nflState.selectedWeek}`;
+    }
+
+    function renderNflControls() {
+      const box = document.getElementById('proSportTopControls');
+      if (!box || activeSport !== 'nfl') return;
+
+      const todayYmd = toYMD(new Date());
+      const allCount = nflState.events.length;
+      const liveCount = nflState.events.filter(g => g.state === 'in').length;
+      const todayCount = nflState.events.filter(g => toYMD(g.matchDate) === todayYmd).length;
+      const finalCount = nflState.events.filter(g => g.state === 'post').length;
+
+      const activePhase = nflState.calendar.find(c => String(c.value) === String(nflState.selectedSeasonType));
+      const weekEntries = (activePhase && activePhase.entries) || [];
+
+      const phaseBtns = nflState.calendar.map(c => {
+        const isAct = String(c.value) === String(nflState.selectedSeasonType);
+        return `<button class="tab-pill ${isAct ? 'active' : ''}" onclick="selectNflPhase('${c.value}')">🏈 ${escapeHtml(c.label)}</button>`;
+      }).join('');
+
+      const weekBtns = weekEntries.map(e => {
+        const isAct = String(e.value) === String(nflState.selectedWeek);
+        const isCurr = String(nflState.selectedSeasonType) === String(nflState.currentSeasonType) && String(e.value) === String(nflState.currentWeek);
+        return `<button class="week-pill ${isAct ? 'active' : ''}" onclick="selectNflWeek('${nflState.selectedSeasonType}', '${e.value}')">${isCurr ? '🔥 ' : ''}${escapeHtml(e.label)}</button>`;
+      }).join('');
+
+      box.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card" onclick="toggleNflOnlyToday(false)">
+            <div class="num">${allCount}</div>
+            <div class="lbl">🏈 Partidos Semana</div>
+          </div>
+          <div class="stat-card live" onclick="toggleNflOnlyToday(false)">
+            <div class="num">${liveCount}</div>
+            <div class="lbl">🔴 En Vivo</div>
+          </div>
+          <div class="stat-card" onclick="toggleNflOnlyToday(true)">
+            <div class="num">${todayCount}</div>
+            <div class="lbl">📅 Juegan Hoy</div>
+          </div>
+          <div class="stat-card" onclick="toggleNflOnlyToday(false)">
+            <div class="num">${finalCount}</div>
+            <div class="lbl">✅ Finalizados</div>
+          </div>
+        </div>
+
+        <div class="sport-hero-strip">
+          ${phaseBtns ? `<div class="week-ribbon">${phaseBtns}</div>` : ''}
+          ${weekBtns ? `<div class="week-ribbon">${weekBtns}</div>` : ''}
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="week-pill ${!nflState.onlyToday ? 'active' : ''}" onclick="toggleNflOnlyToday(false)">🏈 Toda la Jornada (${allCount})</button>
+            <button class="week-pill ${nflState.onlyToday ? 'active' : ''}" onclick="toggleNflOnlyToday(true)">📅 Solo Hoy (${todayCount})</button>
+            <button class="week-pill" onclick="selectNflWeek('${nflState.currentSeasonType}', '${nflState.currentWeek}')">⚡ Ir a Semana Actual</button>
+            <input type="text" class="search-box" value="${escapeHtml(nflState.searchQuery)}" placeholder="🔍 Filtrar equipo NFL, ciudad o canal..." oninput="onNflSearch(this.value)" />
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNflView() {
+      if (activeSport !== 'nfl') return;
+      const container = document.getElementById('mainContent');
+      const q = normStr(nflState.searchQuery);
+      const todayYmd = toYMD(new Date());
+
+      let list = nflState.events.filter(g => {
+        if (nflState.onlyToday && toYMD(g.matchDate) !== todayYmd) return false;
+        if (q) {
+          const hay = normStr(`${g.away.name} ${g.away.abbr} ${g.home.name} ${g.home.abbr} ${g.venueFull} ${g.tvStr} ${g.notes}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const weekTitle = getActiveNflWeekLabel();
+      let html = '';
+
+      const todayGames = list.filter(g => toYMD(g.matchDate) === todayYmd);
+      const otherGames = list.filter(g => toYMD(g.matchDate) !== todayYmd);
+
+      if (!nflState.onlyToday && todayGames.length > 0) {
+        html += `
+          <div class="section-banner" style="border-left-color:#ef4444;">
+            <h2>🔥 NFL — Partidos que se Juegan HOY (${todayGames.length})</h2>
+          </div>
+          <div class="cards-grid">${todayGames.map(g => renderProGameCard(g, true)).join('')}</div>
+        `;
+      }
+
+      const mainGames = (!nflState.onlyToday && todayGames.length > 0) ? otherGames : list;
+      const bannerTitle = nflState.onlyToday
+        ? `📅 NFL — Partidos de Hoy (${list.length})`
+        : ((!nflState.onlyToday && todayGames.length > 0)
+            ? `🏈 Resto de Partidos — ${weekTitle} (${otherGames.length})`
+            : `🏈 Todos los Partidos NFL — ${weekTitle} (${list.length})`);
+
+      html += `
+        <div class="section-banner" style="border-left-color:#3b82f6; margin-top:${(!nflState.onlyToday && todayGames.length > 0) ? '22px' : '12px'};">
+          <h2>${escapeHtml(bannerTitle)}</h2>
+        </div>
+      `;
+
+      if (mainGames.length === 0) {
+        html += `<div class="empty-box">${nflState.onlyToday ? 'No hay partidos de NFL programados exactamente hoy. Toca "🏈 Toda la Jornada" arriba para ver todos los partidos de la semana.' : 'No se encontraron partidos de la NFL con ese filtro.'}</div>`;
+      } else {
+        html += `<div class="cards-grid">${mainGames.map(g => renderProGameCard(g, true)).join('')}</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 2. NBA & NHL ENGINE — TODOS LOS PARTIDOS POR FECHA Y PRÓXIMOS DÍAS
+    // =========================================================================
+
+    async function loadDailyLeagueData(sportKey, forceRefresh) {
+      const sportPath = sportKey === 'nba' ? 'basketball/nba' : 'hockey/nhl';
+      const chipLabel = sportKey === 'nba' ? '🏀 NBA' : '🏒 NHL';
+      const chipClass = sportKey === 'nba' ? 'chip-nba' : 'chip-nhl';
+      const stateObj = dailyProState[sportKey];
+      const ymd = toYMD(selectedDate);
+
+      if (!forceRefresh && stateObj.loadedYmd === ymd && stateObj.dayEvents.length > 0) {
+        renderDailyLeagueControls(sportKey);
+        renderDailyLeagueView(sportKey);
+        return;
+      }
+
+      if (activeSport === sportKey) {
+        document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Consultando todos los partidos de la ${sportKey.toUpperCase()} en vivo...</div>`;
+      }
+
+      const d1 = new Date(selectedDate); d1.setDate(selectedDate.getDate() + 1);
+      const d2 = new Date(selectedDate); d2.setDate(selectedDate.getDate() + 2);
+
+      const [r0, r1, r2] = await Promise.all([
+        fetch(`${ESPN_SPORTS_BASE}/${sportPath}/scoreboard?dates=${ymd}&lang=es&region=mx`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })),
+        fetch(`${ESPN_SPORTS_BASE}/${sportPath}/scoreboard?dates=${toYMD(d1)}&lang=es&region=mx`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })),
+        fetch(`${ESPN_SPORTS_BASE}/${sportPath}/scoreboard?dates=${toYMD(d2)}&lang=es&region=mx`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] }))
+      ]);
+
+      stateObj.dayEvents = (r0.events || [])
+        .map(ev => parseEspnTeamEvent(ev, sportKey, sportPath, chipLabel, chipClass))
+        .filter(Boolean)
+        .sort((a, b) => a.matchDate - b.matchDate);
+
+      stateObj.upcomingEvents = [...(r1.events || []), ...(r2.events || [])]
+        .map(ev => parseEspnTeamEvent(ev, sportKey, sportPath, chipLabel, chipClass))
+        .filter(Boolean)
+        .sort((a, b) => a.matchDate - b.matchDate);
+
+      stateObj.loadedYmd = ymd;
+
+      if (activeSport === sportKey) {
+        renderDailyLeagueControls(sportKey);
+        renderDailyLeagueView(sportKey);
+      }
+    }
+
+    function renderDailyLeagueControls(sportKey) {
+      const box = document.getElementById('proSportTopControls');
+      if (!box || activeSport !== sportKey) return;
+      const st = dailyProState[sportKey];
+      const live = st.dayEvents.filter(g => g.state === 'in').length;
+      const fin = st.dayEvents.filter(g => g.state === 'post').length;
+      const ico = sportKey === 'nba' ? '🏀' : '🏒';
+
+      box.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="num">${st.dayEvents.length}</div>
+            <div class="lbl">${ico} Partidos Fecha</div>
+          </div>
+          <div class="stat-card live">
+            <div class="num">${live}</div>
+            <div class="lbl">🔴 En Vivo</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">${fin}</div>
+            <div class="lbl">✅ Finalizados</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">${st.upcomingEvents.length}</div>
+            <div class="lbl">📅 Próx. 2 Días</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDailyLeagueView(sportKey) {
+      if (activeSport !== sportKey) return;
+      const container = document.getElementById('mainContent');
+      const st = dailyProState[sportKey];
+      const q = normStr(document.getElementById('searchInput').value);
+      const ico = sportKey === 'nba' ? '🏀' : '🏒';
+      const label = sportKey.toUpperCase();
+      const accent = sportKey === 'nba' ? '#fb923c' : '#38bdf8';
+
+      const filterFn = g => {
+        if (!q) return true;
+        const hay = normStr(`${g.away.name} ${g.away.abbr} ${g.home.name} ${g.home.abbr} ${g.venueFull} ${g.tvStr}`);
+        return hay.includes(q);
+      };
+
+      const fDay = st.dayEvents.filter(filterFn);
+      const fUp = st.upcomingEvents.filter(filterFn);
+
+      let html = `
+        <div class="section-banner" style="border-left-color:${accent};">
+          <h2>${ico} ${label} — Partidos en la Fecha Seleccionada (${fDay.length})</h2>
+        </div>
+      `;
+
+      if (fDay.length === 0) {
+        html += `<div class="empty-box">No hay partidos de ${label} en esta fecha exacta. Revisa abajo los próximos partidos o selecciona otro día arriba.</div>`;
+      } else {
+        html += `<div class="cards-grid">${fDay.map(g => renderProGameCard(g, false)).join('')}</div>`;
+      }
+
+      if (fUp.length > 0) {
+        html += `
+          <div class="section-banner" style="margin-top:24px; border-left-color:#fbbf24;">
+            <h2>📅 ${label} — Próximos 2 Días (${fUp.length})</h2>
+          </div>
+          <div class="cards-grid">${fUp.map(g => renderProGameCard(g, true)).join('')}</div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 3. MLB ENGINE — MAJOR LEAGUE BASEBALL (PARTIDOS, PRÓXIMA JORNADA, TABLA Y NOTICIAS)
+    // =========================================================================
+
+    async function loadMlbData(forceRefresh) {
+      const ymd = toYMD(selectedDate);
+      if (!forceRefresh && mlbState.loadedYmd === ymd && (mlbState.dayEvents.length > 0 || mlbState.nextSlateEvents.length > 0)) {
+        renderMlbControls();
+        renderMlbView();
+        return;
+      }
+
+      if (activeSport === 'mlb') {
+        document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Consultando calendario, juegos y noticias de Major League Baseball (MLB)...</div>`;
+      }
+
+      const [dayResp, defResp, newsResp, stResp] = await Promise.all([
+        fetch(`${ESPN_SPORTS_BASE}/baseball/mlb/scoreboard?dates=${ymd}&lang=es&region=mx`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })),
+        fetch(`${ESPN_SPORTS_BASE}/baseball/mlb/scoreboard?lang=es&region=mx`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })),
+        fetch(`${ESPN_SPORTS_BASE}/baseball/mlb/news?lang=es&region=mx&limit=16`).then(r => r.ok ? r.json() : { articles: [] }).catch(() => ({ articles: [] })),
+        fetch(`${ESPN_V2_BASE}/baseball/mlb/standings?lang=es&region=mx`).then(r => r.ok ? r.json() : { children: [] }).catch(() => ({ children: [] }))
+      ]);
+
+      mlbState.dayEvents = (dayResp.events || [])
+        .map(ev => parseEspnTeamEvent(ev, 'mlb', 'baseball/mlb', '⚾ MLB', 'chip-mlb'))
+        .filter(Boolean)
+        .sort((a, b) => a.matchDate - b.matchDate);
+
+      mlbState.nextSlateEvents = (defResp.events || [])
+        .map(ev => parseEspnTeamEvent(ev, 'mlb', 'baseball/mlb', '⚾ MLB', 'chip-mlb'))
+        .filter(Boolean)
+        .sort((a, b) => a.matchDate - b.matchDate);
+
+      mlbState.nextSlateDateStr = (defResp.day && defResp.day.date) || '';
+      mlbState.newsArticles = newsResp.articles || [];
+      mlbState.standingsChildren = stResp.children || [];
+      mlbState.loadedYmd = ymd;
+
+      if (activeSport === 'mlb') {
+        renderMlbControls();
+        renderMlbView();
+      }
+    }
+
+    function setMlbSubTab(tab) {
+      mlbState.subTab = tab;
+      document.getElementById('dateControlsBox').style.display = (tab === 'games') ? 'flex' : 'none';
+      renderMlbControls();
+      renderMlbView();
+    }
+
+    function renderMlbControls() {
+      const box = document.getElementById('proSportTopControls');
+      if (!box || activeSport !== 'mlb') return;
+      const live = mlbState.dayEvents.filter(g => g.state === 'in').length;
+
+      box.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card" onclick="setMlbSubTab('games')">
+            <div class="num">${mlbState.dayEvents.length}</div>
+            <div class="lbl">⚾ Juegos Fecha</div>
+          </div>
+          <div class="stat-card live" onclick="setMlbSubTab('games')">
+            <div class="num">${live}</div>
+            <div class="lbl">🔴 En Vivo</div>
+          </div>
+          <div class="stat-card" onclick="setMlbSubTab('games')">
+            <div class="num">${mlbState.nextSlateEvents.length}</div>
+            <div class="lbl">📅 Próx. Jornada</div>
+          </div>
+          <div class="stat-card" onclick="setMlbSubTab('news')">
+            <div class="num">${mlbState.newsArticles.length}</div>
+            <div class="lbl">📰 Noticias MLB</div>
+          </div>
+        </div>
+        <div class="filter-tabs" style="margin-bottom:10px;">
+          <button class="tab-pill ${mlbState.subTab === 'games' ? 'active' : ''}" onclick="setMlbSubTab('games')">⚾ Partidos y Próxima Jornada</button>
+          <button class="tab-pill ${mlbState.subTab === 'standings' ? 'active' : ''}" onclick="setMlbSubTab('standings')">📊 Posiciones MLB</button>
+          <button class="tab-pill ${mlbState.subTab === 'news' ? 'active' : ''}" onclick="setMlbSubTab('news')">📰 Noticias Grandes Ligas</button>
+        </div>
+      `;
+    }
+
+    function renderMlbView() {
+      if (activeSport !== 'mlb') return;
+      const container = document.getElementById('mainContent');
+
+      if (mlbState.subTab === 'news') {
+        let nHtml = `<div class="section-banner" style="border-left-color:#38bdf8;"><h2>📰 Últimas Noticias de Major League Baseball (${mlbState.newsArticles.length})</h2></div><div class="cards-grid">`;
+        if (mlbState.newsArticles.length === 0) {
+          nHtml += `<div class="empty-box">No hay noticias disponibles en este momento.</div>`;
+        } else {
+          mlbState.newsArticles.forEach(art => {
+            const href = (art.links && art.links.web && art.links.web.href) || 'https://www.espn.com.mx/beisbol/';
+            const dt = new Date(art.published || '');
+            const dFmt = isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            nHtml += `
+              <a class="news-card" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+                <span class="news-tag">⚾ MLB Grandes Ligas</span>
+                <div class="news-title">${escapeHtml(art.headline || '')}</div>
+                <div class="news-meta"><span>🗞️ ESPN Béisbol</span><span>${escapeHtml(dFmt)} ↗</span></div>
+              </a>
+            `;
+          });
+        }
+        nHtml += `</div>`;
+        container.innerHTML = nHtml;
+        return;
+      }
+
+      if (mlbState.subTab === 'standings') {
+        let sHtml = '';
+        (mlbState.standingsChildren || []).forEach(league => {
+          sHtml += `<div class="section-banner" style="border-left-color:#38bdf8;"><h2>⚾ ${escapeHtml(league.name || 'MLB')}</h2></div>`;
+          const groups = (league.children && league.children.length > 0) ? league.children : [league];
+          groups.forEach(div => {
+            const entries = (div.standings && div.standings.entries) || [];
+            if (entries.length === 0) return;
+            sHtml += `
+              <div class="standings-wrap">
+                <table class="standings-tbl">
+                  <thead>
+                    <tr><th>${escapeHtml(div.name || 'División')}</th><th>G</th><th>P</th><th>PCT</th><th>JD</th></tr>
+                  </thead>
+                  <tbody>
+                    ${entries.map(e => {
+                      const t = e.team || {};
+                      const stMap = {};
+                      (e.stats || []).forEach(s => { stMap[s.name] = s.displayValue; });
+                      return `
+                        <tr>
+                          <td style="display:flex; align-items:center; gap:8px; font-weight:700;">
+                            ${t.logos && t.logos[0] ? `<img src="${t.logos[0].href}" width="22" height="22" alt="" />` : ''}
+                            <span>${escapeHtml(t.displayName || '')}</span>
+                          </td>
+                          <td>${escapeHtml(stMap.wins || '-')}</td>
+                          <td>${escapeHtml(stMap.losses || '-')}</td>
+                          <td style="color:#fde047; font-weight:700;">${escapeHtml(stMap.winPercent || '-')}</td>
+                          <td>${escapeHtml(stMap.gamesBehind || '-')}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          });
+        });
+        container.innerHTML = sHtml || `<div class="empty-box">Tabla de posiciones MLB en actualización de temporada.</div>`;
+        return;
+      }
+
+      const q = normStr(document.getElementById('searchInput').value);
+      const filterFn = g => {
+        if (!q) return true;
+        return normStr(`${g.away.name} ${g.away.abbr} ${g.home.name} ${g.home.abbr} ${g.venueFull}`).includes(q);
+      };
+
+      const fDay = mlbState.dayEvents.filter(filterFn);
+      const fNext = mlbState.nextSlateEvents.filter(filterFn);
+      let html = '';
+
+      if (fDay.length > 0) {
+        html += `
+          <div class="section-banner" style="border-left-color:#38bdf8;">
+            <h2>⚾ MLB — Partidos en la Fecha Seleccionada (${fDay.length})</h2>
+          </div>
+          <div class="cards-grid">${fDay.map(g => renderProGameCard(g, false)).join('')}</div>
+        `;
+      } else {
+        html += `
+          <div class="tri-alert-box" style="border-color:rgba(56,189,248,0.55); background:linear-gradient(125deg, rgba(3,105,161,0.35), rgba(15,23,42,0.95));">
+            <h3 style="color:#7dd3fc;">⚾ MLB — Sin juegos en esta fecha exacta (Receso Invernal / Día Libre)</h3>
+            <p>Aquí abajo tienes <strong>todos los próximos partidos oficiales programados de Grandes Ligas</strong>${mlbState.nextSlateDateStr ? ` (Jornada inaugural de Spring Training: <strong>${escapeHtml(mlbState.nextSlateDateStr)}</strong>)` : ''}, o usa las pestañas de arriba para ver Posiciones y Noticias MLB.</p>
+          </div>
+        `;
+      }
+
+      if (fDay.length === 0 && fNext.length > 0) {
+        html += `
+          <div class="section-banner" style="border-left-color:#fbbf24;">
+            <h2>📅 Próxima Jornada Programada de MLB (${fNext.length} Partidos)</h2>
+          </div>
+          <div class="cards-grid">${fNext.map(g => renderProGameCard(g, true)).join('')}</div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 4. FÓRMULA 1 ENGINE — CALENDARIO 2027, RESULTADOS 2026 Y CAMPEONATOS (CHECO PÉREZ 🇲🇽)
+    // =========================================================================
+
+    function isMexicanDriverOrTeam(name, countryAlt) {
+      const n = normStr(name);
+      const c = normStr(countryAlt);
+      return c === 'mexico' || n.includes('sergio perez') || n.includes('checo perez') || n.includes('pato o');
+    }
+
+    function isMexicoGP(name, country) {
+      const hay = normStr(`${name} ${country}`);
+      return hay.includes('mexico') || hay.includes('ciudad de mexico') || hay.includes('hermanos rodriguez');
+    }
+
+    async function loadF1Data(forceRefresh) {
+      if (!forceRefresh && f1State.loaded) {
+        renderF1Controls();
+        renderF1View();
+        return;
+      }
+
+      if (activeSport === 'f1') {
+        document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Cargando Calendario, Resultados y Campeonatos de Fórmula 1...</div>`;
+      }
+
+      const [r2027, r2026, rStandings] = await Promise.all([
+        fetch(`${ESPN_SPORTS_BASE}/racing/f1/scoreboard?dates=2027&lang=es&region=mx`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })),
+        fetch(`${ESPN_SPORTS_BASE}/racing/f1/scoreboard?dates=2026&lang=es&region=mx`).then(r => r.ok ? r.json() : { events: [] }).catch(() => ({ events: [] })),
+        fetch(`${ESPN_V2_BASE}/racing/f1/standings?lang=es&region=mx`).then(r => r.ok ? r.json() : { children: [] }).catch(() => ({ children: [] }))
+      ]);
+
+      f1State.events2027 = r2027.events || [];
+      f1State.events2026 = r2026.events || [];
+
+      const children = rStandings.children || [];
+      const driversBlock = children.find(c => normStr(c.name).includes('piloto')) || children[0];
+      const constrBlock = children.find(c => normStr(c.name).includes('constructor')) || children[1];
+      f1State.driversStandings = (driversBlock && driversBlock.standings && driversBlock.standings.entries) || [];
+      f1State.constructorsStandings = (constrBlock && constrBlock.standings && constrBlock.standings.entries) || [];
+
+      // Default to 2026 if there is still a live/upcoming 2026 GP, else show 2027 calendar with 2026 summary banner!
+      const hasActive2026 = f1State.events2026.some(ev => {
+        const comps = ev.competitions || [];
+        return comps.some(c => c.status && c.status.type && c.status.type.state !== 'post');
+      });
+      if (!f1State.loaded) {
+        f1State.subTab = hasActive2026 ? '2026' : '2027';
+      }
+      f1State.loaded = true;
+
+      if (activeSport === 'f1') {
+        renderF1Controls();
+        renderF1View();
+      }
+    }
+
+    function setF1SubTab(tab) {
+      f1State.subTab = tab;
+      renderF1Controls();
+      renderF1View();
+    }
+
+    function onF1Search(val) {
+      f1State.searchQuery = val || '';
+      renderF1View();
+    }
+
+    function renderF1Controls() {
+      const box = document.getElementById('proSportTopControls');
+      if (!box || activeSport !== 'f1') return;
+
+      const checoEntry = f1State.driversStandings.find(e => e.athlete && isMexicanDriverOrTeam(e.athlete.displayName, e.athlete.flag && e.athlete.flag.alt));
+      let checoRank = '-';
+      if (checoEntry) {
+        const rStat = (checoEntry.stats || []).find(s => s.name === 'rank');
+        checoRank = rStat ? `#${rStat.displayValue}` : 'Activo';
+      }
+
+      box.innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-card" onclick="setF1SubTab('2027')">
+            <div class="num">${f1State.events2027.length}</div>
+            <div class="lbl">🏁 GPs 2027</div>
+          </div>
+          <div class="stat-card" onclick="setF1SubTab('2026')">
+            <div class="num">${f1State.events2026.length}</div>
+            <div class="lbl">🏆 GPs 2026</div>
+          </div>
+          <div class="stat-card" onclick="setF1SubTab('drivers')">
+            <div class="num">${checoRank}</div>
+            <div class="lbl">🇲🇽 Checo Pérez</div>
+          </div>
+          <div class="stat-card" onclick="setF1SubTab('constructors')">
+            <div class="num">${f1State.constructorsStandings.length || 11}</div>
+            <div class="lbl">🛠️ Escuderías</div>
+          </div>
+        </div>
+
+        <div class="sport-hero-strip">
+          <div class="week-ribbon">
+            <button class="week-pill ${f1State.subTab === '2027' ? 'f1-active' : ''}" onclick="setF1SubTab('2027')">🏁 Calendario 2027 (${f1State.events2027.length} GPs)</button>
+            <button class="week-pill ${f1State.subTab === '2026' ? 'f1-active' : ''}" onclick="setF1SubTab('2026')">🏆 Resultados 2026 (${f1State.events2026.length} GPs)</button>
+            <button class="week-pill ${f1State.subTab === 'drivers' ? 'f1-active' : ''}" onclick="setF1SubTab('drivers')">🏎️ Campeonato de Pilotos</button>
+            <button class="week-pill ${f1State.subTab === 'constructors' ? 'f1-active' : ''}" onclick="setF1SubTab('constructors')">🛠️ Constructores</button>
+          </div>
+          <input type="text" class="search-box" value="${escapeHtml(f1State.searchQuery)}" placeholder="🔍 Buscar Gran Premio (ej. México, Mónaco), circuito o piloto (Checo Pérez)..." oninput="onF1Search(this.value)" />
+        </div>
+      `;
+    }
+
+    function formatF1SessionLabel(abbr) {
+      const map = {
+        'FP1': 'Práctica 1',
+        'FP2': 'Práctica 2',
+        'FP3': 'Práctica 3',
+        'Qual': 'Clasificación',
+        'SQ': 'Sprint Shootout',
+        'SR': 'Carrera Sprint',
+        'Sprint': 'Sprint',
+        'Race': '🏁 CARRERA'
+      };
+      return map[abbr] || abbr || 'Sesión';
+    }
+
+    function renderF1GpCard(ev, roundNum, yearKey) {
+      const circuitName = (ev.circuit && ev.circuit.fullName) || 'Circuito Oficial';
+      const city = (ev.circuit && ev.circuit.address && ev.circuit.address.city) || '';
+      const country = (ev.circuit && ev.circuit.address && ev.circuit.address.country) || '';
+      const locStr = [city, country].filter(Boolean).join(', ');
+      const isMx = isMexicoGP(ev.name || '', locStr);
+
+      const comps = ev.competitions || [];
+      const raceComp = comps.find(c => c.type && c.type.abbreviation === 'Race') || comps[comps.length - 1] || {};
+      const qualComp = comps.find(c => c.type && c.type.abbreviation === 'Qual');
+      const raceState = (raceComp.status && raceComp.status.type && raceComp.status.type.state) || 'pre';
+      const raceDate = new Date(raceComp.date || ev.endDate || ev.date);
+      const startDt = new Date(ev.date);
+
+      const rangeStr = `${startDt.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })} – ${raceDate.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}`.toUpperCase();
+      const raceTimeStr = raceDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+      const raceTime24 = raceDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+      let statusClass = raceState === 'in' ? 'status-in' : (raceState === 'post' ? 'status-post' : 'status-pre');
+      let statusLabel = raceState === 'in' ? '🔴 EN VIVO' : (raceState === 'post' ? '✅ Finalizado' : `⏳ ${rangeStr}`);
+
+      let innerHtml = '';
+      if (raceState === 'post' && Array.isArray(raceComp.competitors) && raceComp.competitors.length > 0) {
+        const sorted = [...raceComp.competitors].sort((a, b) => (a.order || 99) - (b.order || 99));
+        const top3 = sorted.slice(0, 3);
+        const checo = sorted.find(c => c.athlete && isMexicanDriverOrTeam(c.athlete.displayName, c.athlete.flag && c.athlete.flag.alt));
+        const medals = ['🥇 1°', '🥈 2°', '🥉 3°'];
+
+        innerHtml += `<div class="f1-podium-list">`;
+        top3.forEach((c, idx) => {
+          const ath = c.athlete || {};
+          const isMex = isMexicanDriverOrTeam(ath.displayName, ath.flag && ath.flag.alt);
+          innerHtml += `
+            <div class="f1-driver-row ${isMex ? 'is-checo' : ''}">
+              <span><strong>${medals[idx]}</strong> ${isMex ? '🇲🇽 ' : ''}${escapeHtml(ath.displayName || '')}</span>
+              <span style="color:#94a3b8; font-size:0.74rem;">${escapeHtml((ath.flag && ath.flag.alt) || '')}</span>
+            </div>
+          `;
+        });
+        if (checo && (checo.order || 99) > 3) {
+          innerHtml += `
+            <div class="f1-driver-row is-checo" style="margin-top:3px;">
+              <span>🇲🇽 <strong>P${escapeHtml(checo.order)}</strong> • ${escapeHtml(checo.athlete.displayName)}</span>
+              <span style="font-size:0.73rem;">México</span>
+            </div>
+          `;
+        }
+        innerHtml += `</div>`;
+      } else {
+        const qualStr = qualComp && qualComp.date
+          ? new Date(qualComp.date).toLocaleString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true })
+          : '';
+        innerHtml += `
+          <div class="f1-podium-list">
+            ${qualStr ? `<div class="f1-driver-row"><span style="color:#93c5fd;">⏱️ Clasificación:</span><strong>${escapeHtml(qualStr)}</strong></div>` : ''}
+            <div class="f1-driver-row"><span style="color:#fde047;">🏁 Carrera:</span><strong>${raceDate.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' })} • ${raceTimeStr} (${raceTime24} hrs)</strong></div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="match-card cat-f1 ${isMx ? 'cat-f1-mx' : ''} ${raceState === 'in' ? 'is-live' : ''}" onclick="openF1Modal('${yearKey}', '${ev.id}')">
+          <div class="card-top">
+            <div>
+              <span class="cat-chip ${isMx ? 'chip-seleccion' : 'chip-f1'}">${isMx ? '🇲🇽 GRAN PREMIO DE MÉXICO' : `🏎️ RONDA ${roundNum} • F1 ${yearKey}`}</span>
+              <div class="card-headline">${isMx ? '🇲🇽 ' : ''}${escapeHtml(ev.name || ev.shortName || 'Gran Premio')}</div>
+              <div class="card-submeta">🛣️ ${escapeHtml(circuitName)}</div>
+            </div>
+            <span class="status-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
+          </div>
+
+          ${innerHtml}
+
+          <div class="card-footer">
+            <div class="time-row">
+              <span>📅 ${escapeHtml(rangeStr)}</span>
+              <span style="color:#fde047; font-size:0.74rem;">${raceState === 'post' ? 'Clasificación completa ▶' : 'Horarios sesiones ▶'}</span>
+            </div>
+            <div style="color:#94a3b8; font-size:0.76rem;">📍 ${escapeHtml(locStr || circuitName)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderF1View() {
+      if (activeSport !== 'f1') return;
+      const container = document.getElementById('mainContent');
+      const q = normStr(f1State.searchQuery);
+
+      if (f1State.subTab === 'drivers') {
+        const rows = f1State.driversStandings.filter(e => {
+          if (!q) return true;
+          const ath = e.athlete || {};
+          return normStr(`${ath.displayName} ${(ath.flag && ath.flag.alt) || ''}`).includes(q);
+        });
+
+        let html = `
+          <div class="section-banner" style="border-left-color:#ef4444;">
+            <h2>🏎️ Campeonato Mundial de Pilotos Fórmula 1 (${rows.length})</h2>
+          </div>
+          <div class="standings-wrap">
+            <table class="standings-tbl">
+              <thead>
+                <tr><th>Pos</th><th>Piloto</th><th>País</th><th>Puntos</th></tr>
+              </thead>
+              <tbody>
+                ${rows.map(e => {
+                  const ath = e.athlete || {};
+                  const country = (ath.flag && ath.flag.alt) || '';
+                  const flagUrl = (ath.flag && ath.flag.href) || '';
+                  const isMex = isMexicanDriverOrTeam(ath.displayName, country);
+                  const stMap = {};
+                  (e.stats || []).forEach(s => { stMap[s.name] = s.displayValue; });
+                  return `
+                    <tr class="${isMex ? 'checo-tr' : ''}">
+                      <td style="font-weight:900; color:${isMex ? '#fde047' : '#cbd5e1'};">#${escapeHtml(stMap.rank || '-')}</td>
+                      <td style="display:flex; align-items:center; gap:8px;">
+                        ${flagUrl ? `<img src="${flagUrl}" width="22" height="16" style="object-fit:cover; border-radius:3px;" alt="" />` : ''}
+                        <span>${isMex ? '🇲🇽 ' : ''}${escapeHtml(ath.displayName || '')}</span>
+                      </td>
+                      <td>${escapeHtml(country)}</td>
+                      <td style="font-weight:900; color:#fde047;">${escapeHtml(stMap.championshipPts || stMap.points || '0')} pts</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      if (f1State.subTab === 'constructors') {
+        const rows = f1State.constructorsStandings.filter(e => {
+          if (!q) return true;
+          return normStr((e.team && e.team.displayName) || '').includes(q);
+        });
+
+        let html = `
+          <div class="section-banner" style="border-left-color:#ef4444;">
+            <h2>🛠️ Campeonato Mundial de Constructores Fórmula 1 (${rows.length})</h2>
+          </div>
+          <div class="standings-wrap">
+            <table class="standings-tbl">
+              <thead>
+                <tr><th>Pos</th><th>Escudería</th><th>Puntos</th></tr>
+              </thead>
+              <tbody>
+                ${rows.map(e => {
+                  const tm = e.team || {};
+                  const stMap = {};
+                  (e.stats || []).forEach(s => { stMap[s.name] = s.displayValue; });
+                  return `
+                    <tr>
+                      <td style="font-weight:900;">#${escapeHtml(stMap.rank || '-')}</td>
+                      <td style="font-weight:800; color:#f8fafc;">🏎️ ${escapeHtml(tm.displayName || '')}</td>
+                      <td style="font-weight:900; color:#fde047;">${escapeHtml(stMap.points || stMap.championshipPts || '0')} pts</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        container.innerHTML = html;
+        return;
+      }
+
+      const yearKey = f1State.subTab === '2026' ? '2026' : '2027';
+      const rawEvents = yearKey === '2026' ? f1State.events2026 : f1State.events2027;
+      const filtered = rawEvents
+        .map((ev, idx) => ({ ev, round: idx + 1 }))
+        .filter(({ ev }) => {
+          if (!q) return true;
+          const cir = (ev.circuit && ev.circuit.fullName) || '';
+          const addr = (ev.circuit && ev.circuit.address) || {};
+          let driverNames = '';
+          (ev.competitions || []).forEach(c => {
+            (c.competitors || []).slice(0, 22).forEach(p => {
+              if (p.athlete) driverNames += ' ' + p.athlete.displayName;
+            });
+          });
+          return normStr(`${ev.name} ${ev.shortName} ${cir} ${addr.city || ''} ${addr.country || ''} ${driverNames}`).includes(q);
+        });
+
+      let html = '';
+      const nextGp = f1State.events2027[0];
+      const topDriver = f1State.driversStandings[0];
+      if (!q && yearKey === '2027' && nextGp) {
+        const topName = topDriver && topDriver.athlete ? topDriver.athlete.displayName : '';
+        html += `
+          <div class="tri-alert-box" style="border-color:rgba(239,68,68,0.55); background:linear-gradient(125deg, rgba(153,27,27,0.38), rgba(15,23,42,0.95));">
+            <h3 style="color:#fca5a5;">🏎️ Radar Fórmula 1 — Temporada 2027 y Resultados 2026</h3>
+            <p>
+              • <strong>Próximo Gran Premio Inaugural 2027:</strong> <strong>${escapeHtml(nextGp.name)}</strong> (${new Date(nextGp.date).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}).<br/>
+              ${topName ? `• <strong>Campeón vigente 2026:</strong> <strong>${escapeHtml(topName)}</strong> (Toca <em>"🏆 Resultados 2026"</em> o <em>"🏎️ Campeonato de Pilotos"</em> arriba para revisar todas las carreras y resultados de <strong>🇲🇽 Sergio "Checo" Pérez</strong>).` : ''}
+            </p>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="section-banner" style="border-left-color:#ef4444;">
+          <h2>🏁 Fórmula 1 — Grandes Premios Temporada ${yearKey} (${filtered.length})</h2>
+        </div>
+      `;
+
+      if (filtered.length === 0) {
+        html += `<div class="empty-box">No se encontraron Grandes Premios con ese criterio de búsqueda.</div>`;
+      } else {
+        html += `<div class="cards-grid">${filtered.map(item => renderF1GpCard(item.ev, item.round, yearKey)).join('')}</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function openF1Modal(yearKey, eventId) {
+      const list = yearKey === '2026' ? f1State.events2026 : f1State.events2027;
+      const ev = list.find(x => String(x.id) === String(eventId));
+      if (!ev) return;
+
+      const modal = document.getElementById('matchModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+
+      const circuitName = (ev.circuit && ev.circuit.fullName) || 'Circuito Oficial';
+      const city = (ev.circuit && ev.circuit.address && ev.circuit.address.city) || '';
+      const country = (ev.circuit && ev.circuit.address && ev.circuit.address.country) || '';
+      title.textContent = `🏎️ ${ev.name || 'Gran Premio F1'}`;
+
+      let html = `
+        <div style="background:rgba(30,41,59,0.75); padding:11px 14px; border-radius:12px; margin-bottom:14px; font-size:0.85rem; color:#cbd5e1;">
+          <strong>🛣️ Circuito:</strong> ${escapeHtml(circuitName)}<br/>
+          <strong>📍 Sede:</strong> ${escapeHtml([city, country].filter(Boolean).join(', '))}
+        </div>
+      `;
+
+      const comps = ev.competitions || [];
+      comps.forEach(c => {
+        const abbr = (c.type && c.type.abbreviation) || '';
+        const sName = formatF1SessionLabel(abbr);
+        const dt = new Date(c.date || ev.date);
+        const dtFmt = dt.toLocaleString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true });
+        const st = (c.status && c.status.type && c.status.type.state) || 'pre';
+        const competitors = [...(c.competitors || [])].sort((a, b) => (a.order || 99) - (b.order || 99));
+
+        html += `
+          <div style="background:rgba(15,23,42,0.9); border:1px solid ${abbr === 'Race' ? 'rgba(251,191,36,0.5)' : 'rgba(148,163,184,0.22)'}; border-radius:12px; padding:11px 13px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="color:${abbr === 'Race' ? '#fde047' : '#93c5fd'};">${escapeHtml(sName)}</strong>
+              <span style="font-size:0.78rem; color:#a7f3d0; font-weight:700;">🕒 ${escapeHtml(dtFmt)}</span>
+            </div>
+        `;
+
+        if (st === 'post' && competitors.length > 0) {
+          const limit = abbr === 'Race' ? 10 : 5;
+          const topList = competitors.slice(0, limit);
+          const checo = competitors.find(p => p.athlete && isMexicanDriverOrTeam(p.athlete.displayName, p.athlete.flag && p.athlete.flag.alt));
+
+          topList.forEach(p => {
+            const ath = p.athlete || {};
+            const isMex = isMexicanDriverOrTeam(ath.displayName, ath.flag && ath.flag.alt);
+            html += `
+              <div style="display:flex; justify-content:space-between; font-size:0.81rem; padding:3px 6px; border-radius:6px; ${isMex ? 'background:rgba(16,185,129,0.25); color:#fde047; font-weight:800;' : 'color:#e2e8f0;'}">
+                <span><strong>P${escapeHtml(p.order)}</strong> • ${isMex ? '🇲🇽 ' : ''}${escapeHtml(ath.displayName || '')}</span>
+                <span style="color:#94a3b8;">${escapeHtml((ath.flag && ath.flag.alt) || '')}</span>
+              </div>
+            `;
+          });
+
+          if (checo && (checo.order || 99) > limit) {
+            html += `
+              <div style="display:flex; justify-content:space-between; font-size:0.81rem; padding:4px 6px; margin-top:4px; border-radius:6px; background:rgba(16,185,129,0.25); border:1px solid rgba(16,185,129,0.5); color:#fde047; font-weight:800;">
+                <span><strong>P${escapeHtml(checo.order)}</strong> • 🇲🇽 ${escapeHtml(checo.athlete.displayName)}</span>
+                <span>México</span>
+              </div>
+            `;
+          }
+        } else {
+          html += `<div style="font-size:0.79rem; color:#94a3b8;">${st === 'in' ? '🔴 Sesión en curso' : '⏳ Sesión programada (hora de México)'}</div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      body.innerHTML = html;
+      modal.classList.add('open');
     }
 
     function openInstallModal() {
@@ -2150,7 +3870,13 @@
 
     buildDateRibbon();
     loadAllData();
-    setInterval(loadAllData, 180000);
+    const initialHashSport = (location.hash || '').replace('#', '').toLowerCase();
+    if (['nfl', 'nba', 'mlb', 'nhl', 'f1'].includes(initialHashSport)) {
+      switchSport(initialHashSport);
+    }
+    setInterval(() => {
+      refreshCurrentSport();
+    }, 180000);
   </script>
 </body>
 </html>
