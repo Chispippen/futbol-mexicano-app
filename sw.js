@@ -1,8 +1,9 @@
-const CACHE_NAME = 'chichascore-v8';
+const CACHE_NAME = 'chichascore-v9';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './favicon.ico',
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png'

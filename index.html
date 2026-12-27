@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>🇲🇽 ChichaScore — Mexicanos en Europa, Fútbol MX, NFL, NBA, MLB, NHL y F1</title>
   <meta name="description" content="ChichaScore: Los Mexicanos en Europa ante todo, Liga MX, Selección Mexicana y Noticias, además de todos los partidos en vivo de NFL, NBA, MLB, NHL y Fórmula 1." />
-  <meta name="theme-color" content="#046c4e" />
+  <meta name="theme-color" content="#06281e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="ChichaScore" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json?v=9" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=9" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9" />
 
   <style>
     :root {
@@ -1327,7 +1328,9 @@
   <div class="container">
     <header>
       <div class="brand">
-        <div class="soccer-crest" id="headerCrestIcon" onclick="openLogoModal()" title="ChichaScore — Toca para elegir entre los 20 Logos">⚽</div>
+        <div class="soccer-crest" id="headerCrestIcon" style="background:transparent; border:none;" onclick="switchSport('futbol')" title="ChichaScore — Ir a Mexicanos en Europa (Principal)">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#041311"/><circle cx="60" cy="60" r="44" fill="#06281e" stroke="#10b981" stroke-width="3"/><circle cx="60" cy="60" r="30" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="16" y1="60" x2="104" y2="60" stroke="#059669" stroke-width="1.5"/><line x1="60" y1="16" x2="60" y2="104" stroke="#059669" stroke-width="1.5"/><path d="M60 60 L96 34 A44 44 0 0 1 104 60 Z" fill="#34d399" opacity="0.38"/><circle cx="82" cy="42" r="5" fill="#ef4444"/><circle cx="42" cy="38" r="4" fill="#fde047"/><circle cx="60" cy="60" r="18" fill="#052e16" stroke="#fde047" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="18" fill="#6ee7b7">CS</text></svg>
+        </div>
         <div class="brand-text">
           <h1 id="headerBrandTitle">🇲🇽 CHICHASCORE • MEXICANOS EN EUROPA</h1>
           <p id="currentDateLabel">Mexicanos en Europa • Liga MX • Selección • Noticias</p>
@@ -1335,9 +1338,6 @@
       </div>
 
       <div class="header-actions">
-        <button class="btn-logos" onclick="openLogoModal()" title="Ver y elegir entre las 20 opciones de logo para ChichaScore">
-          🎨 20 Logos
-        </button>
         <button class="btn-copy-link" id="btnCopyHeaderLink" onclick="copyAppLink(this)" title="Copiar el link de ChichaScore para pegarlo y enviarlo a cualquier celular">
           📋 Copiar Link
         </button>
@@ -2908,12 +2908,11 @@
       }
     ];
 
-    let selectedLogoId = Number(localStorage.getItem('chichascore_logo_id') || 1);
+    let selectedLogoId = 7;
 
     function applySelectedLogo(logoId) {
-      const found = CHICHASCORE_LOGOS.find(l => l.id === Number(logoId)) || CHICHASCORE_LOGOS[0];
+      const found = CHICHASCORE_LOGOS.find(l => l.id === Number(logoId)) || CHICHASCORE_LOGOS[6];
       selectedLogoId = found.id;
-      try { localStorage.setItem('chichascore_logo_id', String(found.id)); } catch {}
       const crestEl = document.getElementById('headerCrestIcon');
       if (crestEl) {
         crestEl.innerHTML = found.svg;
