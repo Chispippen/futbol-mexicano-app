@@ -1,7 +1,7 @@
 {
-  "name": "Mexicanos en Europa & Fútbol MX 360 + NFL, NBA, MLB, NHL y F1",
-  "short_name": "Fútbol MX 360",
-  "description": "Los Mexicanos en Europa ante todo, Liga MX, Selección Mexicana y Noticias, más todos los partidos de NFL, NBA, MLB, NHL y Fórmula 1.",
+  "name": "ChichaScore — Mexicanos en Europa y Deportes en Vivo",
+  "short_name": "ChichaScore",
+  "description": "ChichaScore: Los Mexicanos en Europa ante todo, Liga MX, Selección Mexicana y Noticias, más todos los partidos de NFL, NBA, MLB, NHL y Fórmula 1.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

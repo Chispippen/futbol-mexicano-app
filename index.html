@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>🇲🇽 Mexicanos en Europa & Fútbol MX 360 + NFL, NBA, MLB, NHL y F1</title>
-  <meta name="description" content="Los Mexicanos en Europa ante todo, Liga MX, Selección Mexicana y Noticias, además de todos los partidos en vivo de NFL, NBA, MLB, NHL y Fórmula 1." />
+  <title>🇲🇽 ChichaScore — Mexicanos en Europa, Fútbol MX, NFL, NBA, MLB, NHL y F1</title>
+  <meta name="description" content="ChichaScore: Los Mexicanos en Europa ante todo, Liga MX, Selección Mexicana y Noticias, además de todos los partidos en vivo de NFL, NBA, MLB, NHL y Fórmula 1." />
   <meta name="theme-color" content="#046c4e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Fútbol MX 360" />
+  <meta name="apple-mobile-web-app-title" content="ChichaScore" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -84,12 +84,12 @@
     }
 
     .soccer-crest {
-      width: 58px;
-      height: 58px;
+      width: 60px;
+      height: 60px;
       flex-shrink: 0;
-      border-radius: 50%;
+      border-radius: 16px;
       background: conic-gradient(#00a859 0deg 120deg, #ffffff 120deg 240deg, #ef2b2d 240deg 360deg);
-      border: 3px solid var(--mx-gold);
+      border: 2px solid var(--mx-gold);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -97,6 +97,77 @@
       box-shadow: 0 0 20px rgba(251, 191, 36, 0.45);
       cursor: pointer;
       user-select: none;
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .soccer-crest svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .btn-logos {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #f472b6;
+      background: linear-gradient(135deg, #db2777, #9333ea);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(219, 39, 119, 0.38);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-logos:hover {
+      transform: translateY(-2px);
+    }
+
+    .logo-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .logo-option-card {
+      background: rgba(20, 31, 56, 0.92);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .logo-option-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--mx-gold);
+    }
+
+    .logo-option-card.selected {
+      border-color: #34d399;
+      background: linear-gradient(145deg, rgba(6, 95, 70, 0.48), rgba(15, 23, 42, 0.96));
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.32);
+    }
+
+    .logo-svg-preview {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 8px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo-svg-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .brand-text h1 {
@@ -1256,21 +1327,24 @@
   <div class="container">
     <header>
       <div class="brand">
-        <div class="soccer-crest" id="headerCrestIcon" onclick="switchSport('futbol')" title="Ir a Los Mexicanos en Europa (Principal)">⚽</div>
+        <div class="soccer-crest" id="headerCrestIcon" onclick="openLogoModal()" title="ChichaScore — Toca para elegir entre los 20 Logos">⚽</div>
         <div class="brand-text">
-          <h1 id="headerBrandTitle">🇲🇽 MEXICANOS EN EUROPA • FÚTBOL 360</h1>
+          <h1 id="headerBrandTitle">🇲🇽 CHICHASCORE • MEXICANOS EN EUROPA</h1>
           <p id="currentDateLabel">Mexicanos en Europa • Liga MX • Selección • Noticias</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button class="btn-copy-link" id="btnCopyHeaderLink" onclick="copyAppLink(this)" title="Copiar el link de la aplicación para pegarlo y enviarlo a cualquier celular">
+        <button class="btn-logos" onclick="openLogoModal()" title="Ver y elegir entre las 20 opciones de logo para ChichaScore">
+          🎨 20 Logos
+        </button>
+        <button class="btn-copy-link" id="btnCopyHeaderLink" onclick="copyAppLink(this)" title="Copiar el link de ChichaScore para pegarlo y enviarlo a cualquier celular">
           📋 Copiar Link
         </button>
-        <button class="btn-share-native" onclick="shareAppLink()" title="Compartir link de la aplicación por mensaje, WhatsApp, correo o AirDrop">
+        <button class="btn-share-native" onclick="shareAppLink()" title="Compartir link de ChichaScore por mensaje, WhatsApp, correo o AirDrop">
           📤 Compartir Link
         </button>
-        <button class="btn-whatsapp" onclick="shareViaWhatsApp()" title="Compartir aplicación por WhatsApp">
+        <button class="btn-whatsapp" onclick="shareViaWhatsApp()" title="Compartir ChichaScore por WhatsApp">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2.01c-5.518 0-9.998 4.48-9.998 9.998 0 1.763.46 3.485 1.333 5.003L2 22l5.122-1.343a9.957 9.957 0 0 0 4.908 1.296h.004c5.517 0 9.997-4.48 9.997-9.998 0-2.671-1.04-5.182-2.928-7.07A9.935 9.935 0 0 0 12.031 2.01zm5.826 14.324c-.246.693-1.431 1.326-1.996 1.41-.513.077-1.163.11-1.878-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.952-4.313-5.102-4.513-.15-.2-1.218-1.621-1.218-3.092 0-1.471.77-2.194 1.044-2.494.274-.3.598-.375.797-.375.2 0 .4.002.574.01.184.009.431-.07.674.515.25.6.848 2.071.923 2.221.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.314.39-.449.525-.15.15-.306.312-.131.612.175.3.777 1.282 1.668 2.077 1.146 1.022 2.112 1.339 2.412 1.489.3.15.474.125.649-.075.175-.2.748-.874.948-1.174.2-.3.399-.25.673-.15.275.1 1.746.824 2.046.974.3.15.499.225.574.35.074.125.074.724-.172 1.417z"/></svg>
           <span>WhatsApp</span>
         </button>
@@ -1391,10 +1465,24 @@
   <div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeModal('installModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📲 Instalar App en tu Celular</h3>
+        <h3>📲 Instalar ChichaScore en tu Celular</h3>
         <button class="close-btn" onclick="closeModal('installModal')">✕</button>
       </div>
       <div id="installModalBody" class="install-steps"></div>
+    </div>
+  </div>
+
+  <!-- 20 Logo Options Modal -->
+  <div class="modal-backdrop" id="logoModal" onclick="if(event.target===this) closeModal('logoModal')">
+    <div class="modal-box" style="max-width:780px;">
+      <div class="modal-header">
+        <h3>🎨 Elige tu Logo Oficial de ChichaScore (20 Opciones)</h3>
+        <button class="close-btn" onclick="closeModal('logoModal')">✕</button>
+      </div>
+      <p style="font-size:0.85rem; color:#cbd5e1; margin-bottom:8px;">
+        Toca cualquiera de los <strong>20 logos</strong> para probarlo al instante en el encabezado de <strong>ChichaScore</strong>, y dime el número de tu favorito para dejarlo fijo como icono de descarga.
+      </p>
+      <div id="logoGalleryBody" class="logo-gallery-grid"></div>
     </div>
   </div>
 
@@ -2661,8 +2749,8 @@
 
     async function shareAppLink() {
       const shareData = {
-        title: '🇲🇽 Mexicanos en Europa & Deportes 360',
-        text: '🇲🇽⚽ Abre o instala la App de Mexicanos en Europa, Liga MX, Selección Mexicana, NFL, NBA, MLB, NHL y Fórmula 1 en tu celular:',
+        title: '🇲🇽 ChichaScore — Mexicanos en Europa & Deportes en Vivo',
+        text: '🇲🇽⚽ Abre o instala ChichaScore (Mexicanos en Europa, Liga MX, Selección Mexicana, NFL, NBA, MLB, NHL y Fórmula 1) en tu celular:',
         url: APP_PUBLIC_URL
       };
 
@@ -2681,16 +2769,180 @@
     }
 
     function shareViaSms() {
-      const msg = `🇲🇽⚽ Abre o instala la App Mexicanos en Europa & Deportes 360 en tu celular: ${APP_PUBLIC_URL}`;
+      const msg = `🇲🇽⚽ Abre o instala ChichaScore en tu celular (Mexicanos en Europa, Liga MX, NFL, NBA, MLB, NHL y F1): ${APP_PUBLIC_URL}`;
       const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
       window.location.href = `sms:${sep}body=${encodeURIComponent(msg)}`;
     }
 
     function shareViaWhatsApp() {
       const shareUrl = APP_PUBLIC_URL;
-      const text = `🇲🇽⚽ *¡Te comparto la App Mexicanos en Europa & Deportes 360!*\n\nConsulta en vivo horarios, marcadores y estadísticas de:\n• 🌍 *Los Mexicanos en Europa y el extranjero (ante todo)*\n• 🦅 Toda la Liga MX y Selección Mexicana\n• 🏈 Todos los partidos de la NFL\n• 🏀 NBA • ⚾ MLB • 🏒 NHL • 🏎️ Fórmula 1\n\nÁbrela o bájala a tu celular aquí:\n👉 ${shareUrl}`;
+      const text = `🇲🇽⚽ *¡Te comparto la App ChichaScore!*\n\nConsulta en vivo horarios, marcadores y estadísticas de:\n• 🌍 *Los Mexicanos en Europa y el extranjero (ante todo)*\n• 🦅 Toda la Liga MX y Selección Mexicana\n• 🏈 Todos los partidos de la NFL\n• 🏀 NBA • ⚾ MLB • 🏒 NHL • 🏎️ Fórmula 1\n\nÁbrela o bájala a tu celular aquí:\n👉 ${shareUrl}`;
       const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 20 CUSTOM VECTOR LOGOS FOR CHICHASCORE
+    // =========================================================================
+
+    const CHICHASCORE_LOGOS = [
+      {
+        id: 1,
+        name: 'Escudo Real Tricolor',
+        desc: 'Escudo europeo clásico verde, blanco y rojo con corona y monograma CS en oro.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1528"/><stop offset="100%" stop-color="#172554"/></linearGradient><linearGradient id="g1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="url(#g1a)"/><path d="M42 22 L48 12 L60 20 L72 12 L78 22 Z" fill="url(#g1b)"/><path d="M26 28 H94 V64 C94 86 60 104 60 104 C60 104 26 86 26 64 Z" fill="#00a859"/><path d="M49 28 H71 V97 L60 104 L49 97 Z" fill="#ffffff"/><path d="M71 28 H94 V64 C94 81 79 94 71 98 Z" fill="#ef2b2d"/><path d="M26 28 H94 V64 C94 86 60 104 60 104 C60 104 26 86 26 64 Z" fill="none" stroke="url(#g1b)" stroke-width="5"/><circle cx="60" cy="62" r="21" fill="#0f172a" stroke="url(#g1b)" stroke-width="3"/><text x="60" y="69" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="21" fill="#fde047">CS</text></svg>`
+      },
+      {
+        id: 2,
+        name: 'Chícharo de Oro Pro',
+        desc: 'Vaina deportiva esmeralda con 3 esferas (fútbol, americano/básquet y oro) + CS.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#022c22"/><stop offset="100%" stop-color="#0f172a"/></linearGradient><linearGradient id="g2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="url(#g2a)"/><path d="M22 86 C20 46 52 20 96 24 C96 64 68 94 22 86 Z" fill="url(#g2b)" stroke="#fde047" stroke-width="3.5"/><circle cx="43" cy="67" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><polygon points="43,60 48,64 46,70 40,70 38,64" fill="#0f172a"/><circle cx="62" cy="52" r="12" fill="#fb923c" stroke="#7c2d12" stroke-width="2"/><line x1="53" y1="52" x2="71" y2="52" stroke="#7c2d12" stroke-width="2"/><circle cx="80" cy="38" r="11" fill="#fde047" stroke="#b45309" stroke-width="2"/><text x="60" y="106" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="16" fill="#fde047" letter-spacing="1">CHICHA</text></svg>`
+      },
+      {
+        id: 3,
+        name: 'Marcador Estadio LED',
+        desc: 'Tablero electrónico nocturno con pantalla LED neón, indicador LIVE y dígitos CS.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#050811"/><rect x="12" y="20" width="96" height="80" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/><rect x="18" y="26" width="84" height="20" rx="5" fill="#1e293b"/><circle cx="28" cy="36" r="5" fill="#ef4444"/><text x="63" y="41" text-anchor="middle" font-family="Segoe UI,monospace" font-weight="900" font-size="13" fill="#f8fafc">LIVE 90'</text><rect x="20" y="52" width="36" height="40" rx="6" fill="#022c22" stroke="#10b981" stroke-width="2"/><rect x="64" y="52" width="36" height="40" rx="6" fill="#450a0a" stroke="#ef4444" stroke-width="2"/><text x="38" y="81" text-anchor="middle" font-family="Consolas,monospace" font-weight="900" font-size="28" fill="#4ade80">C</text><text x="82" y="81" text-anchor="middle" font-family="Consolas,monospace" font-weight="900" font-size="28" fill="#fde047">S</text></svg>`
+      },
+      {
+        id: 4,
+        name: 'Águila Imperial Azteca',
+        desc: 'Alas doradas geométricas de águila mexicana abrazando balón tricolor y sello CS.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="#091020"/><path d="M12 44 L44 52 L34 64 L16 58 Z M108 44 L76 52 L86 64 L104 58 Z" fill="url(#g4a)"/><path d="M18 30 L50 46 L42 56 L14 40 Z M102 30 L70 46 L78 56 L106 40 Z" fill="url(#g4a)"/><polygon points="60,18 69,34 60,30 51,34" fill="url(#g4a)"/><circle cx="60" cy="60" r="25" fill="#0f172a" stroke="url(#g4a)" stroke-width="4"/><path d="M40 60 A20 20 0 0 1 60 40 V80 A20 20 0 0 1 40 60 Z" fill="#00a859" opacity="0.85"/><path d="M80 60 A20 20 0 0 0 60 40 V80 A20 20 0 0 0 80 60 Z" fill="#ef2b2d" opacity="0.85"/><text x="60" y="68" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="24" fill="#ffffff">CS</text><text x="60" y="104" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="13" fill="#fde047">SCORE</text></svg>`
+      },
+      {
+        id: 5,
+        name: 'Balón en Llamas Chispa',
+        desc: 'Cometa de fuego tricolor y dorado cruzando a toda velocidad con balón central.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g5a" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#00a859"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ef4444"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="#0b1120"/><path d="M16 98 C24 66 44 44 84 22 C74 46 98 42 96 64 C80 92 48 104 16 98 Z" fill="url(#g5a)"/><circle cx="68" cy="52" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="3"/><polygon points="68,40 76,46 73,56 63,56 60,46" fill="#0f172a"/><rect x="20" y="78" width="58" height="24" rx="8" fill="#0f172a" stroke="#fde047" stroke-width="2.5"/><text x="49" y="95" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="16" fill="#fde047">CS</text></svg>`
+      },
+      {
+        id: 6,
+        name: 'Hexágono Champions Oro',
+        desc: 'Insignia hexagonal negro obsidiana con doble bisel de oro 24k y estrella élite.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g6a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="#090d16"/><polygon points="60,12 102,36 102,84 60,108 18,84 18,36" fill="#111827" stroke="url(#g6a)" stroke-width="5"/><polygon points="60,21 94,40 94,80 60,99 26,80 26,40" fill="none" stroke="#00a859" stroke-width="2"/><polygon points="60,25 63,32 70,32 64,36 66,43 60,39 54,43 56,36 50,32 57,32" fill="#fde047"/><text x="60" y="76" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="34" fill="url(#g6a)">CS</text></svg>`
+      },
+      {
+        id: 7,
+        name: 'Radar 360° Europa Live',
+        desc: 'Escáner neón esmeralda con barrido en vivo rastreando partidos en Europa y EUA.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#041311"/><circle cx="60" cy="60" r="44" fill="#06281e" stroke="#10b981" stroke-width="3"/><circle cx="60" cy="60" r="30" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="16" y1="60" x2="104" y2="60" stroke="#059669" stroke-width="1.5"/><line x1="60" y1="16" x2="60" y2="104" stroke="#059669" stroke-width="1.5"/><path d="M60 60 L96 34 A44 44 0 0 1 104 60 Z" fill="#34d399" opacity="0.38"/><circle cx="82" cy="42" r="5" fill="#ef4444"/><circle cx="42" cy="38" r="4" fill="#fde047"/><circle cx="60" cy="60" r="18" fill="#052e16" stroke="#fde047" stroke-width="2.5"/><text x="60" y="66" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="18" fill="#6ee7b7">CS</text></svg>`
+      },
+      {
+        id: 8,
+        name: 'Corona Rey ChichaScore',
+        desc: 'Medallón verde imperial con corona real de 5 puntas en oro y listón tricolor.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#061c17"/><circle cx="60" cy="64" r="42" fill="#0b2922" stroke="#fbbf24" stroke-width="4"/><path d="M34 46 L38 26 L50 37 L60 22 L70 37 L82 26 L86 46 Z" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5"/><text x="60" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="30" fill="#ffffff">CS</text><rect x="30" y="88" width="20" height="6" fill="#00a859"/><rect x="50" y="88" width="20" height="6" fill="#ffffff"/><rect x="70" y="88" width="20" height="6" fill="#ef2b2d"/></svg>`
+      },
+      {
+        id: 9,
+        name: 'Reflectores de Estadio',
+        desc: 'Cancha nocturna iluminada por haces de luz cruzados bajo el arco de un gran estadio.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#081121"/><polygon points="20,18 34,18 76,92 44,92" fill="#fde047" opacity="0.22"/><polygon points="100,18 86,18 44,92 76,92" fill="#38bdf8" opacity="0.22"/><path d="M14 86 Q60 66 106 86 L106 106 L14 106 Z" fill="#059669"/><path d="M14 48 Q60 16 106 48" fill="none" stroke="#e2e8f0" stroke-width="4"/><circle cx="24" cy="22" r="5" fill="#fef08a"/><circle cx="96" cy="22" r="5" fill="#fef08a"/><circle cx="60" cy="64" r="22" fill="#0f172a" stroke="#fbbf24" stroke-width="3.5"/><text x="60" y="72" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="22" fill="#fde047">CS</text></svg>`
+      },
+      {
+        id: 10,
+        name: 'El Chícharo Crack',
+        desc: 'Mascota carismática de chícharo futbolista con banda tricolor guerrera en la frente.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g10a" cx="40%" cy="35%" r="65%"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></radialGradient></defs><rect width="120" height="120" rx="26" fill="#0b1526"/><circle cx="60" cy="62" r="38" fill="url(#g10a)" stroke="#fde047" stroke-width="3"/><rect x="24" y="42" width="24" height="10" fill="#00a859"/><rect x="48" y="42" width="24" height="10" fill="#ffffff"/><rect x="72" y="42" width="24" height="10" fill="#ef2b2d"/><rect x="24" y="42" width="72" height="10" fill="none" stroke="#0f172a" stroke-width="2"/><circle cx="47" cy="63" r="5.5" fill="#0f172a"/><circle cx="73" cy="63" r="5.5" fill="#0f172a"/><circle cx="49" cy="61" r="2" fill="#ffffff"/><circle cx="75" cy="61" r="2" fill="#ffffff"/><path d="M46 78 Q60 88 74 78" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/><text x="60" y="22" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="13" fill="#fde047">CHICHASCORE</text></svg>`
+      },
+      {
+        id: 11,
+        name: 'Estrella 5 Grandes Ligas',
+        desc: 'Estrella dorada que une el Fútbol mexicano al centro con NFL, NBA, MLB, NHL y F1.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#0c1326"/><circle cx="60" cy="60" r="45" fill="#172554" stroke="#38bdf8" stroke-width="2.5"/><polygon points="60,15 71,44 102,44 77,63 86,93 60,75 34,93 43,63 18,44 49,44" fill="#fbbf24" stroke="#ffffff" stroke-width="2"/><circle cx="60" cy="59" r="17" fill="#046c4e" stroke="#ef2b2d" stroke-width="3"/><text x="60" y="65" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="17" fill="#ffffff">CS</text></svg>`
+      },
+      {
+        id: 12,
+        name: 'Rayo Explosivo CS Bolt',
+        desc: 'Escudo diagonal verde esmeralda y rojo carmesí partido por un rayo eléctrico dorado.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#00a859"/><polygon points="120,0 120,120 0,120" fill="#dc2626"/><rect x="4" y="4" width="112" height="112" rx="23" fill="none" stroke="#fde047" stroke-width="4"/><polygon points="68,10 36,64 58,64 48,110 86,52 63,52" fill="#fde047" stroke="#0f172a" stroke-width="3"/><circle cx="32" cy="34" r="15" fill="#0f172a" stroke="#ffffff" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="16" fill="#fde047">C</text><circle cx="88" cy="86" r="15" fill="#0f172a" stroke="#ffffff" stroke-width="2"/><text x="88" y="92" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="16" fill="#fde047">S</text></svg>`
+      },
+      {
+        id: 13,
+        name: 'Pizarrón Táctico DT',
+        desc: 'Cancha táctica de entrenador con jugada maestra de gol en oro e iniciales CS.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#065f46"/><rect x="10" y="10" width="100" height="100" rx="18" fill="none" stroke="#a7f3d0" stroke-width="2.5"/><line x1="10" y1="60" x2="110" y2="60" stroke="#a7f3d0" stroke-width="2"/><circle cx="60" cy="60" r="18" fill="none" stroke="#a7f3d0" stroke-width="2"/><rect x="36" y="10" width="48" height="18" fill="none" stroke="#a7f3d0" stroke-width="2"/><path d="M30 88 Q42 50 76 30" fill="none" stroke="#fde047" stroke-width="4" stroke-dasharray="6 4"/><polygon points="82,25 70,27 78,36" fill="#fde047"/><text x="28" y="44" font-family="Segoe UI,sans-serif" font-weight="900" font-size="16" fill="#fca5a5">✕</text><rect x="34" y="54" width="52" height="32" rx="9" fill="#0f172a" stroke="#fde047" stroke-width="2.5"/><text x="60" y="77" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="22" fill="#ffffff">CS</text></svg>`
+      },
+      {
+        id: 14,
+        name: 'Cronómetro Minuto 90+',
+        desc: 'Reloj deportivo de precisión para medir minutos jugados, goles y tiempo agregado.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#0c1220"/><rect x="52" y="10" width="16" height="8" rx="3" fill="#fbbf24"/><line x1="60" y1="18" x2="60" y2="25" stroke="#fbbf24" stroke-width="5"/><line x1="86" y1="28" x2="93" y2="21" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="66" r="40" fill="#111827" stroke="#fbbf24" stroke-width="4"/><path d="M60 26 A40 40 0 0 1 100 66" fill="none" stroke="#ef4444" stroke-width="5"/><path d="M20 66 A40 40 0 0 1 60 26" fill="none" stroke="#00a859" stroke-width="5"/><line x1="60" y1="66" x2="80" y2="46" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/><text x="60" y="78" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="24" fill="#ffffff">CS</text><text x="60" y="94" text-anchor="middle" font-family="Consolas,monospace" font-weight="900" font-size="12" fill="#6ee7b7">90+3'</text></svg>`
+      },
+      {
+        id: 15,
+        name: 'Golazo en la Red',
+        desc: 'Red de portería en perspectiva neón vibrando con un disparo dorado imparable.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#061523"/><g stroke="#0ea5e9" stroke-width="1.5" opacity="0.45"><line x1="0" y1="25" x2="120" y2="55"/><line x1="0" y1="50" x2="120" y2="80"/><line x1="0" y1="75" x2="120" y2="105"/><line x1="25" y1="0" x2="5" y2="120"/><line x1="55" y1="0" x2="35" y2="120"/><line x1="85" y1="0" x2="65" y2="120"/><line x1="115" y1="0" x2="95" y2="120"/></g><path d="M18 92 Q48 76 72 52" fill="none" stroke="#10b981" stroke-width="7" stroke-linecap="round"/><circle cx="74" cy="46" r="24" fill="#0f172a" stroke="#fde047" stroke-width="4"/><text x="74" y="54" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="22" fill="#fde047">CS</text><text x="40" y="106" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="14" fill="#ffffff">GOL!</text></svg>`
+      },
+      {
+        id: 16,
+        name: 'Retro Mundial México 86',
+        desc: 'Estética clásica mexicana con franjas geométricas paralelas tricolor estilo Mundial.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#14110f"/><rect x="10" y="10" width="100" height="100" rx="20" fill="none" stroke="#00a859" stroke-width="4"/><rect x="16" y="16" width="88" height="88" rx="16" fill="none" stroke="#ffffff" stroke-width="3"/><rect x="22" y="22" width="76" height="76" rx="12" fill="none" stroke="#ef2b2d" stroke-width="4"/><text x="60" y="66" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="32" fill="#fde047">CS</text><text x="60" y="85" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="12" fill="#ffffff" letter-spacing="2">MÉXICO</text></svg>`
+      },
+      {
+        id: 17,
+        name: 'Cyber Neón eSports',
+        desc: 'Escudo futurista láser en azul cobalto, cian eléctrico y verde neón de alto contraste.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g17a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#4ade80"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="#07051a"/><path d="M60 14 L98 30 L90 82 L60 106 L30 82 L22 30 Z" fill="#11102e" stroke="url(#g17a)" stroke-width="4"/><path d="M60 22 L89 35 L83 77 L60 96 L37 77 L31 35 Z" fill="none" stroke="#f43f5e" stroke-width="2"/><text x="60" y="70" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="31" fill="url(#g17a)">CS</text></svg>`
+      },
+      {
+        id: 18,
+        name: 'Copa Dorada Internacional',
+        desc: 'Trofeo de campeón internacional en oro brillante con listones verde y rojo.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g18a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs><rect width="120" height="120" rx="26" fill="#0f172a"/><path d="M24 30 H36 V48 C24 48 20 38 24 30 Z" fill="#00a859"/><path d="M96 30 H84 V48 C96 48 100 38 96 30 Z" fill="#ef2b2d"/><path d="M34 22 H86 V50 C86 68 72 78 60 80 C48 78 34 68 34 50 Z" fill="url(#g18a)"/><rect x="53" y="78" width="14" height="16" fill="url(#g18a)"/><rect x="38" y="94" width="44" height="10" rx="4" fill="#b45309"/><text x="60" y="57" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="24" fill="#0f172a">CS</text></svg>`
+      },
+      {
+        id: 19,
+        name: 'Globo México–Europa',
+        desc: 'Planeta deportivo con arco luminoso transatlántico conectando México con Europa.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#06101f"/><circle cx="60" cy="60" r="42" fill="#0c2d48" stroke="#38bdf8" stroke-width="3"/><ellipse cx="60" cy="60" rx="22" ry="42" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/><line x1="18" y1="60" x2="102" y2="60" stroke="#38bdf8" stroke-width="1.5" opacity="0.6"/><path d="M28 68 Q58 20 90 44" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="68" r="5" fill="#00a859" stroke="#ffffff" stroke-width="1.5"/><circle cx="90" cy="44" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/><rect x="35" y="64" width="50" height="26" rx="8" fill="#0f172a" stroke="#fde047" stroke-width="2"/><text x="60" y="83" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="19" fill="#fde047">CS</text></svg>`
+      },
+      {
+        id: 20,
+        name: 'Minimalista Premium C•S',
+        desc: 'Estilo App Store moderno en negro mate con aro tricolor fino y punto rojo LIVE.',
+        svg: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="28" fill="#09090b"/><circle cx="60" cy="60" r="44" fill="none" stroke="#27272a" stroke-width="5"/><path d="M60 16 A44 44 0 0 1 104 60" fill="none" stroke="#ef2b2d" stroke-width="5"/><path d="M16 60 A44 44 0 0 1 60 16" fill="none" stroke="#00a859" stroke-width="5"/><path d="M32 88 A44 44 0 0 0 88 88" fill="none" stroke="#ffffff" stroke-width="5"/><text x="56" y="73" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="900" font-size="36" fill="#ffffff">CS</text><circle cx="86" cy="40" r="6" fill="#ef4444"/></svg>`
+      }
+    ];
+
+    let selectedLogoId = Number(localStorage.getItem('chichascore_logo_id') || 1);
+
+    function applySelectedLogo(logoId) {
+      const found = CHICHASCORE_LOGOS.find(l => l.id === Number(logoId)) || CHICHASCORE_LOGOS[0];
+      selectedLogoId = found.id;
+      try { localStorage.setItem('chichascore_logo_id', String(found.id)); } catch {}
+      const crestEl = document.getElementById('headerCrestIcon');
+      if (crestEl) {
+        crestEl.innerHTML = found.svg;
+        crestEl.style.background = 'transparent';
+        crestEl.style.border = 'none';
+      }
+    }
+
+    function openLogoModal() {
+      const modal = document.getElementById('logoModal');
+      const grid = document.getElementById('logoGalleryBody');
+      if (!modal || !grid) return;
+
+      grid.innerHTML = CHICHASCORE_LOGOS.map(l => `
+        <div class="logo-option-card ${l.id === selectedLogoId ? 'selected' : ''}" onclick="selectLogoFromModal(${l.id})">
+          <div style="font-size:0.72rem; font-weight:900; color:#fde047; margin-bottom:5px;">OPCIÓN #${l.id}</div>
+          <div class="logo-svg-preview">${l.svg}</div>
+          <div style="font-size:0.83rem; font-weight:800; color:#f8fafc; margin-bottom:3px;">${escapeHtml(l.name)}</div>
+          <div style="font-size:0.71rem; color:#94a3b8; line-height:1.3;">${escapeHtml(l.desc)}</div>
+        </div>
+      `).join('');
+
+      modal.classList.add('open');
+    }
+
+    function selectLogoFromModal(id) {
+      applySelectedLogo(id);
+      openLogoModal();
+      showCopyToast(`🎨 Logo #${id} aplicado en vista previa. ¡Dime si quieres dejar el #${id} como icono oficial!`);
     }
 
     // =========================================================================
@@ -2698,12 +2950,12 @@
     // =========================================================================
 
     const SPORT_BRAND_META = {
-      futbol: { icon: '⚽', title: '🇲🇽 MEXICANOS EN EUROPA • FÚTBOL 360', placeholder: '🔍 Buscar jugador mexicano, club Liga MX, Selección o torneo...' },
-      nfl:    { icon: '🏈', title: '🏈 NFL EN VIVO • TODOS LOS PARTIDOS', placeholder: '🔍 Buscar equipo NFL (Chiefs, Cowboys, 49ers, Bills...)...' },
-      nba:    { icon: '🏀', title: '🏀 NBA EN VIVO • TODOS LOS PARTIDOS', placeholder: '🔍 Buscar equipo o estrella de la NBA...' },
-      mlb:    { icon: '⚾', title: '⚾ MAJOR LEAGUE BASEBALL (MLB)', placeholder: '🔍 Buscar equipo de Grandes Ligas (Dodgers, Yankees...)...' },
-      nhl:    { icon: '🏒', title: '🏒 NHL EN VIVO • TODOS LOS PARTIDOS', placeholder: '🔍 Buscar equipo de la NHL...' },
-      f1:     { icon: '🏎️', title: '🏎️ FÓRMULA 1 • CALENDARIO Y CAMPEONATOS', placeholder: '🔍 Buscar Gran Premio, circuito o piloto (Checo Pérez)...' }
+      futbol: { icon: '⚽', title: '🇲🇽 CHICHASCORE • MEXICANOS EN EUROPA', placeholder: '🔍 Buscar jugador mexicano, club Liga MX, Selección o torneo...' },
+      nfl:    { icon: '🏈', title: '🏈 CHICHASCORE • NFL EN VIVO', placeholder: '🔍 Buscar equipo NFL (Chiefs, Cowboys, 49ers, Bills...)...' },
+      nba:    { icon: '🏀', title: '🏀 CHICHASCORE • NBA EN VIVO', placeholder: '🔍 Buscar equipo o estrella de la NBA...' },
+      mlb:    { icon: '⚾', title: '⚾ CHICHASCORE • MLB GRANDES LIGAS', placeholder: '🔍 Buscar equipo de Grandes Ligas (Dodgers, Yankees...)...' },
+      nhl:    { icon: '🏒', title: '🏒 CHICHASCORE • NHL EN VIVO', placeholder: '🔍 Buscar equipo de la NHL...' },
+      f1:     { icon: '🏎️', title: '🏎️ CHICHASCORE • FÓRMULA 1', placeholder: '🔍 Buscar Gran Premio, circuito o piloto (Checo Pérez)...' }
     };
 
     function escapeHtml(s) {
@@ -2725,10 +2977,9 @@
       });
 
       const meta = SPORT_BRAND_META[sport] || SPORT_BRAND_META.futbol;
-      const crestEl = document.getElementById('headerCrestIcon');
       const titleEl = document.getElementById('headerBrandTitle');
       const searchEl = document.getElementById('searchInput');
-      if (crestEl) crestEl.textContent = meta.icon;
+      applySelectedLogo(selectedLogoId);
       if (titleEl) titleEl.textContent = meta.title;
       if (searchEl) searchEl.placeholder = meta.placeholder;
 
@@ -4049,6 +4300,7 @@
       document.getElementById(id).classList.remove('open');
     }
 
+    applySelectedLogo(selectedLogoId);
     buildDateRibbon();
     loadAllData();
     const initialHashSport = (location.hash || '').replace('#', '').toLowerCase();
