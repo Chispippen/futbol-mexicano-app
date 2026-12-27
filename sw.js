@@ -1,4 +1,4 @@
-const CACHE_NAME = 'futbol-mx-360-v6';
+const CACHE_NAME = 'futbol-mx-360-v7';
 const ASSETS = [
   './',
   './index.html',

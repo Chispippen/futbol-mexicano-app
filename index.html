@@ -170,6 +170,91 @@
       flex-shrink: 0;
     }
 
+    .btn-copy-link {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #7dd3fc;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.42);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-copy-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-copy-link.copied {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #6ee7b7;
+    }
+
+    .btn-share-native {
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1.5px solid #c4b5fd;
+      background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.38);
+      transition: transform 0.18s ease;
+    }
+
+    .btn-share-native:hover {
+      transform: translateY(-2px);
+    }
+
+    .copy-toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: linear-gradient(135deg, #065f46, #0f172a);
+      border: 2px solid #34d399;
+      color: #ecfdf5;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .link-input-readonly {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: rgba(7, 13, 25, 0.95);
+      color: #7dd3fc;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: center;
+      outline: none;
+      margin-top: 4px;
+    }
+
     .btn-refresh {
       padding: 10px 14px;
       border-radius: 12px;
@@ -1179,14 +1264,22 @@
       </div>
 
       <div class="header-actions">
+        <button class="btn-copy-link" id="btnCopyHeaderLink" onclick="copyAppLink(this)" title="Copiar el link de la aplicación para pegarlo y enviarlo a cualquier celular">
+          📋 Copiar Link
+        </button>
+        <button class="btn-share-native" onclick="shareAppLink()" title="Compartir link de la aplicación por mensaje, WhatsApp, correo o AirDrop">
+          📤 Compartir Link
+        </button>
         <button class="btn-whatsapp" onclick="shareViaWhatsApp()" title="Compartir aplicación por WhatsApp">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2.01c-5.518 0-9.998 4.48-9.998 9.998 0 1.763.46 3.485 1.333 5.003L2 22l5.122-1.343a9.957 9.957 0 0 0 4.908 1.296h.004c5.517 0 9.997-4.48 9.997-9.998 0-2.671-1.04-5.182-2.928-7.07A9.935 9.935 0 0 0 12.031 2.01zm5.826 14.324c-.246.693-1.431 1.326-1.996 1.41-.513.077-1.163.11-1.878-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.952-4.313-5.102-4.513-.15-.2-1.218-1.621-1.218-3.092 0-1.471.77-2.194 1.044-2.494.274-.3.598-.375.797-.375.2 0 .4.002.574.01.184.009.431-.07.674.515.25.6.848 2.071.923 2.221.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.314.39-.449.525-.15.15-.306.312-.131.612.175.3.777 1.282 1.668 2.077 1.146 1.022 2.112 1.339 2.412 1.489.3.15.474.125.649-.075.175-.2.748-.874.948-1.174.2-.3.399-.25.673-.15.275.1 1.746.824 2.046.974.3.15.499.225.574.35.074.125.074.724-.172 1.417z"/></svg>
-          <span>Compartir por WhatsApp</span>
+          <span>WhatsApp</span>
         </button>
-        <button class="btn-install" id="btnInstallApp" onclick="openInstallModal()">📲 Bajar a mi Celular</button>
+        <button class="btn-install" id="btnInstallApp" onclick="openInstallModal()">📲 Poner en Celular / QR</button>
         <button class="btn-refresh" onclick="refreshCurrentSport()">🔄 En Vivo</button>
       </div>
     </header>
+
+    <div id="copyToast" class="copy-toast">✅ ¡Link copiado! Pégalo para enviarlo o abrirlo en cualquier celular.</div>
 
     <!-- Always-accessible priority banner when viewing another sport -->
     <div class="priority-mx-banner" id="returnToMexicanosBar" onclick="switchSport('futbol')">
@@ -2500,11 +2593,97 @@
       }
     }
 
-    function copyAppLink() {
-      navigator.clipboard.writeText(APP_PUBLIC_URL).then(() => {
-        const btn = document.getElementById('btnCopyUrl');
-        if (btn) btn.textContent = '✅ ¡Link Copiado!';
-      }).catch(() => {});
+    let copyToastTimer = null;
+
+    function showCopyToast(msg) {
+      const toast = document.getElementById('copyToast');
+      if (!toast) return;
+      toast.textContent = msg || `✅ ¡Link copiado! Pégalo en cualquier celular: ${APP_PUBLIC_URL}`;
+      toast.classList.add('show');
+      if (copyToastTimer) clearTimeout(copyToastTimer);
+      copyToastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3600);
+    }
+
+    function fallbackCopyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function copyAppLink(triggerBtn) {
+      const url = APP_PUBLIC_URL;
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch {
+          copied = fallbackCopyText(url);
+        }
+      } else {
+        copied = fallbackCopyText(url);
+      }
+
+      const hdrBtn = document.getElementById('btnCopyHeaderLink');
+      const modalBtn = document.getElementById('btnCopyUrl');
+      [triggerBtn, hdrBtn, modalBtn].forEach(b => {
+        if (!b) return;
+        const origText = b.dataset.origText || b.textContent;
+        b.dataset.origText = origText;
+        b.textContent = '✅ ¡Link Copiado!';
+        b.classList.add('copied');
+        setTimeout(() => {
+          b.textContent = origText;
+          b.classList.remove('copied');
+        }, 3000);
+      });
+
+      if (copied) {
+        showCopyToast(`✅ ¡Link copiado al portapapeles! (${url})`);
+      } else {
+        openInstallModal();
+      }
+    }
+
+    async function shareAppLink() {
+      const shareData = {
+        title: '🇲🇽 Mexicanos en Europa & Deportes 360',
+        text: '🇲🇽⚽ Abre o instala la App de Mexicanos en Europa, Liga MX, Selección Mexicana, NFL, NBA, MLB, NHL y Fórmula 1 en tu celular:',
+        url: APP_PUBLIC_URL
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // Desktop / fallback: copy link right away and open the share & QR modal
+      await copyAppLink();
+      openInstallModal();
+    }
+
+    function shareViaSms() {
+      const msg = `🇲🇽⚽ Abre o instala la App Mexicanos en Europa & Deportes 360 en tu celular: ${APP_PUBLIC_URL}`;
+      const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
+      window.location.href = `sms:${sep}body=${encodeURIComponent(msg)}`;
     }
 
     function shareViaWhatsApp() {
@@ -3836,11 +4015,13 @@
       body.innerHTML = `
         ${directBtnHtml}
         <div class="step-box" style="text-align:center;">
-          <div style="font-weight:800; color:#fde047; margin-bottom:6px;">🔗 Link Directo para tu Celular:</div>
-          <a href="${targetUrl}" target="_blank" style="color:#38bdf8; word-break:break-all; font-weight:700;">${targetUrl}</a>
+          <div style="font-weight:800; color:#fde047; margin-bottom:6px;">🔗 Link Directo para Copiar y Poner en Cualquier Celular:</div>
+          <input type="text" class="link-input-readonly" readonly value="${targetUrl}" onclick="this.select(); copyAppLink();" title="Toca para seleccionar y copiar el link" />
           <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <button id="btnCopyUrl" class="btn-refresh" onclick="copyAppLink()">📋 Copiar Link</button>
-            <button class="btn-whatsapp" onclick="shareViaWhatsApp()">💬 Enviar por WhatsApp</button>
+            <button id="btnCopyUrl" class="btn-copy-link" onclick="copyAppLink(this)">📋 Copiar Link</button>
+            <button class="btn-share-native" onclick="shareAppLink()">📤 Compartir</button>
+            <button class="btn-whatsapp" onclick="shareViaWhatsApp()">💬 WhatsApp</button>
+            <button class="btn-refresh" onclick="shareViaSms()">✉️ SMS / Mensaje</button>
           </div>
           <div style="margin-top:12px;">
             <div class="qr-wrap">
