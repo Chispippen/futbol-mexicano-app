@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chichascore-v10';
+const CACHE_NAME = 'chichascore-v11';
 const ASSETS = [
   './',
   './index.html',

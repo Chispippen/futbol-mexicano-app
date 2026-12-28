@@ -3,57 +3,62 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const OUT_FILE = path.resolve(__dirname, '..', 'noticias.json');
+const OUT_WEBAPP = path.resolve(__dirname, '..', 'noticias.json');
+const OUT_ROOT = path.resolve(__dirname, '..', '..', 'noticias.json');
 
-const QUERIES = [
-  {
-    category: 'legionarios',
-    badge: '🌍 Mexicanos en el Extranjero',
-    q: '("Santiago Giménez" OR "Edson Álvarez" OR "Raúl Jiménez" OR "Johan Vásquez" OR "Julián Quiñones" OR "Hirving Lozano" OR "Chucky Lozano" OR "Obed Vargas" OR "Rodrigo Huescas" OR "Mateo Chávez" OR "Julián Araujo") when:7d'
-  },
-  {
-    category: 'seleccion',
-    badge: '🇲🇽 Selección Mexicana',
-    q: '("Selección Mexicana" OR "Rafa Márquez Selección") futbol when:7d'
-  },
-  {
-    category: 'internacional',
-    badge: '🌎 Clubes MX Internacional',
-    q: '("Copa Intercontinental" Toluca OR "Concachampions" clubes mexicanos OR "Mundial de Clubes" mexicanos) when:10d'
-  }
+const ESPN_NEWS_ENDPOINTS = [
+  { sport: 'futbol', badge: '🇲🇽 Fútbol MX / Europa', url: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/mex.1/news?lang=es&region=mx&limit=20' },
+  { sport: 'futbol', badge: '🌍 Fútbol Europeo', url: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?lang=es&region=mx&limit=15' },
+  { sport: 'nfl',    badge: '🏈 NFL', url: 'https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/news?lang=es&region=mx&limit=25' },
+  { sport: 'nba',    badge: '🏀 NBA', url: 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/news?lang=es&region=mx&limit=25' },
+  { sport: 'mlb',    badge: '⚾ MLB', url: 'https://site.web.api.espn.com/apis/site/v2/sports/baseball/mlb/news?lang=es&region=mx&limit=25' },
+  { sport: 'nhl',    badge: '🏒 NHL', url: 'https://site.web.api.espn.com/apis/site/v2/sports/hockey/nhl/news?lang=es&region=mx&limit=35' },
+  { sport: 'f1',     badge: '🏎️ Fórmula 1', url: 'https://site.web.api.espn.com/apis/site/v2/sports/racing/f1/news?lang=es&region=mx&limit=25' }
 ];
 
-const PLAYER_TAGS = [
-  { key: 'quiñones', tag: 'Julián Quiñones (Al-Qadsiah)' },
-  { key: 'quinones', tag: 'Julián Quiñones (Al-Qadsiah)' },
-  { key: 'santiago giménez', tag: 'Santiago Giménez (FC Porto)' },
-  { key: 'santi giménez', tag: 'Santiago Giménez (FC Porto)' },
-  { key: 'santiago gimenez', tag: 'Santiago Giménez (FC Porto)' },
-  { key: 'edson álvarez', tag: 'Edson Álvarez (West Ham)' },
-  { key: 'edson alvarez', tag: 'Edson Álvarez (West Ham)' },
-  { key: 'raúl jiménez', tag: 'Raúl Jiménez (Wolves)' },
-  { key: 'raul jimenez', tag: 'Raúl Jiménez (Wolves)' },
-  { key: 'johan vásquez', tag: 'Johan Vásquez (Genoa)' },
-  { key: 'johan vasquez', tag: 'Johan Vásquez (Genoa)' },
-  { key: 'lozano', tag: 'Chucky Lozano (MLS)' },
-  { key: 'obed vargas', tag: 'Obed Vargas (Atlético de Madrid)' },
-  { key: 'huescas', tag: 'Rodrigo Huescas (FC Copenhague)' },
-  { key: 'mateo chávez', tag: 'Mateo Chávez (AZ Alkmaar)' },
-  { key: 'mateo chavez', tag: 'Mateo Chávez (AZ Alkmaar)' },
-  { key: 'julián araujo', tag: 'Julián Araujo (Bournemouth)' },
-  { key: 'julian araujo', tag: 'Julián Araujo (Bournemouth)' },
-  { key: 'fidalgo', tag: 'Álvaro Fidalgo (Real Betis)' },
-  { key: 'hormiga', tag: 'Armando González (Olympiacos)' },
-  { key: 'armando gonzález', tag: 'Armando González (Olympiacos)' },
-  { key: 'césar montes', tag: 'César Montes (Lokomotiv)' },
-  { key: 'luis chávez', tag: 'Luis Chávez (Dinamo Moscú)' },
-  { key: 'padilla', tag: 'Álex Padilla (Athletic Club)' },
-  { key: 'carrillo', tag: 'Stephano Carrillo (Feyenoord)' },
-  { key: 'berterame', tag: 'Germán Berterame (Inter Miami)' },
-  { key: 'héctor herrera', tag: 'Héctor Herrera (Houston Dynamo)' },
-  { key: 'selección mexicana', tag: 'Selección Mexicana' },
-  { key: 'rafa márquez', tag: 'Selección Mexicana • Rafa Márquez' },
-  { key: 'toluca', tag: 'Toluca • Copa Intercontinental' }
+const GOOGLE_RSS_QUERIES = [
+  {
+    sport: 'futbol',
+    category: 'legionarios',
+    badge: '🌍 Mexicanos en Europa',
+    q: '("Santiago Giménez" OR "Edson Álvarez" OR "Raúl Jiménez" OR "Johan Vásquez" OR "Julián Quiñones" OR "Julián Araujo" OR "Obed Vargas" OR "Rodrigo Huescas" OR "Mateo Chávez" OR "Chucky Lozano") when:3d'
+  },
+  {
+    sport: 'futbol',
+    category: 'seleccion',
+    badge: '🇲🇽 Selección y Liga MX',
+    q: '("Selección Mexicana" OR "Liga MX" fichajes OR "Clausura 2027") futbol when:2d'
+  },
+  {
+    sport: 'nfl',
+    category: 'nfl',
+    badge: '🏈 NFL',
+    q: '(NFL Playoffs OR "Semana 16" NFL OR "Semana 17" NFL OR Cowboys OR Chiefs OR Lions) when:2d'
+  },
+  {
+    sport: 'nba',
+    category: 'nba',
+    badge: '🏀 NBA',
+    q: '(NBA partidos OR NBA resultados OR Lakers OR Celtics OR Cavaliers OR Warriors) when:2d'
+  },
+  {
+    sport: 'mlb',
+    category: 'mlb',
+    badge: '⚾ MLB Grandes Ligas',
+    q: '(MLB OR "Grandes Ligas" OR Cooperstown OR Dodgers OR Yankees) beisbol when:3d'
+  },
+  {
+    sport: 'nhl',
+    category: 'nhl',
+    badge: '🏒 NHL Hockey',
+    q: '(NHL hockey OR Rangers OR Bruins OR Avalanche OR Oilers OR Panthers) when:3d'
+  },
+  {
+    sport: 'f1',
+    category: 'f1',
+    badge: '🏎️ Fórmula 1',
+    q: '("Checo Pérez" OR "Fórmula 1" OR Cadillac F1 OR Ferrari F1 OR Verstappen) when:3d'
+  }
 ];
 
 function decodeXml(str) {
@@ -68,15 +73,7 @@ function decodeXml(str) {
     .trim();
 }
 
-function detectTag(title, fallbackBadge) {
-  const lower = title.toLowerCase();
-  for (const p of PLAYER_TAGS) {
-    if (lower.includes(p.key)) return p.tag;
-  }
-  return fallbackBadge;
-}
-
-function parseRssItems(xml, category, badge) {
+function parseRssItems(xml, sport, category, badge) {
   const items = [];
   const itemRegex = /<item>([\s\S]*?)<\/item>/g;
   let match;
@@ -97,97 +94,124 @@ function parseRssItems(xml, category, badge) {
     }
 
     if (!cleanTitle || !link) continue;
+    // Skip future schedule stub pages
+    if (/\b\d{1,2}\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\s+202[78]\b/i.test(cleanTitle)) continue;
+
     const dt = pubDateStr ? new Date(pubDateStr) : new Date();
     items.push({
+      sport,
+      category,
       title: cleanTitle,
-      source: source || 'Prensa Internacional',
+      summary: '',
+      image: '',
+      isEditorial: true,
+      source: source || 'Prensa Deportiva',
       url: link,
       publishedAt: isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString(),
-      category,
       badge,
-      tag: detectTag(cleanTitle, badge)
+      tag: badge
     });
   }
   return items;
 }
 
 async function main() {
-  const allItems = [];
+  const bySport = { futbol: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] };
 
-  for (const qObj of QUERIES) {
+  // 1. Pull ESPN Spanish rich articles
+  for (const ep of ESPN_NEWS_ENDPOINTS) {
     try {
-      const url = `https://news.google.com/rss/search?q=${encodeURIComponent(qObj.q)}&hl=es-419&gl=MX&ceid=MX:es-419`;
-      const resp = await fetch(url, {
-        headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) FutbolMexicano360/2.0' }
-      });
-      if (resp.ok) {
-        const xml = await resp.text();
-        const parsed = parseRssItems(xml, qObj.category, qObj.badge);
-        allItems.push(...parsed.slice(0, 14));
+      const r = await fetch(ep.url);
+      if (!r.ok) continue;
+      const data = await r.json();
+      for (const art of (data.articles || [])) {
+        const desc = (art.description || '').trim();
+        const isStory = art.type === 'dStory' || art.type === 'HeadlineNews' || art.type === 'Story' || (art.type || '').includes('Recap');
+        if (!isStory && desc.length < 15) continue;
+        const img = (art.images && art.images[0] && art.images[0].url) || '';
+        const href = (art.links && art.links.web && art.links.web.href) || 'https://www.espn.com.mx/';
+        bySport[ep.sport].push({
+          sport: ep.sport,
+          category: ep.sport === 'futbol' ? 'legionarios' : ep.sport,
+          title: (art.headline || '').trim(),
+          summary: desc === '-' ? '' : desc,
+          image: img,
+          isEditorial: isStory,
+          source: 'ESPN Deportes',
+          url: href,
+          publishedAt: art.published || new Date().toISOString(),
+          badge: ep.badge,
+          tag: ep.badge
+        });
       }
-    } catch (err) {
-      console.error('Error fetching RSS for', qObj.category, err.message);
+    } catch (e) {
+      console.error('ESPN err:', ep.sport, e.message);
     }
   }
 
-  // Deduplicate by normalized headline prefix
-  const seen = new Set();
-  const unique = [];
-  for (const item of allItems) {
-    const key = item.title.toLowerCase().replace(/[^a-záéíóúñ0-9]/g, '').slice(0, 48);
-    if (seen.has(key)) continue;
-    seen.add(key);
-    unique.push(item);
+  // 2. Pull Google News MX/Latinoamérica RSS
+  for (const gq of GOOGLE_RSS_QUERIES) {
+    try {
+      const url = `https://news.google.com/rss/search?q=${encodeURIComponent(gq.q)}&hl=es-419&gl=MX&ceid=MX:es-419`;
+      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 ChichaScore/2.0' } });
+      if (!r.ok) continue;
+      const xml = await r.text();
+      const parsed = parseRssItems(xml, gq.sport, gq.category, gq.badge);
+      bySport[gq.sport].push(...parsed.slice(0, 10));
+    } catch (e) {
+      console.error('Google RSS err:', gq.sport, e.message);
+    }
   }
 
-  const byCat = {
-    legionarios: unique.filter(x => x.category === 'legionarios').slice(0, 18),
-    seleccion: unique.filter(x => x.category === 'seleccion').slice(0, 10),
-    internacional: unique.filter(x => x.category === 'internacional').slice(0, 10)
-  };
-  const balanced = [...byCat.legionarios, ...byCat.seleccion, ...byCat.internacional];
-  balanced.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+  // Deduplicate & sort each sport by importance + recency
+  const finalBySport = {};
+  const flatArticles = [];
+
+  for (const sp of Object.keys(bySport)) {
+    const seen = new Set();
+    const list = [];
+    for (const item of bySport[sp]) {
+      const key = (item.title || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '').slice(0, 44);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      list.push(item);
+    }
+
+    list.sort((a, b) => {
+      const ageHoursA = Math.max(0, (Date.now() - new Date(a.publishedAt).getTime()) / 3600000);
+      const ageHoursB = Math.max(0, (Date.now() - new Date(b.publishedAt).getTime()) / 3600000);
+      const scoreA = (a.isEditorial ? 25 : 0) + (a.summary ? 18 : 0) + (a.image ? 8 : 0) - ageHoursA * 1.1;
+      const scoreB = (b.isEditorial ? 25 : 0) + (b.summary ? 18 : 0) + (b.image ? 8 : 0) - ageHoursB * 1.1;
+      return scoreB - scoreA;
+    });
+
+    finalBySport[sp] = list.slice(0, 16);
+    if (sp === 'futbol') {
+      flatArticles.push(...finalBySport[sp]);
+    }
+  }
+
+  // Build dynamic top highlights for futbol (also backwards-compatible with desktop widget)
+  const highlights = finalBySport.futbol
+    .filter(x => x.summary && x.summary.length > 20)
+    .slice(0, 6)
+    .map(x => ({
+      player: x.title,
+      summary: x.summary,
+      type: x.source
+    }));
 
   const payload = {
     updatedAt: new Date().toISOString(),
-    count: balanced.length,
-    highlights: [
-      {
-        player: "Julián Quiñones (Al-Qadsiah)",
-        summary: "Histórico: superó el récord de Hugo Sánchez (43 goles en 1989) al llegar a 44 goles en el año natural 2026 con gol de chilena en la Champions de Asia.",
-        type: "Récord Internacional"
-      },
-      {
-        player: "Obed Vargas (Atlético de Madrid)",
-        summary: "El Valencia de Javier 'Vasco' Aguirre solicitó formalmente al Atlético de Madrid su préstamo para el mercado invernal de enero 2027.",
-        type: "Mercado Europeo"
-      },
-      {
-        player: "Santiago Giménez (FC Porto)",
-        summary: "Sufrió una contusión en el tobillo izquierdo en Portugal y está en duda para Champions League; en Italia y Portugal reportan análisis sobre su préstamo del AC Milan.",
-        type: "Reporte Médico / Club"
-      },
-      {
-        player: "Raúl Jiménez & Edson Álvarez (Inglaterra)",
-        summary: "Raúl Jiménez se recupera de cirugía de rodilla para volver en enero de 2027 con Wolves; Edson Álvarez volvió a sumar minutos en West Ham bajo el DT Scott Parker.",
-        type: "Inglaterra"
-      },
-      {
-        player: "Hirving 'Chucky' Lozano (MLS)",
-        summary: "LA Galaxy anunció que no ejercerá la opción de compra; reporta de vuelta con San Diego FC con futuro por definirse para 2027.",
-        type: "Mercado MLS"
-      },
-      {
-        player: "Selección Mexicana (DT Rafa Márquez)",
-        summary: "Confirmado partido de preparación México vs Guatemala el 31 de enero de 2027 en Texas con base de Liga MX, rumbo al duelo ante EE. UU. en Nations League en marzo.",
-        type: "Selección Nacional"
-      }
-    ],
-    articles: balanced
+    count: Object.values(finalBySport).reduce((acc, arr) => acc + arr.length, 0),
+    highlights,
+    bySport: finalBySport,
+    articles: flatArticles
   };
 
-  fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2), 'utf8');
-  console.log(`Saved ${payload.articles.length} live news articles to ${OUT_FILE}`);
+  fs.writeFileSync(OUT_WEBAPP, JSON.stringify(payload, null, 2), 'utf8');
+  try { fs.writeFileSync(OUT_ROOT, JSON.stringify(payload, null, 2), 'utf8'); } catch {}
+  console.log('Generated multi-sport noticias.json:', Object.fromEntries(Object.entries(finalBySport).map(([k, v]) => [k, v.length])));
 }
 
 main();

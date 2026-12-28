@@ -45,7 +45,7 @@
         var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: calc(92px + var(--safe-bottom));
+      padding-bottom: calc(138px + var(--safe-bottom));
     }
 
     .tricolor-bar {
@@ -544,8 +544,8 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
     }
 
     @media (max-width: 420px) {
@@ -557,23 +557,239 @@
       }
     }
 
-    /* Match Card */
+    /* Compact Concrete Match Card (details shown on click) */
     .match-card {
       background: var(--card-bg);
-      border-radius: 16px;
+      border-radius: 14px;
       border: 1px solid rgba(148, 163, 184, 0.22);
-      padding: 15px 16px;
+      padding: 10px 12px 10px 14px;
       position: relative;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.26);
     }
 
     .match-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--mx-gold);
       background: var(--card-hover);
+    }
+
+    .compact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      font-size: 0.72rem;
+    }
+
+    .compact-tag {
+      font-weight: 800;
+      color: #cbd5e1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .compact-tag.mx-star {
+      color: #fde047;
+      font-size: 0.78rem;
+    }
+
+    .compact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .compact-team-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .compact-team-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .compact-logo {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .compact-team-name {
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .compact-team-name.win {
+      color: #fde047;
+      font-weight: 800;
+    }
+
+    .compact-score {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .compact-score.win {
+      color: #fde047;
+    }
+
+    .compact-mx-strip {
+      margin-top: 7px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+    }
+
+    .compact-mx-strip.played {
+      background: rgba(6, 78, 59, 0.45);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .compact-mx-strip.ga {
+      background: rgba(120, 53, 15, 0.45);
+      border-color: #fbbf24;
+      color: #fde047;
+    }
+
+    /* Bottom Dedicated News Button & Rich Daily News Cards */
+    .bottom-news-row {
+      max-width: 860px;
+      margin: 0 auto 5px;
+    }
+
+    .bottom-news-btn {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.92), rgba(15, 23, 42, 0.96), rgba(4, 108, 78, 0.92));
+      color: #fef08a;
+      font-weight: 900;
+      font-size: 0.77rem;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .bottom-news-btn:hover {
+      transform: translateY(-1px);
+      border-color: #fde047;
+    }
+
+    .bottom-news-btn.active {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      border-color: #ffffff;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.55);
+    }
+
+    .featured-news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+
+    .featured-news-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      background: linear-gradient(145deg, rgba(22, 34, 62, 0.96), rgba(11, 19, 36, 0.98));
+      border: 1.5px solid rgba(251, 191, 36, 0.48);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+    }
+
+    .featured-news-card:hover {
+      transform: translateY(-3px);
+      border-color: #fde047;
+    }
+
+    .featured-news-img {
+      width: 100%;
+      height: 156px;
+      object-fit: cover;
+      background: #0f172a;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .featured-news-body {
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .featured-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .featured-pill {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+      color: #0f172a;
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .featured-time {
+      font-size: 0.72rem;
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    .featured-headline {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.32;
+    }
+
+    .featured-summary {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.44;
     }
 
     .match-card::before {
@@ -1378,16 +1594,16 @@
           <div class="num" id="statLigaMxCount">-</div>
           <div class="lbl">🌍 Europa / MX</div>
         </div>
-        <div class="stat-card" onclick="setFilter('noticias')">
+        <div class="stat-card" onclick="openImportantNewsHub('futbol')">
           <div class="num" id="statNewsCount">-</div>
-          <div class="lbl">📰 Noticias Intl</div>
+          <div class="lbl">📰 Noticias Hoy</div>
         </div>
       </div>
 
       <!-- Breaking International News Ticker -->
-      <div class="news-ticker-bar" onclick="setFilter('noticias')">
-        <span class="ticker-badge">🌎 NOTICIA INTL</span>
-        <div class="ticker-text" id="newsTickerText">Cargando últimas noticias internacionales de futbolistas mexicanos...</div>
+      <div class="news-ticker-bar" onclick="openImportantNewsHub('futbol')">
+        <span class="ticker-badge">🔥 HOY</span>
+        <div class="ticker-text" id="newsTickerText">Cargando noticias más importantes del día...</div>
         <span class="ticker-more">Ver todas ▶</span>
       </div>
     </div>
@@ -1419,8 +1635,14 @@
     <main id="mainContent"></main>
   </div>
 
-  <!-- Bottom Multi-Sport Bar: Mexicanos en Europa (#1 Principal) + NFL + NBA + MLB + NHL + F1 -->
-  <nav class="bottom-nav" aria-label="Navegación de Deportes">
+  <!-- Bottom Multi-Sport Bar + Dedicated Important News Button -->
+  <nav class="bottom-nav" aria-label="Navegación de Deportes y Noticias">
+    <div class="bottom-news-row">
+      <button class="bottom-news-btn" id="bottomNewsBtn" onclick="toggleImportantNewsHub()">
+        <span>📰</span>
+        <span id="bottomNewsBtnLabel">Noticias Importantes y Relevantes • Mexicanos y Fútbol</span>
+      </button>
+    </div>
     <div class="bottom-nav-inner">
       <button class="nav-item nav-primary-mx active" data-sport="futbol" onclick="switchSport('futbol')" title="Mexicanos en Europa, Liga MX y Selección Mexicana">
         <span class="ico">🇲🇽⚽</span>
@@ -1582,6 +1804,14 @@
       constructorsStandings: []
     };
 
+    const newsHubState = {
+      active: false,
+      loaded: false,
+      loading: false,
+      selectedSport: 'futbol', // 'all' | 'futbol' | 'nfl' | 'nba' | 'mlb' | 'nhl' | 'f1'
+      bySport: { futbol: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] }
+    };
+
     // Register Service Worker for Mobile Install
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
@@ -1701,7 +1931,13 @@
     }
 
     function setFilter(filterName) {
-      if (activeSport !== 'futbol') {
+      if (filterName === 'noticias') {
+        openImportantNewsHub('futbol');
+        return;
+      }
+      if (newsHubState.active || activeSport !== 'futbol') {
+        newsHubState.active = false;
+        updateBottomNewsButtonUI();
         switchSport('futbol', filterName);
         return;
       }
@@ -1710,7 +1946,7 @@
         b.classList.toggle('active', b.dataset.filter === filterName);
       });
       document.getElementById('dateControlsBox').style.display =
-        (filterName === 'noticias' || filterName === 'roster') ? 'none' : 'flex';
+        (filterName === 'roster') ? 'none' : 'flex';
       renderAll();
     }
 
@@ -2175,69 +2411,257 @@
       return items;
     }
 
-    async function loadNewsData() {
-      const merged = [];
-      // 1. Load automated noticias.json (updated by GitHub Actions from Google News Internacional)
+    const NEWS_SPORT_LABELS = {
+      futbol: 'Mexicanos y Fútbol',
+      nfl: 'NFL',
+      nba: 'NBA',
+      mlb: 'MLB',
+      nhl: 'NHL',
+      f1: 'Fórmula 1',
+      all: 'Todos los Deportes'
+    };
+
+    const NEWS_SPORT_ICONS = {
+      futbol: '🇲🇽⚽',
+      nfl: '🏈',
+      nba: '🏀',
+      mlb: '⚾',
+      nhl: '🏒',
+      f1: '🏎️',
+      all: '🔥'
+    };
+
+    const SPORT_HIGH_IMPACT_KEYWORDS = {
+      futbol: ['gimenez', 'alvarez', 'jimenez', 'quinones', 'vasquez', 'araujo', 'huescas', 'mateo chavez', 'obed vargas', 'fidalgo', 'lozano', 'montes', 'luis chavez', 'padilla', 'carrillo', 'berterame', 'seleccion mexicana', 'rafa marquez', 'europa', 'fichaje', 'refuerzo', 'bombazo', 'campeon', 'lesion', 'clausura'],
+      nfl: ['playoffs', 'super bowl', 'lesion', 'aquiles', 'cambios', 'cowboys', 'chiefs', 'lions', 'bills', '49ers', 'eagles', 'ravens', 'steelers', 'patriots', 'semana', 'quarterback'],
+      nba: ['lesion', 'racha', 'semana', 'lakers', 'celtics', 'warriors', 'cavaliers', 'knicks', 'spurs', 'curry', 'lebron', 'mitchell', 'flagg', 'puntos', 'record'],
+      mlb: ['cooperstown', 'salon de la fama', 'mexicano', 'firma', 'contrato', 'dodgers', 'yankees', 'red sox', 'mets', 'grandes ligas', 'apertura'],
+      nhl: ['mcdavid', 'gretzky', 'lemieux', 'tiempo extra', 'penales', 'remontada', 'lidera', 'victoria', 'oilers', 'rangers', 'bruins', 'panthers', 'avalanche'],
+      f1: ['checo', 'sergio perez', 'cadillac', 'verstappen', 'ferrari', 'red bull', 'mclaren', 'mercedes', 'antonelli', 'newey', 'constructores', 'pruebas', '2027']
+    };
+
+    function formatRelativeTimeEs(isoStr) {
+      const dt = new Date(isoStr);
+      if (isNaN(dt.getTime())) return 'Hoy';
+      const diffMin = Math.max(1, Math.round((Date.now() - dt.getTime()) / 60000));
+      if (diffMin < 60) return `Hoy • Hace ${diffMin} min`;
+      const diffH = Math.round(diffMin / 60);
+      if (diffH < 24) return `Hoy • Hace ${diffH} h`;
+      return dt.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function scoreNewsImportance(item, sport) {
+      const dt = new Date(item.publishedAt || Date.now());
+      const ageHours = isNaN(dt.getTime()) ? 12 : Math.max(0, (Date.now() - dt.getTime()) / 3600000);
+      let score = 100 - Math.min(95, ageHours * 1.35);
+      if (ageHours <= 18) score += 35;
+      if (item.isEditorial) score += 26;
+      if (item.summary && item.summary.length >= 35) score += 18;
+      if (item.image) score += 10;
+
+      const text = normStr(`${item.title || ''} ${item.summary || ''}`);
+      const kws = SPORT_HIGH_IMPACT_KEYWORDS[sport] || [];
+      let hits = 0;
+      for (const k of kws) {
+        if (text.includes(normStr(k))) hits++;
+      }
+      score += Math.min(36, hits * 12);
+      return score;
+    }
+
+    function dedupeAndRankSportNews(rawList, sport) {
+      const seen = new Set();
+      const clean = [];
+      for (const it of rawList) {
+        const title = (it.title || '').trim();
+        if (!title || title.length < 12) continue;
+        // Filter out future schedule placeholder stubs
+        if (/\b\d{1,2}\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\s+202[78]\b/i.test(title)) continue;
+        const key = normStr(title).replace(/[^a-z0-9]/g, '').slice(0, 44);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        const summaryClean = (it.summary && it.summary.trim() !== '-') ? it.summary.trim() : '';
+        const obj = {
+          sport,
+          title,
+          summary: summaryClean,
+          image: it.image || '',
+          isEditorial: Boolean(it.isEditorial),
+          source: it.source || 'ESPN Deportes',
+          url: it.url || 'https://www.espn.com.mx/',
+          publishedAt: it.publishedAt || new Date().toISOString(),
+          tag: it.tag || `${NEWS_SPORT_ICONS[sport] || '📰'} ${NEWS_SPORT_LABELS[sport] || ''}`
+        };
+        obj._score = scoreNewsImportance(obj, sport);
+        clean.push(obj);
+      }
+      clean.sort((a, b) => b._score - a._score);
+      return clean.slice(0, 18);
+    }
+
+    async function fetchGoogleNewsViaBridge(sport, query, tagLabel) {
+      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=es-419&gl=MX&ceid=MX:es-419`;
+      const bridgeUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+      try {
+        const r = await fetch(bridgeUrl, ctrl ? { signal: ctrl.signal } : {});
+        if (timer) clearTimeout(timer);
+        if (!r.ok) return [];
+        const data = await r.json();
+        if (!data || !Array.isArray(data.items)) return [];
+        return data.items.map(it => {
+          let rawTitle = (it.title || '').trim();
+          let source = it.author || '';
+          if (rawTitle.includes(' - ')) {
+            const idx = rawTitle.lastIndexOf(' - ');
+            if (!source) source = rawTitle.slice(idx + 3).trim();
+            rawTitle = rawTitle.slice(0, idx).trim();
+          }
+          const pubIso = it.pubDate ? new Date(it.pubDate.replace(' ', 'T') + 'Z').toISOString() : new Date().toISOString();
+          return {
+            sport,
+            title: rawTitle,
+            summary: '',
+            image: it.thumbnail || '',
+            isEditorial: true,
+            source: source || 'Prensa Deportiva',
+            url: it.link || '',
+            publishedAt: pubIso,
+            tag: tagLabel
+          };
+        });
+      } catch {
+        if (timer) clearTimeout(timer);
+        return [];
+      }
+    }
+
+    async function loadNewsData(forceRefresh) {
+      if (newsHubState.loading) return;
+      if (newsHubState.loaded && !forceRefresh) return;
+      newsHubState.loading = true;
+
+      const buckets = { futbol: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] };
+
+      // 1. Load fresh items (< 72h old) from noticias.json
       try {
         const r = await fetch('./noticias.json?t=' + Date.now());
         if (r.ok) {
           const data = await r.json();
-          newsHighlights = data.highlights || [];
-          if (Array.isArray(data.articles)) merged.push(...data.articles);
+          const maxAgeMs = 72 * 3600 * 1000;
+          if (data.bySport && typeof data.bySport === 'object') {
+            for (const sp of Object.keys(buckets)) {
+              for (const a of (data.bySport[sp] || [])) {
+                const age = Date.now() - new Date(a.publishedAt || 0).getTime();
+                if (age <= maxAgeMs) buckets[sp].push(a);
+              }
+            }
+          } else if (Array.isArray(data.articles)) {
+            for (const a of data.articles) {
+              const age = Date.now() - new Date(a.publishedAt || 0).getTime();
+              if (age <= maxAgeMs) buckets.futbol.push(a);
+            }
+          }
         }
       } catch {}
 
-      // 2. Also pull live Spanish articles directly from ESPN Web API (CORS='*')
-      const keywords = ['gimenez', 'giménez', 'alvarez', 'álvarez', 'jimenez', 'jiménez', 'quinones', 'quiñones', 'vasquez', 'vásquez', 'lozano', 'huescas', 'mateo chavez', 'mateo chávez', 'araujo', 'obed vargas', 'fidalgo', 'hormiga', 'montes', 'luis chavez', 'padilla', 'carrillo', 'mexicano', 'seleccion mexicana', 'selección mexicana', 'rafa marquez', 'rafa márquez', 'toluca', 'intercontinental'];
-      const leagues = ['mex.1', 'por.1', 'ned.1', 'esp.1', 'eng.1', 'ita.1', 'usa.1', 'uefa.champions'];
+      // 2. Pull live real-time ESPN Spanish news across ALL 6 sports (CORS='*')
+      const soccerKeywords = SPORT_HIGH_IMPACT_KEYWORDS.futbol;
+      const espnConfigs = [
+        { sport: 'futbol', filterMx: false, tag: '🇲🇽 Fútbol MX / Tri', url: `${ESPN_BASE}/mex.1/news?lang=es&region=mx&limit=22` },
+        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/esp.1/news?lang=es&region=mx&limit=15` },
+        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/eng.1/news?lang=es&region=mx&limit=15` },
+        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/ita.1/news?lang=es&region=mx&limit=15` },
+        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/por.1/news?lang=es&region=mx&limit=15` },
+        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/ned.1/news?lang=es&region=mx&limit=15` },
+        { sport: 'futbol', filterMx: true,  tag: '🌍 Champions / Europa', url: `${ESPN_BASE}/uefa.champions/news?lang=es&region=mx&limit=15` },
+        { sport: 'nfl',    filterMx: false, tag: '🏈 NFL', url: `${ESPN_SPORTS_BASE}/football/nfl/news?lang=es&region=mx&limit=25` },
+        { sport: 'nba',    filterMx: false, tag: '🏀 NBA', url: `${ESPN_SPORTS_BASE}/basketball/nba/news?lang=es&region=mx&limit=25` },
+        { sport: 'mlb',    filterMx: false, tag: '⚾ MLB Grandes Ligas', url: `${ESPN_SPORTS_BASE}/baseball/mlb/news?lang=es&region=mx&limit=25` },
+        { sport: 'nhl',    filterMx: false, tag: '🏒 NHL Hockey', url: `${ESPN_SPORTS_BASE}/hockey/nhl/news?lang=es&region=mx&limit=35` },
+        { sport: 'f1',     filterMx: false, tag: '🏎️ Fórmula 1', url: `${ESPN_SPORTS_BASE}/racing/f1/news?lang=es&region=mx&limit=25` }
+      ];
 
-      const espnLists = await Promise.all(leagues.map(lg =>
-        fetch(`${ESPN_BASE}/${lg}/news?lang=es&region=mx&limit=15`)
-          .then(r => r.ok ? r.json() : { articles: [] })
-          .catch(() => ({ articles: [] }))
-      ));
+      // 3. Also pull live Google News MX/Latinoamérica RSS in parallel (non-blocking 4.5s cap)
+      const rssConfigs = [
+        { sport: 'futbol', tag: '🌍 Mexicanos en Europa', q: '("Santiago Giménez" OR "Edson Álvarez" OR "Raúl Jiménez" OR "Johan Vásquez" OR "Julián Quiñones" OR "Julián Araujo" OR "Rodrigo Huescas" OR "Selección Mexicana") when:2d' },
+        { sport: 'nfl',    tag: '🏈 NFL Hoy', q: '(NFL Playoffs OR "Semana 16" NFL OR "Semana 17" NFL OR Cowboys OR Chiefs OR Lions) when:2d' },
+        { sport: 'nba',    tag: '🏀 NBA Hoy', q: '(NBA partidos OR NBA resultados OR Lakers OR Celtics OR Cavaliers OR Warriors) when:2d' },
+        { sport: 'mlb',    tag: '⚾ MLB Hoy', q: '(MLB OR "Grandes Ligas" OR Cooperstown OR Dodgers OR Yankees) beisbol when:3d' },
+        { sport: 'nhl',    tag: '🏒 NHL Hoy', q: '(NHL hockey OR Oilers OR McDavid OR Rangers OR Bruins) when:3d' },
+        { sport: 'f1',     tag: '🏎️ F1 & Checo Pérez', q: '("Checo Pérez" OR "Fórmula 1" OR Cadillac F1 OR Ferrari F1 OR Verstappen) when:3d' }
+      ];
 
-      espnLists.forEach((res, idx) => {
-        const lg = leagues[idx];
-        (res.articles || []).forEach(art => {
-          const text = normStr(`${art.headline || ''} ${art.description || ''}`);
-          const isRelevant = keywords.some(k => text.includes(normStr(k)));
-          if (!isRelevant) return;
-          const href = (art.links && art.links.web && art.links.web.href) || 'https://www.espn.com.mx/futbol/';
-          merged.push({
-            title: art.headline,
+      const [espnResults, rssResults] = await Promise.all([
+        Promise.all(espnConfigs.map(cfg =>
+          fetch(cfg.url).then(r => r.ok ? r.json() : { articles: [] }).catch(() => ({ articles: [] }))
+        )),
+        Promise.all(rssConfigs.map(rc => fetchGoogleNewsViaBridge(rc.sport, rc.q, rc.tag)))
+      ]);
+
+      espnResults.forEach((res, idx) => {
+        const cfg = espnConfigs[idx];
+        for (const art of (res.articles || [])) {
+          const headline = (art.headline || '').trim();
+          const desc = (art.description || '').trim();
+          if (!headline) continue;
+          if (cfg.filterMx) {
+            const hay = normStr(`${headline} ${desc}`);
+            if (!soccerKeywords.some(k => hay.includes(normStr(k)))) continue;
+          }
+          const isStory = art.type === 'dStory' || art.type === 'HeadlineNews' || art.type === 'Story' || (art.type || '').includes('Recap');
+          if (!isStory && desc.length < 15) continue;
+
+          buckets[cfg.sport].push({
+            sport: cfg.sport,
+            title: headline,
+            summary: desc === '-' ? '' : desc,
+            image: (art.images && art.images[0] && art.images[0].url) || '',
+            isEditorial: isStory,
             source: 'ESPN Deportes',
-            url: href,
+            url: (art.links && art.links.web && art.links.web.href) || 'https://www.espn.com.mx/',
             publishedAt: art.published || new Date().toISOString(),
-            category: lg === 'mex.1' ? 'seleccion' : 'legionarios',
-            tag: lg === 'mex.1' ? '🇲🇽 Fútbol Mexicano / Tri' : '🌍 ESPN Internacional'
+            tag: cfg.tag
           });
-        });
+        }
       });
 
-      const seen = new Set();
-      newsArticles = [];
-      for (const a of merged) {
-        const key = normStr(a.title).replace(/[^a-z0-9]/g, '').slice(0, 45);
-        if (!key || seen.has(key)) continue;
-        seen.add(key);
-        newsArticles.push(a);
+      rssResults.forEach((items, idx) => {
+        const sp = rssConfigs[idx].sport;
+        buckets[sp].push(...items);
+      });
+
+      for (const sp of Object.keys(buckets)) {
+        newsHubState.bySport[sp] = dedupeAndRankSportNews(buckets[sp], sp);
       }
 
-      newsArticles.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
-      document.getElementById('statNewsCount').textContent = newsArticles.length;
+      newsArticles = newsHubState.bySport.futbol;
+      newsHubState.loaded = true;
+      newsHubState.loading = false;
+
+      const totalCount = Object.values(newsHubState.bySport).reduce((acc, arr) => acc + arr.length, 0);
+      const statEl = document.getElementById('statNewsCount');
+      if (statEl) statEl.textContent = totalCount;
       updateTickerText();
+
+      if (newsHubState.active) {
+        renderImportantNewsHub();
+      }
     }
 
     function updateTickerText() {
       const el = document.getElementById('newsTickerText');
       if (!el) return;
-      if (newsArticles.length > 0) {
-        const item = newsArticles[tickerIdx % newsArticles.length];
+      const pool = [
+        ...(newsHubState.bySport.futbol || []).slice(0, 3),
+        ...(newsHubState.bySport.nfl || []).slice(0, 2),
+        ...(newsHubState.bySport.nba || []).slice(0, 1),
+        ...(newsHubState.bySport.f1 || []).slice(0, 2)
+      ];
+      if (pool.length > 0) {
+        const item = pool[tickerIdx % pool.length];
         el.textContent = `${item.tag}: ${item.title} (${item.source})`;
-      } else if (newsHighlights.length > 0) {
-        const h = newsHighlights[tickerIdx % newsHighlights.length];
-        el.textContent = `${h.player}: ${h.summary}`;
       }
     }
 
@@ -2299,8 +2723,14 @@
     }
 
     async function refreshCurrentSport() {
+      if (newsHubState.active) {
+        document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Actualizando las noticias más importantes del día para cada deporte...</div>`;
+        await loadNewsData(true);
+        renderImportantNewsHub();
+        return;
+      }
       if (activeSport === 'futbol') {
-        await loadAllData();
+        await Promise.all([loadMatchesOnly(), loadNewsData(true)]);
       } else if (activeSport === 'nfl') {
         await loadNflData(nflState.selectedSeasonType, nflState.selectedWeek, true);
       } else if (activeSport === 'nba' || activeSport === 'nhl') {
@@ -2322,60 +2752,56 @@
       return true;
     }
 
-    function renderPlayerStatsBlock(m) {
+    function renderCompactMxPlayerLine(m) {
       if (m.category !== 'legionarios' || !m.playerStats) return '';
       const ps = m.playerStats;
-
       if (m.state === 'pre') {
         if (!ps.preLineupKnown) return '';
-        return `
-          <div class="player-stats-box ${ps.didPlay ? 'played-yes' : 'played-no'}">
-            <div class="ps-header ${ps.didPlay ? 'yes' : 'no'}" style="margin-bottom:0;">
-              <span>📋 Alineación oficial: ${ps.statusBadge}</span>
-            </div>
-          </div>
-        `;
+        return `<div class="compact-mx-strip ${ps.didPlay ? 'played' : ''}"><span>${escapeHtml(ps.statusBadge)}</span><span>Detalles ▶</span></div>`;
       }
-
-      if (!ps.available) {
-        return `
-          <div class="player-stats-box played-no">
-            <div class="ps-header no" style="margin-bottom:0;">
-              <span>${ps.statusBadge}</span>
-            </div>
-          </div>
-        `;
+      if (!ps.available) return '';
+      if (!ps.didPlay) {
+        return `<div class="compact-mx-strip"><span>${escapeHtml(ps.statusBadge)}</span><span>0' ▶</span></div>`;
       }
-
-      const goalText = ps.goals === 1
-        ? `⚽ 1 Gol${ps.goalTimes && ps.goalTimes.length ? ' (' + ps.goalTimes.join(', ') + ')' : ''}`
-        : `⚽ ${ps.goals} Goles${ps.goalTimes && ps.goalTimes.length ? ' (' + ps.goalTimes.join(', ') + ')' : ''}`;
-
-      const assistText = ps.assists === 1
-        ? `🎯 1 Asist.${ps.assistTimes && ps.assistTimes.length ? ' (' + ps.assistTimes.join(', ') + ')' : ''}`
-        : `🎯 ${ps.assists} Asist.${ps.assistTimes && ps.assistTimes.length ? ' (' + ps.assistTimes.join(', ') + ')' : ''}`;
-
+      const hasGA = ps.goals > 0 || ps.assists > 0;
+      const parts = [`✅ ${ps.minutes}'`];
+      if (ps.goals > 0) parts.push(`⚽ ${ps.goals}`);
+      if (ps.assists > 0) parts.push(`🎯 ${ps.assists}`);
       return `
-        <div class="player-stats-box ${ps.didPlay ? 'played-yes' : 'played-no'}">
-          <div class="ps-header ${ps.didPlay ? 'yes' : 'no'}">
-            <span>${ps.statusBadge}</span>
-            <span style="font-size:0.7rem; opacity:0.85;">${m.state === 'post' ? 'REPORTE FINAL' : 'EN CURSO'}</span>
-          </div>
-          <div class="ps-metrics">
-            <div class="ps-pill ${ps.minutes > 0 ? 'highlight-mins' : ''}">⏱️ ${ps.minutes} min</div>
-            <div class="ps-pill ${ps.goals > 0 ? 'highlight-goal' : ''}">${goalText}</div>
-            <div class="ps-pill ${ps.assists > 0 ? 'highlight-assist' : ''}">${assistText}</div>
-          </div>
+        <div class="compact-mx-strip ${hasGA ? 'ga' : 'played'}">
+          <span>${parts.join(' • ')}</span>
+          <span style="font-size:0.69rem; opacity:0.88;">Ver más ▶</span>
         </div>
       `;
     }
 
     function renderMatchCard(m, showDate) {
       const timeStr = m.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
-      const time24 = m.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
-      const dateStr = m.matchDate.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
+      const dateStr = m.matchDate.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).toUpperCase();
       const statusClass = m.state === 'in' ? 'status-in' : (m.state === 'post' ? 'status-post' : 'status-pre');
       const showScores = (m.state === 'in' || m.state === 'post');
+
+      let rightPill = `${showDate ? dateStr + ' • ' : ''}${timeStr}`;
+      if (m.state === 'in') rightPill = `🔴 ${m.clock || 'VIVO'}`;
+      else if (m.state === 'post') rightPill = `FINAL${showDate ? ' • ' + dateStr : ''}`;
+
+      let leftTag = '🦅 Liga MX';
+      let isMxStar = false;
+      if (m.category === 'legionarios') {
+        leftTag = `🇲🇽 ${m.playerQuery}`;
+        isMxStar = true;
+      } else if (m.category === 'seleccion') {
+        leftTag = '🇲🇽 Selección Mexicana';
+        isMxStar = true;
+      } else if (m.category === 'internacional') {
+        leftTag = `🌎 ${m.competitionName}`;
+      }
+
+      const pScoreNum = Number(m.primaryScore || 0);
+      const oScoreNum = Number(m.oppScore || 0);
+      const pWin = showScores && pScoreNum > oScoreNum;
+      const oWin = showScores && oScoreNum > pScoreNum;
+
       const safePlayer = (m.playerQuery || '').replace(/'/g, "\\'");
       const safeTitle = `${m.primaryTeam} vs ${m.oppTeam}`.replace(/'/g, "\\'");
       const safeTeamId = (m.playerTeamId || '').replace(/'/g, "\\'");
@@ -2384,42 +2810,29 @@
 
       return `
         <div class="match-card cat-${m.category} ${m.state === 'in' ? 'is-live' : ''}" onclick="openMatchModal('${m.eventId}', '${m.leagueSlug}', '${safePlayer}', '${safeTitle}', '${safeTeamId}', '${safeState}', '${safeClock}')">
-          <div class="card-top">
-            <div>
-              <span class="cat-chip ${m.chipClass}">${m.chipText}</span>
-              <div class="card-headline">${m.headline}</div>
-              <div class="card-submeta">🏆 ${m.competitionName}</div>
-            </div>
-            <span class="status-pill ${statusClass}">${m.statusDetail}</span>
+          <div class="compact-top">
+            <span class="compact-tag ${isMxStar ? 'mx-star' : ''}">${escapeHtml(leftTag)}</span>
+            <span class="status-pill ${statusClass}" style="padding:2px 8px; font-size:0.67rem;">${escapeHtml(rightPill)}</span>
           </div>
 
-          <div class="matchup-box">
-            <div class="team-row">
-              <div class="team-info">
-                ${m.primaryLogo ? `<img src="${m.primaryLogo}" class="team-logo" alt="" />` : '🏟️'}
-                <span class="team-title highlight">${m.primaryTeam}</span>
-                <span class="role-tag">${m.primaryIsHome ? 'Local' : 'Visitante'}</span>
+          <div class="compact-rows">
+            <div class="compact-team-line">
+              <div class="compact-team-left">
+                ${m.primaryLogo ? `<img src="${m.primaryLogo}" class="compact-logo" alt="" />` : '🏟️'}
+                <span class="compact-team-name ${pWin || m.category === 'legionarios' ? 'win' : ''}">${escapeHtml(m.primaryTeam)}</span>
               </div>
-              <span class="score-num">${showScores ? m.primaryScore : ''}</span>
+              <span class="compact-score ${pWin ? 'win' : ''}">${showScores ? escapeHtml(m.primaryScore) : ''}</span>
             </div>
-            <div class="team-row">
-              <div class="team-info">
-                ${m.oppLogo ? `<img src="${m.oppLogo}" class="team-logo" alt="" />` : '⚔️'}
-                <span class="team-title">vs ${m.oppTeam}</span>
+            <div class="compact-team-line">
+              <div class="compact-team-left">
+                ${m.oppLogo ? `<img src="${m.oppLogo}" class="compact-logo" alt="" />` : '⚔️'}
+                <span class="compact-team-name ${oWin ? 'win' : ''}">${escapeHtml(m.oppTeam)}</span>
               </div>
-              <span class="score-num">${showScores ? m.oppScore : ''}</span>
+              <span class="compact-score ${oWin ? 'win' : ''}">${showScores ? escapeHtml(m.oppScore) : ''}</span>
             </div>
           </div>
 
-          ${renderPlayerStatsBlock(m)}
-
-          <div class="card-footer">
-            <div class="time-row">
-              <span>🕒 ${showDate ? `${dateStr} • ` : ''}${timeStr} (${time24} hrs)</span>
-              <span style="color:#fde047; font-size:0.74rem;">${m.state === 'post' ? 'Estadísticas ▶' : 'Alineación ▶'}</span>
-            </div>
-            <div style="color:#94a3b8; font-size:0.76rem;">📍 ${m.venue}</div>
-          </div>
+          ${renderCompactMxPlayerLine(m)}
         </div>
       `;
     }
@@ -2437,51 +2850,185 @@
       `;
     }
 
-    function renderNewsView() {
-      let html = `
-        <div class="section-banner" style="border-left-color:#fbbf24;">
-          <h2>🌟 Reporte Internacional Destacado — Jugadores Mexicanos y Selección</h2>
-        </div>
-        <div class="highlight-grid">
-      `;
-      (newsHighlights || []).forEach(h => {
-        html += `
-          <div class="highlight-card">
-            <span class="highlight-type">${h.type}</span>
-            <h4>🇲🇽 ${h.player}</h4>
-            <p>${h.summary}</p>
+    function updateBottomNewsButtonUI() {
+      const btn = document.getElementById('bottomNewsBtn');
+      const lbl = document.getElementById('bottomNewsBtnLabel');
+      if (!btn || !lbl) return;
+      if (newsHubState.active) {
+        btn.classList.add('active');
+        const spName = NEWS_SPORT_LABELS[newsHubState.selectedSport] || 'Todos los Deportes';
+        lbl.textContent = `Noticias Importantes y Relevantes (${spName}) • Volver a Resultados`;
+      } else {
+        btn.classList.remove('active');
+        const spName = NEWS_SPORT_LABELS[activeSport] || 'Todos los Deportes';
+        lbl.textContent = `Noticias Importantes y Relevantes • ${spName}`;
+      }
+    }
+
+    function toggleImportantNewsHub() {
+      if (newsHubState.active) {
+        newsHubState.active = false;
+        updateBottomNewsButtonUI();
+        switchSport(activeSport);
+      } else {
+        openImportantNewsHub(activeSport);
+      }
+    }
+
+    function openImportantNewsHub(targetSport) {
+      newsHubState.active = true;
+      newsHubState.selectedSport = targetSport || activeSport || 'futbol';
+      updateBottomNewsButtonUI();
+
+      document.getElementById('futbolTopStatsAndTicker').style.display = 'none';
+      document.getElementById('futbolFilterTabs').style.display = 'none';
+      document.getElementById('dateControlsBox').style.display = 'none';
+      document.getElementById('proSportTopControls').style.display = 'none';
+      document.getElementById('returnToMexicanosBar').style.display = 'flex';
+
+      const titleEl = document.getElementById('headerBrandTitle');
+      const subEl = document.getElementById('currentDateLabel');
+      if (titleEl) titleEl.textContent = '📰 CHICHASCORE • NOTICIAS IMPORTANTES DE HOY';
+      if (subEl) {
+        const todayStr = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        subEl.textContent = `🔥 Lo más relevante del día por deporte • ${todayStr.charAt(0).toUpperCase() + todayStr.slice(1)}`;
+      }
+
+      if (!newsHubState.loaded) {
+        document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Generando las noticias más importantes y relevantes de hoy para todos los deportes...</div>`;
+        loadNewsData(true);
+      } else {
+        renderImportantNewsHub();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectNewsHubSport(sp) {
+      newsHubState.selectedSport = sp;
+      updateBottomNewsButtonUI();
+      renderImportantNewsHub();
+    }
+
+    function renderFeaturedStoryCard(a, rankIdx) {
+      const relTime = formatRelativeTimeEs(a.publishedAt);
+      return `
+        <a class="featured-news-card" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">
+          ${a.image ? `<img class="featured-news-img" src="${escapeHtml(a.image)}" alt="" loading="lazy" />` : ''}
+          <div class="featured-news-body">
+            <div class="featured-badge-row">
+              <span class="featured-pill">🔥 TOP #${rankIdx} HOY • ${escapeHtml(a.tag)}</span>
+              <span class="featured-time">${escapeHtml(relTime)}</span>
+            </div>
+            <div class="featured-headline">${escapeHtml(a.title)}</div>
+            ${a.summary ? `<div class="featured-summary">${escapeHtml(a.summary)}</div>` : ''}
+            <div class="news-meta" style="margin-top:auto; padding-top:4px;">
+              <span>🗞️ ${escapeHtml(a.source)}</span>
+              <span style="color:#fde047; font-weight:700;">Leer nota ↗</span>
+            </div>
           </div>
-        `;
-      });
-      html += `</div>`;
+        </a>
+      `;
+    }
+
+    function renderCompactNewsCard(a) {
+      const relTime = formatRelativeTimeEs(a.publishedAt);
+      return `
+        <a class="news-card" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" style="padding:12px 14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+            <span class="news-tag" style="margin-bottom:0;">${escapeHtml(a.tag)}</span>
+            <span style="font-size:0.71rem; color:#94a3b8; font-weight:700;">${escapeHtml(relTime)}</span>
+          </div>
+          <div class="news-title" style="font-size:0.91rem; margin-bottom:6px;">${escapeHtml(a.title)}</div>
+          ${a.summary ? `<p style="font-size:0.79rem; color:#cbd5e1; line-height:1.38; margin-bottom:8px;">${escapeHtml(a.summary)}</p>` : ''}
+          <div class="news-meta">
+            <span>🗞️ ${escapeHtml(a.source)}</span>
+            <span style="color:#7dd3fc;">Abrir ↗</span>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderImportantNewsHub() {
+      if (!newsHubState.active) return;
+      const container = document.getElementById('mainContent');
+      const sel = newsHubState.selectedSport || 'futbol';
+      const sportOrder = ['futbol', 'nfl', 'nba', 'mlb', 'nhl', 'f1'];
+
+      const pillsHtml = [
+        { k: 'all', lbl: '🔥 Resumen Hoy (Todos)' },
+        { k: 'futbol', lbl: '🇲🇽 Mexicanos y Fútbol' },
+        { k: 'nfl', lbl: '🏈 NFL' },
+        { k: 'nba', lbl: '🏀 NBA' },
+        { k: 'mlb', lbl: '⚾ MLB' },
+        { k: 'nhl', lbl: '🏒 NHL' },
+        { k: 'f1', lbl: '🏎️ Fórmula 1' }
+      ].map(t => `
+        <button class="tab-pill ${sel === t.k ? 'active' : ''}" onclick="selectNewsHubSport('${t.k}')">
+          ${t.lbl}
+        </button>
+      `).join('');
+
+      let html = `
+        <div class="sport-hero-strip" style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="color:#fde047; font-size:0.9rem;">📰 Selecciona el deporte para ver sus noticias más importantes de hoy:</strong>
+            <button class="week-pill" onclick="switchSport('${activeSport}')">◀ Ver Resultados de ${escapeHtml(NEWS_SPORT_LABELS[activeSport] || 'Partidos')}</button>
+          </div>
+          <div class="filter-tabs" style="margin-bottom:0; padding-bottom:2px;">${pillsHtml}</div>
+        </div>
+      `;
+
+      if (sel === 'all') {
+        sportOrder.forEach(sp => {
+          const list = newsHubState.bySport[sp] || [];
+          const top3 = list.slice(0, 3);
+          html += `
+            <div class="section-banner" style="margin-top:18px;">
+              <h2>${NEWS_SPORT_ICONS[sp]} Lo Más Importante Hoy — ${escapeHtml(NEWS_SPORT_LABELS[sp])}</h2>
+              <button class="week-pill" onclick="selectNewsHubSport('${sp}')">Ver más (${list.length}) ▶</button>
+            </div>
+          `;
+          if (top3.length === 0) {
+            html += `<div class="empty-box">Actualizando titulares de ${escapeHtml(NEWS_SPORT_LABELS[sp])}...</div>`;
+          } else {
+            html += `<div class="featured-news-grid">${top3.map((a, i) => renderFeaturedStoryCard(a, i + 1)).join('')}</div>`;
+          }
+        });
+        container.innerHTML = html;
+        return;
+      }
+
+      const list = newsHubState.bySport[sel] || [];
+      const top3 = list.slice(0, 3);
+      const rest = list.slice(3);
 
       html += `
-        <div class="section-banner">
-          <h2>📰 Últimas Noticias Internacionales en Tiempo Real (${newsArticles.length})</h2>
+        <div class="section-banner" style="border-left-color:#fbbf24;">
+          <h2>🔥 Las Noticias Más Importantes del Día — ${NEWS_SPORT_ICONS[sel]} ${escapeHtml(NEWS_SPORT_LABELS[sel])}</h2>
         </div>
-        <div class="cards-grid">
       `;
 
-      if (newsArticles.length === 0) {
-        html += `<div class="empty-box">Cargando noticias internacionales...</div>`;
+      if (top3.length === 0) {
+        html += `<div class="empty-box">Consultando las noticias más relevantes de hoy en ${escapeHtml(NEWS_SPORT_LABELS[sel])}...</div>`;
       } else {
-        newsArticles.forEach(a => {
-          const dt = new Date(a.publishedAt);
-          const dateFmt = isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-          html += `
-            <a class="news-card" href="${a.url}" target="_blank" rel="noopener noreferrer">
-              <span class="news-tag">${a.tag || '🌍 Internacional'}</span>
-              <div class="news-title">${a.title}</div>
-              <div class="news-meta">
-                <span>🗞️ ${a.source}</span>
-                <span>${dateFmt} ↗</span>
-              </div>
-            </a>
-          `;
-        });
+        html += `<div class="featured-news-grid">${top3.map((a, i) => renderFeaturedStoryCard(a, i + 1)).join('')}</div>`;
       }
-      html += `</div>`;
-      return html;
+
+      if (rest.length > 0) {
+        html += `
+          <div class="section-banner" style="margin-top:18px;">
+            <h2>📰 Más Noticias Relevantes de Hoy — ${escapeHtml(NEWS_SPORT_LABELS[sel])} (${rest.length})</h2>
+          </div>
+          <div class="cards-grid">${rest.map(a => renderCompactNewsCard(a)).join('')}</div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderNewsView() {
+      openImportantNewsHub('futbol');
+      return '';
     }
 
     function renderRosterView() {
@@ -2597,8 +3144,34 @@
 
       const meta = await getEventSummaryMeta(eventId, leagueSlug, '', state || 'post');
       const rosters = meta.rosters || [];
+      let matchHeaderHtml = '';
       let playerStatusHtml = '';
       let teamLineupHtml = '';
+
+      const matchObj = [...dayMatches, ...recentConcludedMatches, ...upcomingMatches].find(x => x.eventId === String(eventId) && (!playerName || x.playerQuery === playerName))
+        || [...dayMatches, ...recentConcludedMatches, ...upcomingMatches].find(x => x.eventId === String(eventId));
+
+      if (matchObj) {
+        const dtFull = matchObj.matchDate.toLocaleString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true });
+        const showSc = (matchObj.state === 'in' || matchObj.state === 'post');
+        matchHeaderHtml = `
+          <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(251,191,36,0.35); border-radius:14px; padding:12px 14px; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <strong style="color:#fde047;">🏆 ${escapeHtml(matchObj.competitionName)}</strong>
+              <span style="font-size:0.76rem; color:#a7f3d0;">🕒 ${escapeHtml(dtFull)}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:1.02rem; font-weight:800; padding:3px 0;">
+              <span>${escapeHtml(matchObj.primaryTeam)} <small style="color:#94a3b8;">(${matchObj.primaryIsHome ? 'Local' : 'Visita'})</small></span>
+              <span style="color:#fde047;">${showSc ? escapeHtml(matchObj.primaryScore) : '-'}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:1.02rem; font-weight:800; padding:3px 0;">
+              <span>${escapeHtml(matchObj.oppTeam)}</span>
+              <span style="color:#fde047;">${showSc ? escapeHtml(matchObj.oppScore) : '-'}</span>
+            </div>
+            <div style="margin-top:6px; font-size:0.77rem; color:#94a3b8;">📍 ${escapeHtml(matchObj.venue)}</div>
+          </div>
+        `;
+      }
 
       if (playerName) {
         const ps = computePlayerMatchStats(meta, playerName, teamId || '', state || 'post', clockStr || '');
@@ -2657,7 +3230,7 @@
         `;
       }
 
-      body.innerHTML = playerStatusHtml + (teamLineupHtml || '<p style="color:#cbd5e1;">Las alineaciones oficiales se publican aproximadamente 1 hora antes del partido.</p>');
+      body.innerHTML = matchHeaderHtml + playerStatusHtml + (teamLineupHtml || '<p style="color:#cbd5e1;">Las alineaciones oficiales se publican aproximadamente 1 hora antes del partido.</p>');
     }
 
     async function triggerNativeInstall() {
@@ -2955,6 +3528,8 @@
       const valid = ['futbol', 'nfl', 'nba', 'mlb', 'nhl', 'f1'];
       if (!valid.includes(sport)) sport = 'futbol';
       activeSport = sport;
+      newsHubState.active = false;
+      updateBottomNewsButtonUI();
 
       document.querySelectorAll('.bottom-nav .nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.sport === sport);
@@ -3158,58 +3733,41 @@
 
     function renderProGameCard(g, showDate) {
       const timeStr = g.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
-      const time24 = g.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
       const dateStr = g.matchDate.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
       const statusClass = g.state === 'in' ? 'status-in' : (g.state === 'post' ? 'status-post' : 'status-pre');
       const showScores = (g.state === 'in' || g.state === 'post');
       const safeTitle = `${g.away.name} vs ${g.home.name}`.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
-      const leaderHtml = g.leaderLines && g.leaderLines.length > 0
-        ? `<div class="leader-box">${g.leaderLines.join('<br/>')}</div>`
-        : '';
+      let rightPill = timeStr;
+      if (g.state === 'in') {
+        rightPill = g.clock ? `🔴 P${g.period || ''} ${g.clock}`.trim() : '🔴 VIVO';
+      } else if (g.state === 'post') {
+        rightPill = 'FINAL';
+      }
+
+      const leftTag = showDate ? `${g.chipLabel} • ${dateStr}` : g.chipLabel;
 
       return `
         <div class="match-card cat-${g.sportKey} ${g.state === 'in' ? 'is-live' : ''}" onclick="openProSportModal('${g.sportPath}', '${g.eventId}', '${safeTitle}')">
-          <div class="card-top">
-            <div>
-              <span class="cat-chip ${g.chipClass}">${escapeHtml(g.chipLabel)}</span>
-              <div class="card-headline">${escapeHtml(g.away.abbr)} @ ${escapeHtml(g.home.abbr)}</div>
-              ${g.notes ? `<div class="card-submeta">🏆 ${escapeHtml(g.notes)}</div>` : ''}
-            </div>
-            <span class="status-pill ${statusClass}">${escapeHtml(g.statusBadge)}</span>
+          <div class="compact-top">
+            <span class="compact-tag">${escapeHtml(leftTag)}</span>
+            <span class="status-pill ${statusClass}" style="padding:2px 8px; font-size:0.67rem;">${escapeHtml(rightPill)}</span>
           </div>
 
-          <div class="matchup-box">
-            <div class="team-row">
-              <div class="team-info">
-                ${g.away.logo ? `<img src="${g.away.logo}" class="team-logo" alt="" />` : '🏟️'}
-                <span class="team-title ${g.away.winner ? 'highlight' : ''}">${escapeHtml(g.away.name)}</span>
-                ${g.away.record ? `<span class="team-record">(${escapeHtml(g.away.record)})</span>` : ''}
-                <span class="role-tag">Visita</span>
+          <div class="compact-rows">
+            <div class="compact-team-line">
+              <div class="compact-team-left">
+                ${g.away.logo ? `<img src="${g.away.logo}" class="compact-logo" alt="" />` : '🏟️'}
+                <span class="compact-team-name ${g.away.winner ? 'win' : ''}">${escapeHtml(g.away.name)}</span>
               </div>
-              <span class="score-num" style="${g.away.winner ? 'color:#fde047;' : ''}">${showScores ? escapeHtml(g.away.score) : ''}</span>
+              <span class="compact-score ${g.away.winner ? 'win' : ''}">${showScores ? escapeHtml(g.away.score) : ''}</span>
             </div>
-            <div class="team-row">
-              <div class="team-info">
-                ${g.home.logo ? `<img src="${g.home.logo}" class="team-logo" alt="" />` : '🏟️'}
-                <span class="team-title ${g.home.winner ? 'highlight' : ''}">${escapeHtml(g.home.name)}</span>
-                ${g.home.record ? `<span class="team-record">(${escapeHtml(g.home.record)})</span>` : ''}
-                <span class="role-tag">Local</span>
+            <div class="compact-team-line">
+              <div class="compact-team-left">
+                ${g.home.logo ? `<img src="${g.home.logo}" class="compact-logo" alt="" />` : '🏟️'}
+                <span class="compact-team-name ${g.home.winner ? 'win' : ''}">${escapeHtml(g.home.name)}</span>
               </div>
-              <span class="score-num" style="${g.home.winner ? 'color:#fde047;' : ''}">${showScores ? escapeHtml(g.home.score) : ''}</span>
-            </div>
-          </div>
-
-          ${renderLinescoreMiniTable(g)}
-          ${leaderHtml}
-
-          <div class="card-footer">
-            <div class="time-row">
-              <span>🕒 ${showDate ? `${dateStr} • ` : ''}${timeStr} (${time24} hrs)</span>
-              <span style="color:#fde047; font-size:0.74rem;">Detalles ▶</span>
-            </div>
-            <div style="color:#94a3b8; font-size:0.76rem;">
-              📍 ${escapeHtml(g.venueFull)}${g.tvStr ? ` • 📺 ${escapeHtml(g.tvStr)}` : ''}
+              <span class="compact-score ${g.home.winner ? 'win' : ''}">${showScores ? escapeHtml(g.home.score) : ''}</span>
             </div>
           </div>
         </div>
@@ -3240,11 +3798,14 @@
             competitions: [hComp]
           }, sportPath.split('/')[1] || 'nfl', sportPath, '', '');
           if (parsed) {
+            const gVenue = (data.gameInfo && data.gameInfo.venue && (data.gameInfo.venue.fullName || data.gameInfo.venue.displayName)) || parsed.venueFull || '';
+            const gCity = (data.gameInfo && data.gameInfo.venue && data.gameInfo.venue.address && data.gameInfo.venue.address.city) || '';
+            const dtFull = parsed.matchDate.toLocaleString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true });
             html += `
               <div style="background:rgba(15,23,42,0.92); border:1px solid rgba(251,191,36,0.35); border-radius:14px; padding:12px 14px; margin-bottom:14px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; flex-wrap:wrap;">
                   <strong style="color:#fde047;">${escapeHtml(parsed.statusBadge)}</strong>
-                  ${parsed.tvStr ? `<span style="font-size:0.76rem; color:#93c5fd;">📺 ${escapeHtml(parsed.tvStr)}</span>` : ''}
+                  <span style="font-size:0.76rem; color:#a7f3d0;">🕒 ${escapeHtml(dtFull)}</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; font-size:1.02rem; font-weight:800; padding:4px 0;">
                   <span>${escapeHtml(parsed.away.name)} ${parsed.away.record ? `<small style="color:#94a3b8;">(${escapeHtml(parsed.away.record)})</small>` : ''}</span>
@@ -3255,6 +3816,10 @@
                   <span style="color:#fde047;">${parsed.state !== 'pre' ? escapeHtml(parsed.home.score) : '-'}</span>
                 </div>
                 ${renderLinescoreMiniTable(parsed)}
+                <div style="margin-top:8px; font-size:0.77rem; color:#94a3b8;">
+                  ${gVenue ? `📍 ${escapeHtml(gVenue)}${gCity ? ' (' + escapeHtml(gCity) + ')' : ''}` : ''}
+                  ${parsed.tvStr ? ` • 📺 ${escapeHtml(parsed.tvStr)}` : ''}
+                </div>
               </div>
             `;
           }
@@ -3942,7 +4507,6 @@
     }
 
     function renderF1GpCard(ev, roundNum, yearKey) {
-      const circuitName = (ev.circuit && ev.circuit.fullName) || 'Circuito Oficial';
       const city = (ev.circuit && ev.circuit.address && ev.circuit.address.city) || '';
       const country = (ev.circuit && ev.circuit.address && ev.circuit.address.country) || '';
       const locStr = [city, country].filter(Boolean).join(', ');
@@ -3950,77 +4514,42 @@
 
       const comps = ev.competitions || [];
       const raceComp = comps.find(c => c.type && c.type.abbreviation === 'Race') || comps[comps.length - 1] || {};
-      const qualComp = comps.find(c => c.type && c.type.abbreviation === 'Qual');
       const raceState = (raceComp.status && raceComp.status.type && raceComp.status.type.state) || 'pre';
       const raceDate = new Date(raceComp.date || ev.endDate || ev.date);
-      const startDt = new Date(ev.date);
-
-      const rangeStr = `${startDt.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })} – ${raceDate.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}`.toUpperCase();
+      const raceDayShort = raceDate.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).toUpperCase();
       const raceTimeStr = raceDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
-      const raceTime24 = raceDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: false });
 
-      let statusClass = raceState === 'in' ? 'status-in' : (raceState === 'post' ? 'status-post' : 'status-pre');
-      let statusLabel = raceState === 'in' ? '🔴 EN VIVO' : (raceState === 'post' ? '✅ Finalizado' : `⏳ ${rangeStr}`);
+      const statusClass = raceState === 'in' ? 'status-in' : (raceState === 'post' ? 'status-post' : 'status-pre');
+      const statusLabel = raceState === 'in' ? '🔴 VIVO' : (raceState === 'post' ? 'FINAL' : `${raceDayShort} • ${raceTimeStr}`);
 
-      let innerHtml = '';
+      let summaryStrip = '';
       if (raceState === 'post' && Array.isArray(raceComp.competitors) && raceComp.competitors.length > 0) {
         const sorted = [...raceComp.competitors].sort((a, b) => (a.order || 99) - (b.order || 99));
-        const top3 = sorted.slice(0, 3);
+        const shortLast = (c) => {
+          const dn = (c && c.athlete && c.athlete.displayName) || '';
+          const parts = dn.trim().split(/\s+/);
+          return parts[parts.length - 1] || dn;
+        };
+        const podium = sorted.slice(0, 3).map((c, i) => `${['🥇', '🥈', '🥉'][i]} ${shortLast(c)}`).join(' • ');
         const checo = sorted.find(c => c.athlete && isMexicanDriverOrTeam(c.athlete.displayName, c.athlete.flag && c.athlete.flag.alt));
-        const medals = ['🥇 1°', '🥈 2°', '🥉 3°'];
-
-        innerHtml += `<div class="f1-podium-list">`;
-        top3.forEach((c, idx) => {
-          const ath = c.athlete || {};
-          const isMex = isMexicanDriverOrTeam(ath.displayName, ath.flag && ath.flag.alt);
-          innerHtml += `
-            <div class="f1-driver-row ${isMex ? 'is-checo' : ''}">
-              <span><strong>${medals[idx]}</strong> ${isMex ? '🇲🇽 ' : ''}${escapeHtml(ath.displayName || '')}</span>
-              <span style="color:#94a3b8; font-size:0.74rem;">${escapeHtml((ath.flag && ath.flag.alt) || '')}</span>
-            </div>
-          `;
-        });
-        if (checo && (checo.order || 99) > 3) {
-          innerHtml += `
-            <div class="f1-driver-row is-checo" style="margin-top:3px;">
-              <span>🇲🇽 <strong>P${escapeHtml(checo.order)}</strong> • ${escapeHtml(checo.athlete.displayName)}</span>
-              <span style="font-size:0.73rem;">México</span>
-            </div>
-          `;
-        }
-        innerHtml += `</div>`;
-      } else {
-        const qualStr = qualComp && qualComp.date
-          ? new Date(qualComp.date).toLocaleString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true })
-          : '';
-        innerHtml += `
-          <div class="f1-podium-list">
-            ${qualStr ? `<div class="f1-driver-row"><span style="color:#93c5fd;">⏱️ Clasificación:</span><strong>${escapeHtml(qualStr)}</strong></div>` : ''}
-            <div class="f1-driver-row"><span style="color:#fde047;">🏁 Carrera:</span><strong>${raceDate.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' })} • ${raceTimeStr} (${raceTime24} hrs)</strong></div>
+        summaryStrip = `
+          <div class="compact-mx-strip played" style="margin-top:6px;">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(podium)}</span>
+            ${checo ? `<span style="color:#fde047; flex-shrink:0;">🇲🇽 P${escapeHtml(checo.order)}</span>` : ''}
           </div>
         `;
       }
 
       return `
         <div class="match-card cat-f1 ${isMx ? 'cat-f1-mx' : ''} ${raceState === 'in' ? 'is-live' : ''}" onclick="openF1Modal('${yearKey}', '${ev.id}')">
-          <div class="card-top">
-            <div>
-              <span class="cat-chip ${isMx ? 'chip-seleccion' : 'chip-f1'}">${isMx ? '🇲🇽 GRAN PREMIO DE MÉXICO' : `🏎️ RONDA ${roundNum} • F1 ${yearKey}`}</span>
-              <div class="card-headline">${isMx ? '🇲🇽 ' : ''}${escapeHtml(ev.name || ev.shortName || 'Gran Premio')}</div>
-              <div class="card-submeta">🛣️ ${escapeHtml(circuitName)}</div>
-            </div>
-            <span class="status-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
+          <div class="compact-top">
+            <span class="compact-tag ${isMx ? 'mx-star' : ''}">${isMx ? '🇲🇽 GP DE MÉXICO' : `🏎️ Ronda ${roundNum} (${yearKey})`}</span>
+            <span class="status-pill ${statusClass}" style="padding:2px 8px; font-size:0.67rem;">${escapeHtml(statusLabel)}</span>
           </div>
-
-          ${innerHtml}
-
-          <div class="card-footer">
-            <div class="time-row">
-              <span>📅 ${escapeHtml(rangeStr)}</span>
-              <span style="color:#fde047; font-size:0.74rem;">${raceState === 'post' ? 'Clasificación completa ▶' : 'Horarios sesiones ▶'}</span>
-            </div>
-            <div style="color:#94a3b8; font-size:0.76rem;">📍 ${escapeHtml(locStr || circuitName)}</div>
+          <div style="font-size:0.91rem; font-weight:800; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            ${isMx ? '🇲🇽 ' : ''}${escapeHtml(ev.shortName || ev.name || 'Gran Premio')}
           </div>
+          ${summaryStrip}
         </div>
       `;
     }
@@ -4237,10 +4766,13 @@
     }
 
     applySelectedLogo(selectedLogoId);
+    updateBottomNewsButtonUI();
     buildDateRibbon();
     loadAllData();
     const initialHashSport = (location.hash || '').replace('#', '').toLowerCase();
-    if (['nfl', 'nba', 'mlb', 'nhl', 'f1'].includes(initialHashSport)) {
+    if (initialHashSport === 'noticias') {
+      openImportantNewsHub('all');
+    } else if (['nfl', 'nba', 'mlb', 'nhl', 'f1'].includes(initialHashSport)) {
       switchSport(initialHashSport);
     }
     setInterval(() => {
