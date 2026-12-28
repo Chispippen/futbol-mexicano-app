@@ -1348,7 +1348,6 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2.01c-5.518 0-9.998 4.48-9.998 9.998 0 1.763.46 3.485 1.333 5.003L2 22l5.122-1.343a9.957 9.957 0 0 0 4.908 1.296h.004c5.517 0 9.997-4.48 9.997-9.998 0-2.671-1.04-5.182-2.928-7.07A9.935 9.935 0 0 0 12.031 2.01zm5.826 14.324c-.246.693-1.431 1.326-1.996 1.41-.513.077-1.163.11-1.878-.118-.434-.138-.99-.322-1.703-.63-2.996-1.294-4.952-4.313-5.102-4.513-.15-.2-1.218-1.621-1.218-3.092 0-1.471.77-2.194 1.044-2.494.274-.3.598-.375.797-.375.2 0 .4.002.574.01.184.009.431-.07.674.515.25.6.848 2.071.923 2.221.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.314.39-.449.525-.15.15-.306.312-.131.612.175.3.777 1.282 1.668 2.077 1.146 1.022 2.112 1.339 2.412 1.489.3.15.474.125.649-.075.175-.2.748-.874.948-1.174.2-.3.399-.25.673-.15.275.1 1.746.824 2.046.974.3.15.499.225.574.35.074.125.074.724-.172 1.417z"/></svg>
           <span>WhatsApp</span>
         </button>
-        <button class="btn-install" id="btnInstallApp" onclick="openInstallModal()">📲 Poner en Celular / QR</button>
         <button class="btn-refresh" onclick="refreshCurrentSport()">🔄 En Vivo</button>
       </div>
     </header>
@@ -1458,17 +1457,6 @@
         <button class="close-btn" onclick="closeModal('matchModal')">✕</button>
       </div>
       <div id="modalBody">Cargando detalles en vivo...</div>
-    </div>
-  </div>
-
-  <!-- Mobile Download / Install App Modal -->
-  <div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeModal('installModal')">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>📲 Instalar ChichaScore en tu Celular</h3>
-        <button class="close-btn" onclick="closeModal('installModal')">✕</button>
-      </div>
-      <div id="installModalBody" class="install-steps"></div>
     </div>
   </div>
 
@@ -2742,8 +2730,6 @@
 
       if (copied) {
         showCopyToast(`✅ ¡Link copiado al portapapeles! (${url})`);
-      } else {
-        openInstallModal();
       }
     }
 
@@ -2763,9 +2749,8 @@
         }
       }
 
-      // Desktop / fallback: copy link right away and open the share & QR modal
+      // Desktop fallback: copy link directly to clipboard without any QR popup
       await copyAppLink();
-      openInstallModal();
     }
 
     function shareViaSms() {
@@ -4246,57 +4231,9 @@
       modal.classList.add('open');
     }
 
-    function openInstallModal() {
-      const modal = document.getElementById('installModal');
-      const body = document.getElementById('installModalBody');
-      const targetUrl = APP_PUBLIC_URL;
-      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-
-      let directBtnHtml = '';
-      if (deferredInstallPrompt) {
-        directBtnHtml = `
-          <button class="btn-install" style="width:100%; justify-content:center; padding:14px; font-size:1rem;" onclick="triggerNativeInstall()">
-            📲 Instalar Aplicación Ahora (1 Toque)
-          </button>
-        `;
-      }
-
-      body.innerHTML = `
-        ${directBtnHtml}
-        <div class="step-box" style="text-align:center;">
-          <div style="font-weight:800; color:#fde047; margin-bottom:6px;">🔗 Link Directo para Copiar y Poner en Cualquier Celular:</div>
-          <input type="text" class="link-input-readonly" readonly value="${targetUrl}" onclick="this.select(); copyAppLink();" title="Toca para seleccionar y copiar el link" />
-          <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <button id="btnCopyUrl" class="btn-copy-link" onclick="copyAppLink(this)">📋 Copiar Link</button>
-            <button class="btn-share-native" onclick="shareAppLink()">📤 Compartir</button>
-            <button class="btn-whatsapp" onclick="shareViaWhatsApp()">💬 WhatsApp</button>
-            <button class="btn-refresh" onclick="shareViaSms()">✉️ SMS / Mensaje</button>
-          </div>
-          <div style="margin-top:12px;">
-            <div class="qr-wrap">
-              <img src="${qrSrc}" width="180" height="180" alt="QR para descargar en celular" />
-            </div>
-            <div style="font-size:0.78rem; color:#94a3b8; margin-top:4px;">Escanea este código QR con la cámara de tu celular</div>
-          </div>
-        </div>
-
-        <div class="step-box">
-          <strong style="color:#6ee7b7;">🤖 En Android (Chrome / Samsung / Edge):</strong><br/>
-          Abre el link en tu celular, toca el botón <strong>"Instalar Aplicación"</strong> o el menú <strong>⋮</strong> (arriba a la derecha) y elige <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.
-        </div>
-
-        <div class="step-box" style="${isIOS ? 'border-color:#fbbf24;' : ''}">
-          <strong style="color:#fde047;">🍎 En iPhone / iPad (Safari):</strong><br/>
-          Abre el link en <strong>Safari</strong>, toca el icono <strong>Compartir ⬆️</strong> en la barra inferior y selecciona <strong>"Agregar a pantalla de inicio" ➕</strong>. ¡Quedará instalada con su icono tricolor como App nativa!
-        </div>
-      `;
-
-      modal.classList.add('open');
-    }
-
     function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
     }
 
     applySelectedLogo(selectedLogoId);
