@@ -1,20 +1,15 @@
 {
-  "updatedAt": "2026-12-29T20:30:59.000Z",
-  "count": 96,
+  "updatedAt": "2026-12-29T20:44:35.581Z",
+  "count": 112,
   "highlights": [
-    {
-      "player": "Tigres lanza oferta por Álvaro Fidalgo al Real Betis, según fuentes",
-      "summary": "CSKA de Moscú también busca al mediocampista mexicano y presentó una oferta similar a la del conjunto de San Nicolás de los Garza.",
-      "type": "ESPN Deportes"
-    },
     {
       "player": "Liga MX: Futbol de Estufa rumbo al Clausura 2027",
       "summary": "Te presentamos todos los movimientos, rumores y fichajes del futbol mexicano para el Clausura 2027.",
       "type": "ESPN Deportes"
     },
     {
-      "player": "Ranking top 5: los mejores partidos del fútbol mundial en 2026",
-      "summary": "Goles, remontadas y finales electrizantes: los cinco encuentros que dejaron su huella en este 2026.",
+      "player": "Tigres lanza oferta por Álvaro Fidalgo al Real Betis, según fuentes",
+      "summary": "CSKA de Moscú también busca al mediocampista mexicano y presentó una oferta similar a la del conjunto de San Nicolás de los Garza.",
       "type": "ESPN Deportes"
     },
     {
@@ -31,10 +26,28 @@
       "player": "¿Cómo fue el torneo siguiente de los bicampeones de Liga MX?",
       "summary": "Cruz Azul buscará el tricampeonato en el Clausura 2027. Pumas, León y Atlas quedaron fuera de Liguilla después de coronarse dos veces consecutivas.",
       "type": "ESPN Deportes"
+    },
+    {
+      "player": "Germán Barrios dio el salto al fútbol mexicano: jugará en Juárez FC durante las próximas tres temporadas",
+      "summary": "El uruguayo llega a la Liga MX, donde vivirá su primera experiencia en el exterior.",
+      "type": "ESPN Deportes"
     }
   ],
   "bySport": {
     "futbol": [
+      {
+        "sport": "futbol",
+        "category": "legionarios",
+        "title": "Liga MX: Futbol de Estufa rumbo al Clausura 2027",
+        "summary": "Te presentamos todos los movimientos, rumores y fichajes del futbol mexicano para el Clausura 2027.",
+        "image": "https://a.espncdn.com/photo/2024/0507/1296x729_fut_estufa.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/mexico/nota/_/id/17563084/liga-mx-futbol-estufa-clausura-2027-rumores-fichajes",
+        "publishedAt": "2026-12-29T19:55:13Z",
+        "badge": "🇲🇽 Fútbol MX / Europa",
+        "tag": "🇲🇽 Fútbol MX / Europa"
+      },
       {
         "sport": "futbol",
         "category": "legionarios",
@@ -47,32 +60,6 @@
         "publishedAt": "2026-12-29T19:41:26Z",
         "badge": "🇲🇽 Fútbol MX / Europa",
         "tag": "🇲🇽 Fútbol MX / Europa"
-      },
-      {
-        "sport": "futbol",
-        "category": "legionarios",
-        "title": "Liga MX: Futbol de Estufa rumbo al Clausura 2027",
-        "summary": "Te presentamos todos los movimientos, rumores y fichajes del futbol mexicano para el Clausura 2027.",
-        "image": "https://a.espncdn.com/photo/2024/0507/1296x729_fut_estufa.jpg",
-        "isEditorial": true,
-        "source": "ESPN Deportes",
-        "url": "https://www.espn.com.mx/futbol/mexico/nota/_/id/17563084/liga-mx-futbol-estufa-clausura-2027-rumores-fichajes",
-        "publishedAt": "2026-12-29T19:13:56Z",
-        "badge": "🇲🇽 Fútbol MX / Europa",
-        "tag": "🇲🇽 Fútbol MX / Europa"
-      },
-      {
-        "sport": "futbol",
-        "category": "legionarios",
-        "title": "Ranking top 5: los mejores partidos del fútbol mundial en 2026",
-        "summary": "Goles, remontadas y finales electrizantes: los cinco encuentros que dejaron su huella en este 2026.",
-        "image": "https://a.espncdn.com/photo/2026/0717/r1690570_1296x729_16-9.jpg",
-        "isEditorial": true,
-        "source": "ESPN Deportes",
-        "url": "https://www.espn.com.mx/futbol/nota/_/id/17649888/ranking-top-5-partidos-futbol-mundial-2026",
-        "publishedAt": "2026-12-29T18:31:31Z",
-        "badge": "🌍 Fútbol Europeo",
-        "tag": "🌍 Fútbol Europeo"
       },
       {
         "sport": "futbol",
@@ -129,6 +116,19 @@
       {
         "sport": "futbol",
         "category": "legionarios",
+        "title": "Atlas dedica minuto de silencio a Ana Gabriela, esposa de Julián Quiñones",
+        "summary": "",
+        "image": "",
+        "isEditorial": true,
+        "source": "FOX Deportes",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMndYd1JmdWhDVzAxclZIQ3g1RHR1MlBESFhhY3VJdzdQQzY1aGd1ZnB1NnBON0xQNlNvaV9Sb1VBZURidV9UVmd2bVJJUWd0cVhZQUtRWTNtYXJEQkhkOHlzQU9lbjV1UUdsY19JVkFpZmlwSm5aWTdadU80WlpaaVhNdkMxYndZcmd4LVczZDNrN2F6ekxEYXlYUlc4bVJOS1hoVC0xUE9DLUdrdXBIZVliNA?oc=5",
+        "publishedAt": "2026-12-29T20:31:13.000Z",
+        "badge": "🌍 Mexicanos en Europa",
+        "tag": "🌍 Mexicanos en Europa"
+      },
+      {
+        "sport": "futbol",
+        "category": "legionarios",
         "title": "Filtran en redes detalles del velorio de Ana Gabriela, esposa de Julián Quiñones",
         "summary": "",
         "image": "",
@@ -162,19 +162,6 @@
         "source": "TUDN",
         "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdjNqMktnQjZ2Rl83S0FyR0NxdHdFdmhVRXdIS1VicTVHdDBWU093ZGdWbEhGQ21MZGdyR1BVVzVjWF9MY0FJVnEzcHNETGdPYlNGMExEVUQ0dGdKbXI3UWVqYmx3Qjg5RXV3b1BBU2I2d1RJQURnWnRNUzhEaVI2dnVRcGRBOTlZQnR6c1lCOXFvZU1aNHZZOGdPNUl5ZmlhcGZBVWlDNA?oc=5",
         "publishedAt": "2026-12-29T19:36:00.000Z",
-        "badge": "🌍 Mexicanos en Europa",
-        "tag": "🌍 Mexicanos en Europa"
-      },
-      {
-        "sport": "futbol",
-        "category": "legionarios",
-        "title": "Atlas comparte gesto en memoria de Ana Gabriela, esposa de Julián Quiñones",
-        "summary": "",
-        "image": "",
-        "isEditorial": true,
-        "source": "MARCA",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcGJpeG9LcG5McGlYeTJhTWc0MVFndTVXNVdUQTZ4aFROSXEyOWk5UlN2WU4zYWU2S00wemtubkVzb0dkazF5aVJyUHhkbjRUSDZyVGFhR2xZV3VaalBDd2VIbmJIM1FyTktLU3ZuNnJzbVpZZXJkeTQ3QkJoWnpTX19jOGxjTDJ5U1A2ZHlORVo1R2s1WXYtUGNXZGEwb3p6QkVDZkRDSnJkblBqVUJSTWtfSDFSVnIzdjdrc9IBvAFBVV95cUxQT1AtdG5nTzVhQkZZal9aSzhmSlN0YUxzUDBYaHF2STM5RXp5UlNLdVlxSUQ1ZlhwSDBpcjFtY1dkY2d4bzhvQ2RlSm9OZThSYktDNUphV3hzYzJrRWk2WjFDYmVaYXRwSUV0Q05PdVRMamhHcGU1ZWs1LVZFdWZmVm0xU3pDdXV4djZZcU9ucXdhalJOY3h4OHhCZWdCNTh3cnI4RXhKY1F3Mm81QmViZHZQQ251MzJ3UExfSA?oc=5",
-        "publishedAt": "2026-12-29T19:03:59.000Z",
         "badge": "🌍 Mexicanos en Europa",
         "tag": "🌍 Mexicanos en Europa"
       },
@@ -232,6 +219,19 @@
       },
       {
         "sport": "futbol",
+        "category": "seleccion",
+        "title": "Mercado de fichajes Liga MX: las 'bombas' que NO llegaron y los refuerzos que ilusionan para el Clausura 2027",
+        "summary": "",
+        "image": "",
+        "isEditorial": true,
+        "source": "Mediotiempo",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWxVb1VlblRlVkJpTVpMZFp2M3RlSkVKbjB6NzBfWmJ0MUNUWXpmMzJCNW9ndzQ2YThDXzcxT0ZYYWlHak1TYl9IZ0hsVlpNZFl1eHU4eTRuUzlmMlN4cHp4ZUlXeGdjOTItVVpUdEwxTVBpVnpFdklGT2M0Ni1valNfTW0wR0FBWnB6cGZJTThGVWRoNGl6UWo3bkMwU3VoV01QeTVRSHNJcGZsSmhENktjQk5YS2YtMy1B0gG7AUFVX3lxTE9KRUdhRW40cFB0cXlSYXBzMVNfNVNUdjcwZkdLUGZLUFREUTZJRktpeUJjQVozZkxXSU40NS13WTZlQ1lUelIxNVR4WmM3Q01CbzAwa2FjVnRrbnpxRzBTREtDSzNNWXgyOTNRU3ZJOW1mNi12QkJ5TlpudVpidTE4c2J3VjY3aF9jOXlQc3JJZ2U3N1B5SzRDNnFQRV9GbmNoQ3JXTjJhWlZBTTg2ZjMzREo0OHRNUk84Nmc?oc=5",
+        "publishedAt": "2026-12-29T18:48:00.000Z",
+        "badge": "🇲🇽 Selección y Liga MX",
+        "tag": "🇲🇽 Selección y Liga MX"
+      },
+      {
+        "sport": "futbol",
         "category": "legionarios",
         "title": "Julián Quiñones recibe emotivo gesto del Atlas; guardan minuto de silencio por su esposa",
         "summary": "",
@@ -242,6 +242,216 @@
         "publishedAt": "2026-12-29T18:42:54.000Z",
         "badge": "🌍 Mexicanos en Europa",
         "tag": "🌍 Mexicanos en Europa"
+      }
+    ],
+    "euro": [
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "¡EN VIVO! Manchester City enfrenta a Everton en la Premier League",
+        "summary": "En Liverpool, el equipo de Maresca quiere dar otro paso en la pelea por el título frente a un rival que viene en caída.",
+        "image": "https://a.espncdn.com/photo/2025/1013/r1559651_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/inglaterra/nota/_/id/17685766/everton-vs-manchester-city-en-vivo-premier-league",
+        "publishedAt": "2026-12-29T20:07:51Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Pogba pide a las leyendas del Man United que dejen de criticar",
+        "summary": "Gary Neville, Roy Keane y Paul Scholes se encuentran entre los que con frecuencia analizan las deficiencias del Manchester United",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765323_1140x641_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/inglaterra/nota/_/id/17685388/manchester-united-pogba-pide-leyendas-no-criticar",
+        "publishedAt": "2026-12-29T19:06:56Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Cuándo juegan Everton vs. Manchester City por la Premier League: equipo, fecha, hora y TV en vivo",
+        "summary": "En Liverpool, el equipo de Maresca quiere dar otro paso en la pelea por el título frente a un rival que viene en caída.",
+        "image": "https://a.espncdn.com/photo/2025/1013/r1559651_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/inglaterra/nota/_/id/17682618/everton-vs-manchester-city-premier-league-equipo-fecha-hora-tv-en-vivo",
+        "publishedAt": "2026-12-29T17:48:00Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Moisés Caicedo en 2026: entre la cinta de capitán del Chelsea, el calvario físico y la deuda del Mundial",
+        "summary": "El futbolista de 25 años tuvo un año irregular, producto de las lesiones que le impidieron estar siempre disponible. Aún así, su presencia siempre fue positiva y se exigió en medio de esas dolencias.",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765274_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/inglaterra/nota/_/id/17685079/moises-caicedo-chelsea-seleccion-ecuador-mundial-premier-balance-resumen-2026",
+        "publishedAt": "2026-12-29T17:00:12Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "¿La Premier League sigue siendo la mejor liga del mundo?",
+        "summary": "Analistas de ESPN debaten sobre la extendida sombra de negatividad que priva en la liga y qué se puede hacer para revertirla.",
+        "image": "https://a.espncdn.com/photo/2026/1222/r1763092_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/inglaterra/nota/_/id/17666739/premier-league-mejor-liga-mundo-cual-es",
+        "publishedAt": "2026-12-29T15:35:24Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Un mercado de pases caliente para Manchester United: llegadas, salidas y presupuesto",
+        "summary": "El gigante inglés se prepara para un semestre que puede marcar su historia y las incorporaciones pueden ser decisivas.",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765245_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/inglaterra/nota/_/id/17684804/manchester-united-mercado-de-pases-refuerzos-premier-league",
+        "publishedAt": "2026-12-29T15:18:38Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Barcelona: Jorge Mendes deja claro el futuro de Lamine y Balde",
+        "summary": "El representante de Lamine Yamal afirma que es inconcebible que el jugador sea arrebatado de las filas del Barcelona.",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765240_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/espana/nota/_/id/17684727/barcelona-lamine-yamal-balde-jorge-mendes-futuro",
+        "publishedAt": "2026-12-29T14:23:45Z",
+        "badge": "🇪🇸 LaLiga / Copa del Rey",
+        "tag": "🇪🇸 LaLiga / Copa del Rey"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Real Madrid se interesa en Gonzalo Petit para reforzar al Castilla",
+        "summary": "En el Real Madrid valoran el perfil de Gonzalo Petit por su físico corpulento, de 1.91 metros de altura, y su experiencia en el fútbol profesional.",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765236_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/espana/nota/_/id/17684632/real-madrid-interesa-gonzalo-petit-castilla-fichajes",
+        "publishedAt": "2026-12-29T13:27:53Z",
+        "badge": "🇪🇸 LaLiga / Copa del Rey",
+        "tag": "🇪🇸 LaLiga / Copa del Rey"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "La fuerte banca de Llorente a Julián Álvarez: \"Es un 10 como persona y como compañero\"",
+        "summary": "El volante español habló del culebrón en torno al delantero argentino, que volverá al XI del Atlético de Madrid en el partido ante Rayo Vallecano.",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765234_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/espana/nota/_/id/17684554/marcos-llorente-banco-a-julian-alvarez-10-persona-companero",
+        "publishedAt": "2026-12-29T13:04:42Z",
+        "badge": "🇪🇸 LaLiga / Copa del Rey",
+        "tag": "🇪🇸 LaLiga / Copa del Rey"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Real Madrid: Thiago Pitarch se marcha cedido al Racing de Santander",
+        "summary": "El jugador español de 19 años abandona temporalmente el conjunto blanco en busca de minutos y oportunidades para continuar con su progresión.",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765227_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/espana/nota/_/id/17684553/real-madrid-thiago-pitarch-cedido-racing-fichajes",
+        "publishedAt": "2026-12-29T12:42:26Z",
+        "badge": "🇪🇸 LaLiga / Copa del Rey",
+        "tag": "🇪🇸 LaLiga / Copa del Rey"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Julián Álvarez vuelve al equipo titular de Atlético de Madrid tras la lesión",
+        "summary": "El delantero argentino se perdió los últimos tres partidos del Atleti por un golpe.",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765226_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/espana/nota/_/id/17684527/julian-alvarez-titular-juega-atletico-madrid-vs-rayo-vallecano",
+        "publishedAt": "2026-12-29T12:39:55Z",
+        "badge": "🇪🇸 LaLiga / Copa del Rey",
+        "tag": "🇪🇸 LaLiga / Copa del Rey"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Kylian Mbappé reveló el consejo que le dio Cristiano Ronaldo",
+        "summary": "El francés fue votado por la gente como el mejor futbolista del 2026 y se refirió a una charla que tuvo con el Bicho.",
+        "image": "https://a.espncdn.com/photo/2026/1229/r1765128_1296x729_16-9.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/nota/_/id/17683924/mbappe-cristiano-ronaldo-premios-globe-soccer-awards",
+        "publishedAt": "2026-12-29T00:35:34Z",
+        "badge": "🇪🇸 LaLiga / Copa del Rey",
+        "tag": "🇪🇸 LaLiga / Copa del Rey"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Cuándo juegan Real Madrid vs. Getafe por LaLiga: equipo, fecha, hora y TV en vivo",
+        "summary": "El conjunto Merengue recibirá a los Azulones en el Santiago Bernabeu en su primera presentación del 2027.",
+        "image": "https://a.espncdn.com/photo/2026/1228/r1765086_1022x682_3-2.jpg",
+        "isEditorial": true,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/futbol/espana/nota/_/id/17683628/real-madrid-vs-getafe-laliga-2026-2027-equipo-fecha-hora-y-tv-en-vivo",
+        "publishedAt": "2026-12-28T22:20:10Z",
+        "badge": "🇪🇸 LaLiga / Copa del Rey",
+        "tag": "🇪🇸 LaLiga / Copa del Rey"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "Pirueta de Kostoulas para madrugar a toda la defensa del Tottenham y marcar el 1-1 para Brighton",
+        "summary": "Los futbolistas del local pensaron que el árbitro no había dado la orden de ejecución del tiro libre y perdieron la marca.",
+        "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/fastclipper/2026/1229/evc_FUTBOL_P_20261229_no_event_name_dcb8d052_bb31_460a_b8b1_6c773b3cb702_4601/evc_FUTBOL_P_20261229_no_event_name_dcb8d052_bb31_460a_b8b1_6c773b3cb702_4601.jpg",
+        "isEditorial": false,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/video/clip/_/id/17685788/pirueta-de-kostoulas-para-madrugar-a-toda-la-defensa-del-tottenham-y-marcar-el-1-1-para-brighton",
+        "publishedAt": "2026-12-29T20:06:07Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "¡Leeds se pone en ventaja! Calvert-Lewin marcó el 1-0 de penal ante Hull City",
+        "summary": "El equipo visitante golpeó primero a través de los pies de su centro delantero.",
+        "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1229/Hu_261229_Deportes_Futbol_News_Inglaterra_Leeds_Hull_City_OK/Hu_261229_Deportes_Futbol_News_Inglaterra_Leeds_Hull_City_OK.jpg",
+        "isEditorial": false,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/video/clip/_/id/17685748/leeds-se-pone-en-ventaja-calvert-lewin-marco-el-1-0-de-penal-ante-hull-city",
+        "publishedAt": "2026-12-29T19:54:27Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
+      },
+      {
+        "sport": "euro",
+        "category": "euro",
+        "title": "¡De arco a arco! Kinský sacó largo y Marmoush escapó en velocidad para poner el 1-0 del Tottenham",
+        "summary": "En apenas cuatro minutos el local logró romper el cero ante Brighton.",
+        "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/fastclipper/2026/1229/evc_FUTBOL_P_20261229_no_event_name_b73aee31_aba1_4038_b718_0ea44d57facc_4601/evc_FUTBOL_P_20261229_no_event_name_b73aee31_aba1_4038_b718_0ea44d57facc_4601.jpg",
+        "isEditorial": false,
+        "source": "ESPN Deportes",
+        "url": "https://www.espn.com.mx/video/clip/_/id/17685508/de-arco-a-arco-kinsky-saco-largo-y-marmoush-escapo-en-velocidad-para-poner-el-1-0-del-tottenham",
+        "publishedAt": "2026-12-29T19:49:44Z",
+        "badge": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup",
+        "tag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup"
       }
     ],
     "nfl": [
@@ -430,6 +640,19 @@
       {
         "sport": "nfl",
         "category": "nfl",
+        "title": "Lo Bueno y lo Malo de la NFL de la Semana 16",
+        "summary": "",
+        "image": "",
+        "isEditorial": true,
+        "source": "El Heraldo de México",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPd0c2SEkzQ0p3V2pPRDBnbHRPYlhQYVFiYk94MkRIbzYyR2lQMmRCU0xnN0ZSSW9keFBiRS03ZTB4RGhGMmlxcGZoRXl6MHFGWDNmdXo1LWVPVF84S1IyekFLc1pFVlZzVlZuQ0tGMGFfVzlDSEZQWU1TaVN1Wlk2clAyOEdyYmUwazNGTnNBWnpZWlFCZVBZUjJhYk9XeEZFZjhCeG0zanB3dl9F?oc=5",
+        "publishedAt": "2026-12-29T20:28:29.000Z",
+        "badge": "🏈 NFL",
+        "tag": "🏈 NFL"
+      },
+      {
+        "sport": "nfl",
+        "category": "nfl",
         "title": "NFL: ¿Qué se juega en la Semana 17 rumbo a los Playoffs?",
         "summary": "",
         "image": "",
@@ -437,19 +660,6 @@
         "source": "abcnoticias.mx",
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMkRwQ3I0TVlVeE5EQUV1c3hjbDJOcGlRSjVOU2ZuNlBXWW5BUWpRb3M4WkcyUFY3VHVWS2p0Nmd4U1BoYmE0WWxsWm5uNl9FcmhRVEt5M0tmMzkyaVBSMEpWLXpGZk8yM19oVGkyZmRxSlo1NVNCX2pyQVd4TWNqWHJxZ0hCVHhnalNQd1otd3laaldvRWpaM2F3MEV6RG9fd0JISnljczhkbER5?oc=5",
         "publishedAt": "2026-12-29T19:17:50.000Z",
-        "badge": "🏈 NFL",
-        "tag": "🏈 NFL"
-      },
-      {
-        "sport": "nfl",
-        "category": "nfl",
-        "title": "Amon-Ra St. Brown jugó con una costilla rota en la victoria de Detroit",
-        "summary": "El receptor de los Detroit Lions comenta en SportsCenter que sufrió la fractura de una costilla en el último Monday Night Football.",
-        "image": "https://espnmedia-cdn.akamaized.net/espn/media/common/2026/1229/Hu_261229_deportes_st_brown_sub/Hu_261229_deportes_st_brown_sub.jpg",
-        "isEditorial": false,
-        "source": "ESPN Deportes",
-        "url": "https://www.espn.com.mx/video/clip/_/id/17685183/amon-ra-st-brown-jugo-con-una-costilla-rota-en-la-victoria-de-detroit",
-        "publishedAt": "2026-12-29T17:39:41Z",
         "badge": "🏈 NFL",
         "tag": "🏈 NFL"
       }
@@ -746,19 +956,6 @@
       {
         "sport": "mlb",
         "category": "mlb",
-        "title": "EN VIVO: Estrellas Orientales vs. Leones del Escogido",
-        "summary": "",
-        "image": "",
-        "isEditorial": true,
-        "source": "MLB.com",
-        "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBpTE85dy1xNW9WNlNpN2NxQ1VKWldpSGNPUVVDTlNDdkdLRE9xZnFsVGIya29JQjgtMUNvWFQydlg3VXczb28wSWpZZVgwSUZnaUQ4S0RHM1NyMUh0Z3QtS1BMTzg3TkVuOXZrOWtnRHQzaWt1Rk80?oc=5",
-        "publishedAt": "2026-12-29T00:13:06.000Z",
-        "badge": "⚾ MLB Grandes Ligas",
-        "tag": "⚾ MLB Grandes Ligas"
-      },
-      {
-        "sport": "mlb",
-        "category": "mlb",
         "title": "Todo lo que debes saber sobre la Liga Mexicana de Béisbol antes de iniciar el 2027",
         "summary": "",
         "image": "",
@@ -831,6 +1028,19 @@
         "source": "Tabasco HOY",
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQ2VheWRPQlExeTNqVUM1cERsclBRdi1NZUlXek1JWllVbVl1dF9rNVRYNnpwS2l0Z3hNUjNTcU0yWFNiNGo0cjBGRjYzSEFKdXlnNFotYlhLN0lzVG9jSlNOM1FRS0pLUDNSREJVeFdiOXJSVGJxaWQ3WGRMa2tUa0RDR0IyRnRtOGcwZnV1c2lEVEkyaW9GbzR1OU05ZG51?oc=5",
         "publishedAt": "2026-12-28T11:57:15.000Z",
+        "badge": "⚾ MLB Grandes Ligas",
+        "tag": "⚾ MLB Grandes Ligas"
+      },
+      {
+        "sport": "mlb",
+        "category": "mlb",
+        "title": "EN VIVO: Tomateros vs. Cañeros",
+        "summary": "",
+        "image": "",
+        "isEditorial": true,
+        "source": "MLB.com",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5FWkxjNjVuRlFkb1VLSGdVa2V6aXgyQ0cyc3k4RTNMWElMUlpGQndTcl9KX2xYZWRpNkhKZTl4aVJOZnR5d0ZYRU45eDBSVXdzVTltYklvMDR3VlN0YzBnWEhkdU1lQlBmalE4NEVBQ0R3NVU?oc=5",
+        "publishedAt": "2026-12-27T23:51:11.000Z",
         "badge": "⚾ MLB Grandes Ligas",
         "tag": "⚾ MLB Grandes Ligas"
       },
@@ -1299,6 +1509,19 @@
     {
       "sport": "futbol",
       "category": "legionarios",
+      "title": "Liga MX: Futbol de Estufa rumbo al Clausura 2027",
+      "summary": "Te presentamos todos los movimientos, rumores y fichajes del futbol mexicano para el Clausura 2027.",
+      "image": "https://a.espncdn.com/photo/2024/0507/1296x729_fut_estufa.jpg",
+      "isEditorial": true,
+      "source": "ESPN Deportes",
+      "url": "https://www.espn.com.mx/futbol/mexico/nota/_/id/17563084/liga-mx-futbol-estufa-clausura-2027-rumores-fichajes",
+      "publishedAt": "2026-12-29T19:55:13Z",
+      "badge": "🇲🇽 Fútbol MX / Europa",
+      "tag": "🇲🇽 Fútbol MX / Europa"
+    },
+    {
+      "sport": "futbol",
+      "category": "legionarios",
       "title": "Tigres lanza oferta por Álvaro Fidalgo al Real Betis, según fuentes",
       "summary": "CSKA de Moscú también busca al mediocampista mexicano y presentó una oferta similar a la del conjunto de San Nicolás de los Garza.",
       "image": "https://a.espncdn.com/photo/2026/1229/r1765346_1296x729_16-9.jpg",
@@ -1308,32 +1531,6 @@
       "publishedAt": "2026-12-29T19:41:26Z",
       "badge": "🇲🇽 Fútbol MX / Europa",
       "tag": "🇲🇽 Fútbol MX / Europa"
-    },
-    {
-      "sport": "futbol",
-      "category": "legionarios",
-      "title": "Liga MX: Futbol de Estufa rumbo al Clausura 2027",
-      "summary": "Te presentamos todos los movimientos, rumores y fichajes del futbol mexicano para el Clausura 2027.",
-      "image": "https://a.espncdn.com/photo/2024/0507/1296x729_fut_estufa.jpg",
-      "isEditorial": true,
-      "source": "ESPN Deportes",
-      "url": "https://www.espn.com.mx/futbol/mexico/nota/_/id/17563084/liga-mx-futbol-estufa-clausura-2027-rumores-fichajes",
-      "publishedAt": "2026-12-29T19:13:56Z",
-      "badge": "🇲🇽 Fútbol MX / Europa",
-      "tag": "🇲🇽 Fútbol MX / Europa"
-    },
-    {
-      "sport": "futbol",
-      "category": "legionarios",
-      "title": "Ranking top 5: los mejores partidos del fútbol mundial en 2026",
-      "summary": "Goles, remontadas y finales electrizantes: los cinco encuentros que dejaron su huella en este 2026.",
-      "image": "https://a.espncdn.com/photo/2026/0717/r1690570_1296x729_16-9.jpg",
-      "isEditorial": true,
-      "source": "ESPN Deportes",
-      "url": "https://www.espn.com.mx/futbol/nota/_/id/17649888/ranking-top-5-partidos-futbol-mundial-2026",
-      "publishedAt": "2026-12-29T18:31:31Z",
-      "badge": "🌍 Fútbol Europeo",
-      "tag": "🌍 Fútbol Europeo"
     },
     {
       "sport": "futbol",
@@ -1390,6 +1587,19 @@
     {
       "sport": "futbol",
       "category": "legionarios",
+      "title": "Atlas dedica minuto de silencio a Ana Gabriela, esposa de Julián Quiñones",
+      "summary": "",
+      "image": "",
+      "isEditorial": true,
+      "source": "FOX Deportes",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMndYd1JmdWhDVzAxclZIQ3g1RHR1MlBESFhhY3VJdzdQQzY1aGd1ZnB1NnBON0xQNlNvaV9Sb1VBZURidV9UVmd2bVJJUWd0cVhZQUtRWTNtYXJEQkhkOHlzQU9lbjV1UUdsY19JVkFpZmlwSm5aWTdadU80WlpaaVhNdkMxYndZcmd4LVczZDNrN2F6ekxEYXlYUlc4bVJOS1hoVC0xUE9DLUdrdXBIZVliNA?oc=5",
+      "publishedAt": "2026-12-29T20:31:13.000Z",
+      "badge": "🌍 Mexicanos en Europa",
+      "tag": "🌍 Mexicanos en Europa"
+    },
+    {
+      "sport": "futbol",
+      "category": "legionarios",
       "title": "Filtran en redes detalles del velorio de Ana Gabriela, esposa de Julián Quiñones",
       "summary": "",
       "image": "",
@@ -1423,19 +1633,6 @@
       "source": "TUDN",
       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdjNqMktnQjZ2Rl83S0FyR0NxdHdFdmhVRXdIS1VicTVHdDBWU093ZGdWbEhGQ21MZGdyR1BVVzVjWF9MY0FJVnEzcHNETGdPYlNGMExEVUQ0dGdKbXI3UWVqYmx3Qjg5RXV3b1BBU2I2d1RJQURnWnRNUzhEaVI2dnVRcGRBOTlZQnR6c1lCOXFvZU1aNHZZOGdPNUl5ZmlhcGZBVWlDNA?oc=5",
       "publishedAt": "2026-12-29T19:36:00.000Z",
-      "badge": "🌍 Mexicanos en Europa",
-      "tag": "🌍 Mexicanos en Europa"
-    },
-    {
-      "sport": "futbol",
-      "category": "legionarios",
-      "title": "Atlas comparte gesto en memoria de Ana Gabriela, esposa de Julián Quiñones",
-      "summary": "",
-      "image": "",
-      "isEditorial": true,
-      "source": "MARCA",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPcGJpeG9LcG5McGlYeTJhTWc0MVFndTVXNVdUQTZ4aFROSXEyOWk5UlN2WU4zYWU2S00wemtubkVzb0dkazF5aVJyUHhkbjRUSDZyVGFhR2xZV3VaalBDd2VIbmJIM1FyTktLU3ZuNnJzbVpZZXJkeTQ3QkJoWnpTX19jOGxjTDJ5U1A2ZHlORVo1R2s1WXYtUGNXZGEwb3p6QkVDZkRDSnJkblBqVUJSTWtfSDFSVnIzdjdrc9IBvAFBVV95cUxQT1AtdG5nTzVhQkZZal9aSzhmSlN0YUxzUDBYaHF2STM5RXp5UlNLdVlxSUQ1ZlhwSDBpcjFtY1dkY2d4bzhvQ2RlSm9OZThSYktDNUphV3hzYzJrRWk2WjFDYmVaYXRwSUV0Q05PdVRMamhHcGU1ZWs1LVZFdWZmVm0xU3pDdXV4djZZcU9ucXdhalJOY3h4OHhCZWdCNTh3cnI4RXhKY1F3Mm81QmViZHZQQ251MzJ3UExfSA?oc=5",
-      "publishedAt": "2026-12-29T19:03:59.000Z",
       "badge": "🌍 Mexicanos en Europa",
       "tag": "🌍 Mexicanos en Europa"
     },
@@ -1488,6 +1685,19 @@
       "source": "Al Bat",
       "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNd2tmM2NNX2ZZaWJtUHZVWnJlM2hicjUtQV9IVFZzOUVJeWpqQkcxRENEZXZqU3pDa09aYkdESWlpTWFPWHRhWXUzNEtkMmVVeC1OTTRveDQ0SGljNUJqb3lUTmFodENkSVRWd2J4Um9VYjVFN2poT2RoS011ZUp3VERSTzBja0toMlhkQ0d6RGUxc2h0STJTLVprTFlTZGJjM0UzcnI0SFlOd2pwMm5lQWdrcTdyT2ZjUXZuQWU2R1FXaGpHVGdZLTA0amtFRkhJZkFFa21aQnctOWcxS3E0ZXFCY9IB6AFBVV95cUxQc0E5M2dXZlNpVTlPT2t5RnRQNE5EZUloZUJUOU1LVjdmLXlSc2hiZWh6WFNGUWJRZFZqMEVOYllBMWM5eUdwVVhkT1ktbXlPTFUxam5UbHJISWZSYXJ4b0N5dmR1R1RGRUFGZGh4d1ZuYXFMNktqSjAxRHRPLUVHV2pBbXpNMnlJWUMtSFVDOUZfdGZwcEhqNW04U09nckhCZVVTVzN2VWtSMW5EZ0F0NWxKRUFkRGdNSDBBVnFPQ2lzNmJ2ZGp3QW1BcS05ek1pa1ppdUZPTGFMNFVyLUEyLVhzVndNS3Fq?oc=5",
       "publishedAt": "2026-12-29T18:50:00.000Z",
+      "badge": "🇲🇽 Selección y Liga MX",
+      "tag": "🇲🇽 Selección y Liga MX"
+    },
+    {
+      "sport": "futbol",
+      "category": "seleccion",
+      "title": "Mercado de fichajes Liga MX: las 'bombas' que NO llegaron y los refuerzos que ilusionan para el Clausura 2027",
+      "summary": "",
+      "image": "",
+      "isEditorial": true,
+      "source": "Mediotiempo",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOWxVb1VlblRlVkJpTVpMZFp2M3RlSkVKbjB6NzBfWmJ0MUNUWXpmMzJCNW9ndzQ2YThDXzcxT0ZYYWlHak1TYl9IZ0hsVlpNZFl1eHU4eTRuUzlmMlN4cHp4ZUlXeGdjOTItVVpUdEwxTVBpVnpFdklGT2M0Ni1valNfTW0wR0FBWnB6cGZJTThGVWRoNGl6UWo3bkMwU3VoV01QeTVRSHNJcGZsSmhENktjQk5YS2YtMy1B0gG7AUFVX3lxTE9KRUdhRW40cFB0cXlSYXBzMVNfNVNUdjcwZkdLUGZLUFREUTZJRktpeUJjQVozZkxXSU40NS13WTZlQ1lUelIxNVR4WmM3Q01CbzAwa2FjVnRrbnpxRzBTREtDSzNNWXgyOTNRU3ZJOW1mNi12QkJ5TlpudVpidTE4c2J3VjY3aF9jOXlQc3JJZ2U3N1B5SzRDNnFQRV9GbmNoQ3JXTjJhWlZBTTg2ZjMzREo0OHRNUk84Nmc?oc=5",
+      "publishedAt": "2026-12-29T18:48:00.000Z",
       "badge": "🇲🇽 Selección y Liga MX",
       "tag": "🇲🇽 Selección y Liga MX"
     },

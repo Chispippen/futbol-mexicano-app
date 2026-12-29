@@ -1139,11 +1139,11 @@
     }
 
     .bottom-nav-inner {
-      max-width: 860px;
+      max-width: 920px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 5px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
     }
 
     .nav-item {
@@ -1197,6 +1197,13 @@
       background: linear-gradient(145deg, rgba(251, 191, 36, 0.24), rgba(16, 185, 129, 0.22));
       border-color: var(--mx-gold);
       box-shadow: 0 0 16px rgba(251, 191, 36, 0.28);
+    }
+
+    .nav-item[data-sport="euro"].active {
+      color: #fde047;
+      border-color: #38bdf8;
+      background: linear-gradient(145deg, rgba(29, 78, 216, 0.55), rgba(30, 58, 138, 0.42));
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
     }
 
     .nav-item[data-sport="nfl"].active {
@@ -1323,6 +1330,7 @@
       box-shadow: 0 3px 12px rgba(220, 38, 38, 0.38);
     }
 
+    .match-card.cat-euro::before { background: linear-gradient(180deg, #1d4ed8, #38bdf8, #fbbf24); }
     .match-card.cat-nfl::before { background: linear-gradient(180deg, #1d4ed8, #ffffff, #dc2626); }
     .match-card.cat-nba::before { background: linear-gradient(180deg, #ea580c, #fb923c, #1d4ed8); }
     .match-card.cat-mlb::before { background: linear-gradient(180deg, #0284c7, #ffffff, #dc2626); }
@@ -1452,14 +1460,108 @@
       font-weight: 800;
     }
 
-    @media (max-width: 400px) {
+    @media (max-width: 440px) {
       .nav-item {
-        font-size: 0.62rem;
-        padding: 5px 2px;
+        font-size: 0.57rem;
+        padding: 5px 1px;
       }
       .nav-item .ico {
-        font-size: 1.06rem;
+        font-size: 1.02rem;
       }
+    }
+
+    /* NFL Live Field Map & Play Visualizer */
+    .nfl-fieldcast-box {
+      background: linear-gradient(180deg, rgba(9, 18, 34, 0.98), rgba(15, 23, 42, 0.96));
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .nfl-field-svg-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: #0d3b1e;
+      margin: 8px 0 10px;
+    }
+
+    .nfl-field-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .nfl-roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 480px) {
+      .nfl-roles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nfl-role-card {
+      background: rgba(7, 13, 25, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nfl-role-card.active-role {
+      border-color: rgba(251, 191, 36, 0.6);
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.35), rgba(7, 13, 25, 0.95));
+    }
+
+    .nfl-headshot {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #1e293b;
+      border: 1.5px solid #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .nfl-play-feed {
+      max-height: 195px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+      padding-right: 3px;
+    }
+
+    .nfl-play-item {
+      background: rgba(20, 31, 54, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.77rem;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nfl-play-item:hover {
+      border-color: #38bdf8;
+    }
+
+    .nfl-play-item.selected {
+      border-color: #fbbf24;
+      background: rgba(30, 58, 138, 0.48);
     }
 
     /* Modals */
@@ -1483,11 +1585,11 @@
       background: #0f172a;
       border: 2px solid var(--mx-gold);
       border-radius: 20px;
-      max-width: 560px;
+      max-width: 660px;
       width: 100%;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
     }
 
@@ -1627,6 +1729,10 @@
       <button class="nav-item nav-primary-mx active" data-sport="futbol" onclick="switchSport('futbol')" title="Mexicanos en Europa, Liga MX y Selección Mexicana">
         <span class="ico">🇲🇽⚽</span>
         <span>Mexicanos</span>
+      </button>
+      <button class="nav-item" data-sport="euro" onclick="switchSport('euro')" title="Fútbol Europeo — Champions, Europa League, Ligas y Copas de Europa">
+        <span class="ico">🇪🇺⚽</span>
+        <span>F. Europeo</span>
       </button>
       <button class="nav-item" data-sport="nfl" onclick="switchSport('nfl')" title="Todos los partidos de la NFL">
         <span class="ico">🏈</span>
@@ -1788,8 +1894,27 @@
       active: false,
       loaded: false,
       loading: false,
-      selectedSport: 'futbol', // 'all' | 'futbol' | 'nfl' | 'nba' | 'mlb' | 'nhl' | 'f1'
-      bySport: { futbol: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] }
+      selectedSport: 'futbol', // 'all' | 'futbol' | 'euro' | 'nfl' | 'nba' | 'mlb' | 'nhl' | 'f1'
+      bySport: { futbol: [], euro: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] }
+    };
+
+    const euroState = {
+      group: 'all', // 'all' | 'ucl' | 'uel' | 'esp' | 'eng' | 'ita' | 'ned' | 'ger' | 'fra'
+      loadedKey: '',
+      dayMatches: [],
+      nextRoundMatches: []
+    };
+
+    let nflModalPollTimer = null;
+    const nflModalState = {
+      eventId: '',
+      matchTitle: '',
+      data: null,
+      parsedHeader: null,
+      plays: [],
+      athleteMap: {},
+      selectedPlayIdx: -1,
+      followLive: true
     };
 
     // Register Service Worker for Mobile Install (always check network for latest UI)
@@ -1801,7 +1926,7 @@
         window.location.reload();
       });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=12', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=13', { updateViaCache: 'none' })
           .then(reg => { try { reg.update(); } catch {} })
           .catch(() => {});
       });
@@ -1881,8 +2006,10 @@
       const dateCap = fullStr.charAt(0).toUpperCase() + fullStr.slice(1);
       if (activeSport === 'futbol') {
         lbl.textContent = `🌍 Mexicanos en Europa ante todo • 📅 ${dateCap}`;
+      } else if (activeSport === 'euro') {
+        lbl.textContent = `🇪🇺 Champions, Europa League, Ligas y Copas de Europa • 📅 ${dateCap}`;
       } else if (activeSport === 'nfl') {
-        lbl.textContent = `🏈 Todos los Partidos de la NFL • Temporada, Semanas y Playoffs`;
+        lbl.textContent = `🏈 Todos los Partidos de la NFL • Clic en cualquier juego para ver jugadas en cancha`;
       } else if (activeSport === 'nba') {
         lbl.textContent = `🏀 NBA en Vivo • 📅 ${dateCap}`;
       } else if (activeSport === 'mlb') {
@@ -1897,6 +2024,8 @@
     function reloadDateBoundSport() {
       if (activeSport === 'futbol') {
         loadMatchesOnly();
+      } else if (activeSport === 'euro') {
+        loadEuroFootballData(true);
       } else if (activeSport === 'nba' || activeSport === 'nhl') {
         loadDailyLeagueData(activeSport, true);
       } else if (activeSport === 'mlb') {
@@ -1914,6 +2043,7 @@
 
     function onSearchInputChanged() {
       if (activeSport === 'futbol') renderAll();
+      else if (activeSport === 'euro') renderEuroView();
       else if (activeSport === 'nba' || activeSport === 'nhl') renderDailyLeagueView(activeSport);
       else if (activeSport === 'mlb') renderMlbView();
     }
@@ -2148,14 +2278,19 @@
     }
 
     async function getEventSummaryMeta(eventId, fallbackSlug, fallbackName, currentState) {
-      if (summaryCache.has(eventId)) {
-        const cached = summaryCache.get(eventId);
+      const cacheKey = `${fallbackSlug || 'all'}:${eventId}`;
+      if (summaryCache.has(cacheKey)) {
+        const cached = summaryCache.get(cacheKey);
         if (cached.cachedState === 'post' || (currentState === 'pre' && cached.rosters && cached.rosters.length > 0)) {
           return cached;
         }
       }
+      const slugToTry = (fallbackSlug && fallbackSlug !== 'all') ? fallbackSlug : 'all';
       try {
-        const resp = await fetch(`${ESPN_BASE}/all/summary?event=${eventId}&lang=es&region=mx`);
+        let resp = await fetch(`${ESPN_BASE}/${slugToTry}/summary?event=${eventId}&lang=es&region=mx`);
+        if (!resp.ok && slugToTry !== 'all') {
+          resp = await fetch(`${ESPN_BASE}/all/summary?event=${eventId}&lang=es&region=mx`);
+        }
         if (!resp.ok) throw new Error('summary err');
         const data = await resp.json();
         const lg = (data.header && data.header.league) || {};
@@ -2165,13 +2300,16 @@
           slug: lg.slug || fallbackSlug || 'all',
           name: lg.name || fallbackName || 'Torneo Oficial',
           rosters: data.rosters || [],
+          boxscoreTeams: (data.boxscore && data.boxscore.teams) || [],
+          matchDetails: hComp.details || [],
+          headerComp: hComp,
           headerDetail: hDetail,
           cachedState: currentState || ''
         };
-        summaryCache.set(eventId, meta);
+        summaryCache.set(cacheKey, meta);
         return meta;
       } catch {
-        return { slug: fallbackSlug || 'all', name: fallbackName || 'Competición Oficial', rosters: [], headerDetail: '', cachedState: '' };
+        return { slug: fallbackSlug || 'all', name: fallbackName || 'Competición Oficial', rosters: [], boxscoreTeams: [], matchDetails: [], headerComp: null, headerDetail: '', cachedState: '' };
       }
     }
 
@@ -2401,6 +2539,7 @@
 
     const NEWS_SPORT_LABELS = {
       futbol: 'Mexicanos y Fútbol',
+      euro: 'Fútbol Europeo',
       nfl: 'NFL',
       nba: 'NBA',
       mlb: 'MLB',
@@ -2411,6 +2550,7 @@
 
     const NEWS_SPORT_ICONS = {
       futbol: '🇲🇽⚽',
+      euro: '🇪🇺⚽',
       nfl: '🏈',
       nba: '🏀',
       mlb: '⚾',
@@ -2421,6 +2561,7 @@
 
     const SPORT_HIGH_IMPACT_KEYWORDS = {
       futbol: ['gimenez', 'alvarez', 'jimenez', 'quinones', 'vasquez', 'araujo', 'huescas', 'mateo chavez', 'obed vargas', 'fidalgo', 'lozano', 'montes', 'luis chavez', 'padilla', 'carrillo', 'berterame', 'seleccion mexicana', 'rafa marquez', 'europa', 'fichaje', 'refuerzo', 'bombazo', 'campeon', 'lesion', 'clausura'],
+      euro: ['champions', 'europa league', 'real madrid', 'barcelona', 'liverpool', 'arsenal', 'manchester', 'chelsea', 'inter', 'milan', 'juventus', 'bayern', 'leverkusen', 'psg', 'ajax', 'psv', 'feyenoord', 'copa del rey', 'fa cup', 'fichaje', 'gol'],
       nfl: ['playoffs', 'super bowl', 'lesion', 'aquiles', 'cambios', 'cowboys', 'chiefs', 'lions', 'bills', '49ers', 'eagles', 'ravens', 'steelers', 'patriots', 'semana', 'quarterback'],
       nba: ['lesion', 'racha', 'semana', 'lakers', 'celtics', 'warriors', 'cavaliers', 'knicks', 'spurs', 'curry', 'lebron', 'mitchell', 'flagg', 'puntos', 'record'],
       mlb: ['cooperstown', 'salon de la fama', 'mexicano', 'firma', 'contrato', 'dodgers', 'yankees', 'red sox', 'mets', 'grandes ligas', 'apertura'],
@@ -2530,7 +2671,7 @@
       if (newsHubState.loaded && !forceRefresh) return;
       newsHubState.loading = true;
 
-      const buckets = { futbol: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] };
+      const buckets = { futbol: [], euro: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] };
 
       // 1. Load fresh items (< 72h old) from noticias.json
       try {
@@ -2554,26 +2695,30 @@
         }
       } catch {}
 
-      // 2. Pull live real-time ESPN Spanish news across ALL 6 sports (CORS='*')
+      // 2. Pull live real-time ESPN Spanish news across ALL 7 sport views (CORS='*')
       const soccerKeywords = SPORT_HIGH_IMPACT_KEYWORDS.futbol;
       const espnConfigs = [
-        { sport: 'futbol', filterMx: false, tag: '🇲🇽 Fútbol MX / Tri', url: `${ESPN_BASE}/mex.1/news?lang=es&region=mx&limit=22` },
-        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/esp.1/news?lang=es&region=mx&limit=15` },
-        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/eng.1/news?lang=es&region=mx&limit=15` },
-        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/ita.1/news?lang=es&region=mx&limit=15` },
-        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/por.1/news?lang=es&region=mx&limit=15` },
-        { sport: 'futbol', filterMx: true,  tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/ned.1/news?lang=es&region=mx&limit=15` },
-        { sport: 'futbol', filterMx: true,  tag: '🌍 Champions / Europa', url: `${ESPN_BASE}/uefa.champions/news?lang=es&region=mx&limit=15` },
-        { sport: 'nfl',    filterMx: false, tag: '🏈 NFL', url: `${ESPN_SPORTS_BASE}/football/nfl/news?lang=es&region=mx&limit=25` },
-        { sport: 'nba',    filterMx: false, tag: '🏀 NBA', url: `${ESPN_SPORTS_BASE}/basketball/nba/news?lang=es&region=mx&limit=25` },
-        { sport: 'mlb',    filterMx: false, tag: '⚾ MLB Grandes Ligas', url: `${ESPN_SPORTS_BASE}/baseball/mlb/news?lang=es&region=mx&limit=25` },
-        { sport: 'nhl',    filterMx: false, tag: '🏒 NHL Hockey', url: `${ESPN_SPORTS_BASE}/hockey/nhl/news?lang=es&region=mx&limit=35` },
-        { sport: 'f1',     filterMx: false, tag: '🏎️ Fórmula 1', url: `${ESPN_SPORTS_BASE}/racing/f1/news?lang=es&region=mx&limit=25` }
+        { sport: 'futbol', alsoEuro: false, filterMx: false, tag: '🇲🇽 Fútbol MX / Tri', url: `${ESPN_BASE}/mex.1/news?lang=es&region=mx&limit=22` },
+        { sport: 'futbol', alsoEuro: true,  filterMx: true,  euroTag: '🇪🇸 LaLiga / Copa del Rey', tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/esp.1/news?lang=es&region=mx&limit=15` },
+        { sport: 'futbol', alsoEuro: true,  filterMx: true,  euroTag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup', tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/eng.1/news?lang=es&region=mx&limit=15` },
+        { sport: 'futbol', alsoEuro: true,  filterMx: true,  euroTag: '🇮🇹 Serie A / Coppa Italia', tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/ita.1/news?lang=es&region=mx&limit=15` },
+        { sport: 'futbol', alsoEuro: true,  filterMx: true,  euroTag: '🇵🇹 Primeira Liga', tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/por.1/news?lang=es&region=mx&limit=12` },
+        { sport: 'futbol', alsoEuro: true,  filterMx: true,  euroTag: '🇳🇱 Eredivisie / Copa', tag: '🌍 Mexicano en Europa', url: `${ESPN_BASE}/ned.1/news?lang=es&region=mx&limit=12` },
+        { sport: 'euro',   alsoEuro: false, filterMx: false, tag: '🏆 Champions League', url: `${ESPN_BASE}/uefa.champions/news?lang=es&region=mx&limit=18` },
+        { sport: 'euro',   alsoEuro: false, filterMx: false, tag: '🟠 UEFA Europa League', url: `${ESPN_BASE}/uefa.europa/news?lang=es&region=mx&limit=15` },
+        { sport: 'euro',   alsoEuro: false, filterMx: false, tag: '🇩🇪 Bundesliga / DFB-Pokal', url: `${ESPN_BASE}/ger.1/news?lang=es&region=mx&limit=12` },
+        { sport: 'euro',   alsoEuro: false, filterMx: false, tag: '🇫🇷 Ligue 1 / Copa de Francia', url: `${ESPN_BASE}/fra.1/news?lang=es&region=mx&limit=12` },
+        { sport: 'nfl',    alsoEuro: false, filterMx: false, tag: '🏈 NFL', url: `${ESPN_SPORTS_BASE}/football/nfl/news?lang=es&region=mx&limit=25` },
+        { sport: 'nba',    alsoEuro: false, filterMx: false, tag: '🏀 NBA', url: `${ESPN_SPORTS_BASE}/basketball/nba/news?lang=es&region=mx&limit=25` },
+        { sport: 'mlb',    alsoEuro: false, filterMx: false, tag: '⚾ MLB Grandes Ligas', url: `${ESPN_SPORTS_BASE}/baseball/mlb/news?lang=es&region=mx&limit=25` },
+        { sport: 'nhl',    alsoEuro: false, filterMx: false, tag: '🏒 NHL Hockey', url: `${ESPN_SPORTS_BASE}/hockey/nhl/news?lang=es&region=mx&limit=35` },
+        { sport: 'f1',     alsoEuro: false, filterMx: false, tag: '🏎️ Fórmula 1', url: `${ESPN_SPORTS_BASE}/racing/f1/news?lang=es&region=mx&limit=25` }
       ];
 
       // 3. Also pull live Google News MX/Latinoamérica RSS in parallel (non-blocking 4.5s cap)
       const rssConfigs = [
         { sport: 'futbol', tag: '🌍 Mexicanos en Europa', q: '("Santiago Giménez" OR "Edson Álvarez" OR "Raúl Jiménez" OR "Johan Vásquez" OR "Julián Quiñones" OR "Julián Araujo" OR "Rodrigo Huescas" OR "Selección Mexicana") when:2d' },
+        { sport: 'euro',   tag: '🇪🇺 Fútbol Europeo Hoy', q: '("Champions League" OR "Europa League" OR "Premier League" OR LaLiga OR "Copa del Rey" OR "FA Cup" OR "Serie A" OR Bundesliga) futbol when:2d' },
         { sport: 'nfl',    tag: '🏈 NFL Hoy', q: '(NFL Playoffs OR "Semana 16" NFL OR "Semana 17" NFL OR Cowboys OR Chiefs OR Lions) when:2d' },
         { sport: 'nba',    tag: '🏀 NBA Hoy', q: '(NBA partidos OR NBA resultados OR Lakers OR Celtics OR Cavaliers OR Warriors) when:2d' },
         { sport: 'mlb',    tag: '⚾ MLB Hoy', q: '(MLB OR "Grandes Ligas" OR Cooperstown OR Dodgers OR Yankees) beisbol when:3d' },
@@ -2594,24 +2739,29 @@
           const headline = (art.headline || '').trim();
           const desc = (art.description || '').trim();
           if (!headline) continue;
-          if (cfg.filterMx) {
-            const hay = normStr(`${headline} ${desc}`);
-            if (!soccerKeywords.some(k => hay.includes(normStr(k)))) continue;
-          }
           const isStory = art.type === 'dStory' || art.type === 'HeadlineNews' || art.type === 'Story' || (art.type || '').includes('Recap');
           if (!isStory && desc.length < 15) continue;
 
-          buckets[cfg.sport].push({
-            sport: cfg.sport,
+          const baseItem = {
             title: headline,
             summary: desc === '-' ? '' : desc,
             image: (art.images && art.images[0] && art.images[0].url) || '',
             isEditorial: isStory,
             source: 'ESPN Deportes',
             url: (art.links && art.links.web && art.links.web.href) || 'https://www.espn.com.mx/',
-            publishedAt: art.published || new Date().toISOString(),
-            tag: cfg.tag
-          });
+            publishedAt: art.published || new Date().toISOString()
+          };
+
+          if (cfg.alsoEuro) {
+            buckets.euro.push({ ...baseItem, sport: 'euro', tag: cfg.euroTag || '🇪🇺 Fútbol Europeo' });
+          }
+
+          if (cfg.filterMx) {
+            const hay = normStr(`${headline} ${desc}`);
+            if (!soccerKeywords.some(k => hay.includes(normStr(k)))) continue;
+          }
+
+          buckets[cfg.sport].push({ ...baseItem, sport: cfg.sport, tag: cfg.tag });
         }
       });
 
@@ -2722,6 +2872,8 @@
       }
       if (activeSport === 'futbol') {
         await Promise.all([loadMatchesOnly(), loadNewsData(true)]);
+      } else if (activeSport === 'euro') {
+        await loadEuroFootballData(true);
       } else if (activeSport === 'nfl') {
         await loadNflData(nflState.selectedSeasonType, nflState.selectedWeek, true);
       } else if (activeSport === 'nba' || activeSport === 'nhl') {
@@ -2941,11 +3093,12 @@
       if (!newsHubState.active) return;
       const container = document.getElementById('mainContent');
       const sel = newsHubState.selectedSport || 'futbol';
-      const sportOrder = ['futbol', 'nfl', 'nba', 'mlb', 'nhl', 'f1'];
+      const sportOrder = ['futbol', 'euro', 'nfl', 'nba', 'mlb', 'nhl', 'f1'];
 
       const pillsHtml = [
         { k: 'all', lbl: '🔥 Resumen Hoy (Todos)' },
         { k: 'futbol', lbl: '🇲🇽 Mexicanos y Fútbol' },
+        { k: 'euro', lbl: '🇪🇺 Fútbol Europeo' },
         { k: 'nfl', lbl: '🏈 NFL' },
         { k: 'nba', lbl: '🏀 NBA' },
         { k: 'mlb', lbl: '⚾ MLB' },
@@ -3137,8 +3290,8 @@
       let playerStatusHtml = '';
       let teamLineupHtml = '';
 
-      const matchObj = [...dayMatches, ...recentConcludedMatches, ...upcomingMatches].find(x => x.eventId === String(eventId) && (!playerName || x.playerQuery === playerName))
-        || [...dayMatches, ...recentConcludedMatches, ...upcomingMatches].find(x => x.eventId === String(eventId));
+      const matchObj = [...dayMatches, ...recentConcludedMatches, ...upcomingMatches, ...euroState.dayMatches, ...euroState.nextRoundMatches].find(x => x.eventId === String(eventId) && (!playerName || x.playerQuery === playerName))
+        || [...dayMatches, ...recentConcludedMatches, ...upcomingMatches, ...euroState.dayMatches, ...euroState.nextRoundMatches].find(x => x.eventId === String(eventId));
 
       if (matchObj) {
         const dtFull = matchObj.matchDate.toLocaleString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true });
@@ -3160,6 +3313,56 @@
             <div style="margin-top:6px; font-size:0.77rem; color:#94a3b8;">📍 ${escapeHtml(matchObj.venue)}</div>
           </div>
         `;
+      }
+
+      // Goalscorers & Team Match Statistics (Possession, Shots, Corners, Fouls, Cards)
+      let matchStatsExtraHtml = '';
+      if (Array.isArray(meta.matchDetails) && meta.matchDetails.length > 0) {
+        const goalsAndReds = meta.matchDetails.filter(d => d && (d.scoringPlay || d.redCard));
+        if (goalsAndReds.length > 0) {
+          matchStatsExtraHtml += `<div style="background:rgba(15,23,42,0.88); border:1px solid rgba(16,185,129,0.35); border-radius:12px; padding:10px 12px; margin-bottom:12px;">`;
+          matchStatsExtraHtml += `<div style="font-weight:800; color:#6ee7b7; font-size:0.84rem; margin-bottom:6px;">⚽ Goles e Incidencias</div>`;
+          goalsAndReds.forEach(d => {
+            const clk = (d.clock && d.clock.displayValue) || '';
+            const pName = (d.participants && d.participants[0] && d.participants[0].athlete && d.participants[0].athlete.displayName) || 'Jugador';
+            const ico = d.redCard ? '🟥' : (d.ownGoal ? '⚽ (AG)' : (d.penaltyKick ? '⚽ (Pen.)' : '⚽'));
+            matchStatsExtraHtml += `<div style="font-size:0.81rem; color:#f8fafc; padding:2px 0;">${ico} <strong>${escapeHtml(clk)}</strong> — ${escapeHtml(pName)}</div>`;
+          });
+          matchStatsExtraHtml += `</div>`;
+        }
+      }
+
+      if (Array.isArray(meta.boxscoreTeams) && meta.boxscoreTeams.length >= 2) {
+        const bt0 = meta.boxscoreTeams[0];
+        const bt1 = meta.boxscoreTeams[1];
+        const s0 = {}; (bt0.statistics || []).forEach(s => { s0[s.name] = s.displayValue; });
+        const s1 = {}; (bt1.statistics || []).forEach(s => { s1[s.name] = s.displayValue; });
+        if (s0.possessionPct || s0.totalShots) {
+          const statRows = [
+            ['Posesión', s0.possessionPct ? s0.possessionPct + '%' : '-', s1.possessionPct ? s1.possessionPct + '%' : '-'],
+            ['Tiros Totales', s0.totalShots || '0', s1.totalShots || '0'],
+            ['Tiros a Gol', s0.shotsOnTarget || '0', s1.shotsOnTarget || '0'],
+            ['Tiros de Esquina', s0.wonCorners || '0', s1.wonCorners || '0'],
+            ['Faltas', s0.foulsCommitted || '0', s1.foulsCommitted || '0'],
+            ['Tarjetas Amarillas', s0.yellowCards || '0', s1.yellowCards || '0']
+          ];
+          matchStatsExtraHtml += `
+            <div style="background:rgba(30,41,59,0.72); border-radius:12px; padding:10px 12px; margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.82rem; color:#fde047; margin-bottom:6px;">
+                <span>${escapeHtml((bt0.team && bt0.team.abbreviation) || 'EQ1')}</span>
+                <span>📊 Estadísticas del Partido</span>
+                <span>${escapeHtml((bt1.team && bt1.team.abbreviation) || 'EQ2')}</span>
+              </div>
+              ${statRows.map(r => `
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding:3px 0; border-bottom:1px solid rgba(148,163,184,0.12); color:#e2e8f0;">
+                  <strong>${escapeHtml(r[1])}</strong>
+                  <span style="color:#94a3b8;">${escapeHtml(r[0])}</span>
+                  <strong>${escapeHtml(r[2])}</strong>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
       }
 
       if (playerName) {
@@ -3219,7 +3422,7 @@
         `;
       }
 
-      body.innerHTML = matchHeaderHtml + playerStatusHtml + (teamLineupHtml || '<p style="color:#cbd5e1;">Las alineaciones oficiales se publican aproximadamente 1 hora antes del partido.</p>');
+      body.innerHTML = matchHeaderHtml + playerStatusHtml + matchStatsExtraHtml + (teamLineupHtml || '<p style="color:#cbd5e1;">Las alineaciones oficiales se publican aproximadamente 1 hora antes del partido.</p>');
     }
 
     async function triggerNativeInstall() {
@@ -3497,6 +3700,7 @@
 
     const SPORT_BRAND_META = {
       futbol: { icon: '⚽', title: '🇲🇽 CHICHASCORE • MEXICANOS EN EUROPA', placeholder: '🔍 Buscar jugador mexicano, club Liga MX, Selección o torneo...' },
+      euro:   { icon: '🇪🇺', title: '🇪🇺 CHICHASCORE • FÚTBOL EUROPEO', placeholder: '🔍 Buscar club europeo, Champions, Europa League, Copa del Rey, FA Cup...' },
       nfl:    { icon: '🏈', title: '🏈 CHICHASCORE • NFL EN VIVO', placeholder: '🔍 Buscar equipo NFL (Chiefs, Cowboys, 49ers, Bills...)...' },
       nba:    { icon: '🏀', title: '🏀 CHICHASCORE • NBA EN VIVO', placeholder: '🔍 Buscar equipo o estrella de la NBA...' },
       mlb:    { icon: '⚾', title: '⚾ CHICHASCORE • MLB GRANDES LIGAS', placeholder: '🔍 Buscar equipo de Grandes Ligas (Dodgers, Yankees...)...' },
@@ -3514,7 +3718,7 @@
     }
 
     function switchSport(sport, optionalFutbolFilter) {
-      const valid = ['futbol', 'nfl', 'nba', 'mlb', 'nhl', 'f1'];
+      const valid = ['futbol', 'euro', 'nfl', 'nba', 'mlb', 'nhl', 'f1'];
       if (!valid.includes(sport)) sport = 'futbol';
       activeSport = sport;
       newsHubState.active = false;
@@ -3557,7 +3761,10 @@
 
       try { history.replaceState(null, '', '#' + sport); } catch {}
 
-      if (sport === 'nfl') {
+      if (sport === 'euro') {
+        document.getElementById('dateControlsBox').style.display = 'flex';
+        loadEuroFootballData(false);
+      } else if (sport === 'nfl') {
         document.getElementById('dateControlsBox').style.display = 'none';
         loadNflData(nflState.selectedSeasonType, nflState.selectedWeek, false);
       } else if (sport === 'nba' || sport === 'nhl') {
@@ -3570,6 +3777,247 @@
         document.getElementById('dateControlsBox').style.display = 'none';
         loadF1Data(false);
       }
+    }
+
+    // =========================================================================
+    // 0. FÚTBOL EUROPEO ENGINE — CHAMPIONS, EUROPA LEAGUE, LIGAS Y COPAS DE EUROPA
+    // =========================================================================
+
+    const EURO_COMPETITIONS = [
+      // UEFA Continental
+      { slug: 'uefa.champions',     group: 'ucl', label: '🏆 UEFA Champions League' },
+      { slug: 'uefa.europa',        group: 'uel', label: '🟠 UEFA Europa League' },
+      { slug: 'uefa.europa.conf',   group: 'uel', label: '🟢 UEFA Conference League' },
+      { slug: 'uefa.super_cup',     group: 'uel', label: '⭐ Supercopa de Europa' },
+      // España
+      { slug: 'esp.1',              group: 'esp', label: '🇪🇸 LaLiga (España)' },
+      { slug: 'esp.copa_del_rey',   group: 'esp', label: '🇪🇸 Copa del Rey' },
+      { slug: 'esp.super_cup',      group: 'esp', label: '🇪🇸 Supercopa de España' },
+      // Inglaterra
+      { slug: 'eng.1',              group: 'eng', label: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League' },
+      { slug: 'eng.fa',             group: 'eng', label: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 FA Cup (Copa de Inglaterra)' },
+      { slug: 'eng.league_cup',     group: 'eng', label: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Carabao Cup (Copa de la Liga)' },
+      { slug: 'eng.charity',        group: 'eng', label: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Community Shield' },
+      // Italia
+      { slug: 'ita.1',              group: 'ita', label: '🇮🇹 Serie A (Italia)' },
+      { slug: 'ita.coppa_italia',   group: 'ita', label: '🇮🇹 Coppa Italia' },
+      { slug: 'ita.super_cup',      group: 'ita', label: '🇮🇹 Supercopa de Italia' },
+      // Países Bajos / Holanda
+      { slug: 'ned.1',              group: 'ned', label: '🇳🇱 Eredivisie (Holanda)' },
+      { slug: 'ned.cup',            group: 'ned', label: '🇳🇱 KNVB Beker (Copa de Holanda)' },
+      // Alemania
+      { slug: 'ger.1',              group: 'ger', label: '🇩🇪 Bundesliga (Alemania)' },
+      { slug: 'ger.dfb_pokal',      group: 'ger', label: '🇩🇪 DFB-Pokal (Copa de Alemania)' },
+      { slug: 'ger.super_cup',      group: 'ger', label: '🇩🇪 Supercopa de Alemania' },
+      // Francia
+      { slug: 'fra.1',              group: 'fra', label: '🇫🇷 Ligue 1 (Francia)' },
+      { slug: 'fra.coupe_de_france',group: 'fra', label: '🇫🇷 Coupe de France (Copa de Francia)' },
+      { slug: 'fra.super_cup',      group: 'fra', label: '🇫🇷 Supercopa de Francia' }
+    ];
+
+    const EURO_GROUPS = [
+      { key: 'all', label: '🌟 Todas (Europa + Copas)' },
+      { key: 'ucl', label: '🏆 Champions League' },
+      { key: 'uel', label: '🟠 Europa y Conference League' },
+      { key: 'esp', label: '🇪🇸 España (LaLiga y Copa del Rey)' },
+      { key: 'eng', label: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra (Premier, FA Cup y Carabao)' },
+      { key: 'ita', label: '🇮🇹 Italia (Serie A y Coppa Italia)' },
+      { key: 'ned', label: '🇳🇱 Holanda (Eredivisie y Copa KNVB)' },
+      { key: 'ger', label: '🇩🇪 Alemania (Bundesliga y DFB-Pokal)' },
+      { key: 'fra', label: '🇫🇷 Francia (Ligue 1 y Copa de Francia)' }
+    ];
+
+    function parseEuroSoccerEvent(ev, compCfg) {
+      const comp = (ev.competitions && ev.competitions[0]) || null;
+      if (!comp || !comp.competitors || comp.competitors.length < 2) return null;
+      const homeSide = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[0];
+      const awaySide = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[1];
+      const state = (ev.status && ev.status.type && ev.status.type.state) || 'pre';
+      const clock = (ev.status && ev.status.displayClock) || '';
+      const venue = (comp.venue && (comp.venue.fullName || comp.venue.displayName)) || 'Estadio Oficial';
+      return {
+        category: 'euro',
+        euroGroup: compCfg.group,
+        eventId: String(ev.id),
+        leagueSlug: compCfg.slug,
+        competitionName: compCfg.label,
+        headline: `${homeSide.team.displayName} vs ${awaySide.team.displayName}`,
+        playerQuery: '',
+        playerTeamId: '',
+        playerStats: null,
+        primaryTeam: homeSide.team.displayName || 'Local',
+        primaryLogo: (homeSide.team && homeSide.team.logo) || '',
+        primaryScore: homeSide.score != null ? String(homeSide.score) : '0',
+        primaryIsHome: true,
+        oppTeam: awaySide.team.displayName || 'Visitante',
+        oppLogo: (awaySide.team && awaySide.team.logo) || '',
+        oppScore: awaySide.score != null ? String(awaySide.score) : '0',
+        matchDate: new Date(ev.date),
+        state,
+        clock,
+        venue
+      };
+    }
+
+    async function loadEuroFootballData(forceRefresh) {
+      const ymd = toYMD(selectedDate);
+      const cacheKey = `${ymd}:${euroState.group}`;
+      if (!forceRefresh && euroState.loadedKey === cacheKey && (euroState.dayMatches.length > 0 || euroState.nextRoundMatches.length > 0)) {
+        renderEuroControls();
+        renderEuroView();
+        return;
+      }
+
+      if (activeSport === 'euro') {
+        renderEuroControls();
+        document.getElementById('mainContent').innerHTML = `<div class="empty-box">⏳ Consultando resultados de Champions, Europa League, Ligas y Copas de Europa...</div>`;
+      }
+
+      const activeComps = euroState.group === 'all'
+        ? EURO_COMPETITIONS
+        : EURO_COMPETITIONS.filter(c => c.group === euroState.group);
+
+      const dayLists = await Promise.all(activeComps.map(cfg =>
+        fetch(`${ESPN_BASE}/${cfg.slug}/scoreboard?dates=${ymd}&lang=es&region=mx`)
+          .then(r => r.ok ? r.json() : { events: [] })
+          .then(d => (d.events || []).map(ev => parseEuroSoccerEvent(ev, cfg)).filter(Boolean))
+          .catch(() => [])
+      ));
+
+      euroState.dayMatches = dayLists.flat().sort((a, b) => a.matchDate - b.matchDate);
+
+      // For any competition in the selected filter that has 0 games on selectedDate, also pull its current/next official round!
+      const emptyComps = activeComps.filter((_, idx) => dayLists[idx].length === 0);
+      if (euroState.group !== 'all' || euroState.dayMatches.length === 0) {
+        const nextLists = await Promise.all(emptyComps.map(cfg =>
+          fetch(`${ESPN_BASE}/${cfg.slug}/scoreboard?lang=es&region=mx`)
+            .then(r => r.ok ? r.json() : { events: [] })
+            .then(d => (d.events || []).map(ev => parseEuroSoccerEvent(ev, cfg)).filter(Boolean))
+            .catch(() => [])
+        ));
+        const dayIds = new Set(euroState.dayMatches.map(m => m.eventId));
+        euroState.nextRoundMatches = nextLists.flat().filter(m => !dayIds.has(m.eventId)).sort((a, b) => a.matchDate - b.matchDate);
+      } else {
+        euroState.nextRoundMatches = [];
+      }
+
+      euroState.loadedKey = cacheKey;
+      if (activeSport === 'euro') {
+        renderEuroControls();
+        renderEuroView();
+      }
+    }
+
+    function setEuroGroup(grp) {
+      euroState.group = grp;
+      loadEuroFootballData(true);
+    }
+
+    function renderEuroControls() {
+      const box = document.getElementById('proSportTopControls');
+      if (!box || activeSport !== 'euro') return;
+      box.innerHTML = `
+        <div class="filter-tabs" style="margin-bottom:10px;">
+          ${EURO_GROUPS.map(g => `
+            <button class="tab-pill ${euroState.group === g.key ? 'active' : ''}" onclick="setEuroGroup('${g.key}')">
+              ${escapeHtml(g.label)}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderEuroMatchCard(m, showDate) {
+      const timeStr = m.matchDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+      const dateStr = m.matchDate.toLocaleDateString('es-MX', { day: 'numeric', month: 'short' }).toUpperCase();
+      const statusClass = m.state === 'in' ? 'status-in' : (m.state === 'post' ? 'status-post' : 'status-pre');
+      const showScores = (m.state === 'in' || m.state === 'post');
+
+      let rightPill = `${showDate ? dateStr + ' • ' : ''}${timeStr}`;
+      if (m.state === 'in') rightPill = `🔴 ${m.clock || 'VIVO'}`;
+      else if (m.state === 'post') rightPill = `FINAL${showDate ? ' • ' + dateStr : ''}`;
+
+      const pWin = showScores && Number(m.primaryScore) > Number(m.oppScore);
+      const oWin = showScores && Number(m.oppScore) > Number(m.primaryScore);
+      const safeTitle = `${m.primaryTeam} vs ${m.oppTeam}`.replace(/'/g, "\\'");
+      const safeState = (m.state || 'pre').replace(/'/g, "\\'");
+      const safeClock = (m.clock || '').replace(/'/g, "\\'");
+
+      return `
+        <div class="match-card cat-euro ${m.state === 'in' ? 'is-live' : ''}" onclick="openMatchModal('${m.eventId}', '${m.leagueSlug}', '', '${safeTitle}', '', '${safeState}', '${safeClock}')" title="Toca para desplegar estadísticas y alineaciones">
+          <div class="compact-top">
+            <span class="compact-tag">${escapeHtml(m.competitionName)}</span>
+            <span class="status-pill ${statusClass}" style="padding:2px 8px; font-size:0.67rem;">${escapeHtml(rightPill)}</span>
+          </div>
+          <div class="compact-rows">
+            <div class="compact-team-line">
+              <div class="compact-team-left">
+                ${m.primaryLogo ? `<img src="${m.primaryLogo}" class="compact-logo" alt="" />` : '🏟️'}
+                <span class="compact-team-name ${pWin ? 'win' : ''}">${escapeHtml(m.primaryTeam)}</span>
+              </div>
+              <span class="compact-score ${pWin ? 'win' : ''}">${showScores ? escapeHtml(m.primaryScore) : ''}</span>
+            </div>
+            <div class="compact-team-line">
+              <div class="compact-team-left">
+                ${m.oppLogo ? `<img src="${m.oppLogo}" class="compact-logo" alt="" />` : '⚔️'}
+                <span class="compact-team-name ${oWin ? 'win' : ''}">${escapeHtml(m.oppTeam)}</span>
+              </div>
+              <span class="compact-score ${oWin ? 'win' : ''}">${showScores ? escapeHtml(m.oppScore) : ''}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEuroView() {
+      if (activeSport !== 'euro') return;
+      const container = document.getElementById('mainContent');
+      const q = normStr(document.getElementById('searchInput').value);
+      const filterFn = m => {
+        if (!q) return true;
+        return normStr(`${m.primaryTeam} ${m.oppTeam} ${m.competitionName}`).includes(q);
+      };
+
+      const fDay = euroState.dayMatches.filter(filterFn);
+      const fNext = euroState.nextRoundMatches.filter(filterFn);
+      let html = '';
+
+      if (fDay.length > 0) {
+        // Group cleanly by competition
+        const byComp = new Map();
+        fDay.forEach(m => {
+          if (!byComp.has(m.competitionName)) byComp.set(m.competitionName, []);
+          byComp.get(m.competitionName).push(m);
+        });
+        for (const [compTitle, matches] of byComp.entries()) {
+          html += `
+            <div class="section-banner" style="border-left-color:#38bdf8;">
+              <h2>${escapeHtml(compTitle)} (${matches.length})</h2>
+            </div>
+            <div class="cards-grid">${matches.map(m => renderEuroMatchCard(m, false)).join('')}</div>
+          `;
+        }
+      } else {
+        html += `<div class="empty-box">No hay partidos programados exactamente en esta fecha para esta competición europea. Aquí abajo tienes su jornada vigente / próxima jornada oficial, o elige otro torneo arriba.</div>`;
+      }
+
+      if (fNext.length > 0) {
+        const byCompNext = new Map();
+        fNext.forEach(m => {
+          if (!byCompNext.has(m.competitionName)) byCompNext.set(m.competitionName, []);
+          byCompNext.get(m.competitionName).push(m);
+        });
+        for (const [compTitle, matches] of byCompNext.entries()) {
+          html += `
+            <div class="section-banner" style="margin-top:20px; border-left-color:#fbbf24;">
+              <h2>📅 Jornada Oficial — ${escapeHtml(compTitle)} (${matches.length})</h2>
+            </div>
+            <div class="cards-grid">${matches.map(m => renderEuroMatchCard(m, true)).join('')}</div>
+          `;
+        }
+      }
+
+      container.innerHTML = html;
     }
 
     function parseEspnTeamEvent(ev, sportKey, sportPath, chipLabel, chipClass) {
@@ -3763,13 +4211,583 @@
       `;
     }
 
+    // =========================================================================
+    // NFL LIVE 100-YARD FIELD MAP & PLAY-BY-PLAY VISUALIZER
+    // =========================================================================
+
+    const NFL_ABBR_ALIASES = {
+      HST: 'HOU', HOU: 'HOU',
+      WSH: 'WAS', WAS: 'WAS',
+      JAC: 'JAX', JAX: 'JAX',
+      LA: 'LAR', LAR: 'LAR',
+      BLT: 'BAL', BAL: 'BAL',
+      CLV: 'CLE', CLE: 'CLE',
+      ARZ: 'ARI', ARI: 'ARI'
+    };
+
+    function canonNflAbbr(a) {
+      const up = String(a || '').toUpperCase().trim();
+      return NFL_ABBR_ALIASES[up] || up;
+    }
+
+    function buildNflAthleteMap(data) {
+      const map = {};
+      const register = (ath, teamAbbr) => {
+        if (!ath || !ath.displayName) return;
+        const dn = ath.displayName.trim();
+        const cleanDn = dn.replace(/\s+(Jr\.|Sr\.|II|III|IV)$/i, '').trim();
+        const parts = cleanDn.split(/\s+/);
+        const last = normStr(parts[parts.length - 1] || '');
+        const firstInit = normStr(parts[0] || '').replace(/[^a-z]/g, '').slice(0, 1);
+        const entry = {
+          name: dn,
+          jersey: ath.jersey ? `#${ath.jersey}` : '',
+          headshot: (ath.headshot && ath.headshot.href) || (typeof ath.headshot === 'string' ? ath.headshot : ''),
+          teamAbbr: teamAbbr || ''
+        };
+        if (firstInit && last) {
+          map[`${firstInit}.${last}`] = entry;
+          if (teamAbbr) map[`${canonNflAbbr(teamAbbr)}:${firstInit}.${last}`] = entry;
+        }
+        if (last && !map[last]) map[last] = entry;
+      };
+
+      for (const tb of ((data.boxscore && data.boxscore.players) || [])) {
+        const tAbbr = (tb.team && tb.team.abbreviation) || '';
+        for (const cat of (tb.statistics || [])) {
+          for (const row of (cat.athletes || [])) {
+            register(row.athlete, tAbbr);
+          }
+        }
+      }
+      for (const lb of (data.leaders || [])) {
+        const tAbbr = (lb.team && lb.team.abbreviation) || '';
+        for (const cat of (lb.leaders || [])) {
+          for (const row of (cat.leaders || [])) {
+            register(row.athlete, tAbbr);
+          }
+        }
+      }
+      return map;
+    }
+
+    function resolveNflToken(rawToken, teamAbbr, athleteMap) {
+      if (!rawToken) return null;
+      const clean = rawToken.trim().replace(/^[,.;:()]+|[,.;:()]+$/g, '');
+      if (!clean) return null;
+      // Reject yard markers like PHI, HOU, HST, 50
+      if (/^[A-Z]{2,3}$/.test(clean) || /^\d+$/.test(clean)) return null;
+
+      const m = clean.match(/^([A-Za-z])\.?\s*([A-Za-zÁÉÍÓÚáéíóúñ'-]+)$/);
+      if (m) {
+        const key = `${normStr(m[1])}.${normStr(m[2])}`;
+        const tKey = teamAbbr ? `${canonNflAbbr(teamAbbr)}:${key}` : '';
+        const hit = (tKey && athleteMap[tKey]) || athleteMap[key] || athleteMap[normStr(m[2])];
+        if (hit) return hit;
+      }
+      const lastOnly = normStr(clean.split(/\s+/).pop() || '');
+      if (lastOnly && athleteMap[lastOnly] && clean.includes('.')) {
+        return athleteMap[lastOnly];
+      }
+      return { name: clean, jersey: '', headshot: '', teamAbbr: teamAbbr || '' };
+    }
+
+    function posToFieldYards(posObj, awayAbbr, homeAbbr) {
+      if (!posObj) return 50;
+      const pText = String(posObj.possessionText || posObj.text || '').trim().toUpperCase();
+      if (pText === '50') return 50;
+      const m = pText.match(/^([A-Z]{2,3})\s+(\d{1,2})$/);
+      if (m) {
+        const side = canonNflAbbr(m[1]);
+        const yd = Math.max(0, Math.min(50, parseInt(m[2], 10)));
+        if (side === canonNflAbbr(awayAbbr)) return yd;
+        if (side === canonNflAbbr(homeAbbr)) return 100 - yd;
+      }
+      if (typeof posObj.yardLine === 'number' && posObj.yardLine >= 0 && posObj.yardLine <= 100) {
+        return Math.max(0, Math.min(100, 100 - posObj.yardLine));
+      }
+      return 50;
+    }
+
+    function parseNflPlayVisual(play, driveTeam, awayObj, homeObj, athleteMap) {
+      const rawText = String(play.text || '').trim();
+      const typeText = String((play.type && play.type.text) || '').trim();
+      const typeLower = typeText.toLowerCase();
+      const teamAbbr = (driveTeam && driveTeam.abbreviation) || awayObj.abbr;
+      const isAwayOffense = canonNflAbbr(teamAbbr) === canonNflAbbr(awayObj.abbr);
+      const dir = isAwayOffense ? 1 : -1;
+
+      // Clean formation prefix & eligible-receiver preamble
+      let body = rawText
+        .replace(/^\([^)]+\)\s*/g, '')
+        .replace(/^[A-Z]\.[A-Za-z'-]+\s+reportado[^.]+\.\s*/i, '')
+        .replace(/^\([^)]+\)\s*/g, '')
+        .trim();
+
+      const startYards = posToFieldYards(play.start, awayObj.abbr, homeObj.abbr);
+      let endYards = posToFieldYards(play.end, awayObj.abbr, homeObj.abbr);
+      const isTd = Boolean(play.scoringPlay && (/touchdown|anotaci[óo]n/i.test(typeText + ' ' + rawText))) || /ANOTACI[ÓO]N|TOUCHDOWN/i.test(rawText);
+
+      let kind = 'other';
+      let passer = null;
+      let receiver = null;
+      let carrier = null;
+      let isIncomplete = false;
+      let isInterception = false;
+
+      if (typeLower.includes('pass') || /\bpase\b/i.test(body)) {
+        kind = 'pass';
+        isIncomplete = typeLower.includes('incomplet') || /\bpase incompleto\b/i.test(body);
+        isInterception = typeLower.includes('interception') || /INTERCEPTADO|intercepted/i.test(body);
+
+        const pm = body.match(/^([A-Z]\.[A-Za-zÁÉÍÓÚáéíóúñ'-]+)\s+pase\b/i)
+          || body.match(/pase\s+de\s+([A-Z][A-Za-z'. -]+?)(?:\s*\(|$)/i)
+          || body.match(/^([A-Z]\.[A-Za-z'-]+)\s+pass\b/i);
+        if (pm) passer = resolveNflToken(pm[1], teamAbbr, athleteMap);
+
+        const passClause = body.split(/(?:\.\s+|;)/)[0];
+        const rm = passClause.match(/\bpase\b[^.]*?\bhasta\s+([A-Z]\.[A-Za-zÁÉÍÓÚáéíóúñ'-]+)/i)
+          || passClause.match(/\bpass\b[^.]*?\bto\s+([A-Z]\.[A-Za-z'-]+)/i);
+        if (rm) receiver = resolveNflToken(rm[1], teamAbbr, athleteMap);
+
+        if (isInterception) {
+          const im = body.match(/INTERCEPTADO\s+por\s+(?:[A-Z]{2,3}-)?([A-Z]\.[A-Za-z'-]+)/i)
+            || body.match(/intercepted\s+by\s+([A-Z]\.[A-Za-z'-]+)/i);
+          const oppAbbr = isAwayOffense ? homeObj.abbr : awayObj.abbr;
+          carrier = im ? resolveNflToken(im[1], oppAbbr, athleteMap) : { name: 'Defensiva ' + oppAbbr, jersey: '', headshot: '' };
+        } else if (!isIncomplete) {
+          carrier = receiver || passer;
+        }
+      } else if (typeLower.includes('sack') || /\bcapturado\b/i.test(body)) {
+        kind = 'sack';
+        const sm = body.match(/^([A-Z]\.[A-Za-z'-]+)\s+capturado/i) || body.match(/^([A-Z]\.[A-Za-z'-]+)\s+sacked/i);
+        carrier = sm ? resolveNflToken(sm[1], teamAbbr, athleteMap) : null;
+      } else if (typeLower.includes('rush') || /\bacarreo\b/i.test(body) || /^[A-Z]\.[A-Za-z'-]+\s+(derecha|izquierda|centro|guardia|tackle|ala|por el centro|lado)/i.test(body)) {
+        kind = 'rush';
+        const um = body.match(/^([A-Z]\.[A-Za-zÁÉÍÓÚáéíóúñ'-]+)/);
+        if (um) carrier = resolveNflToken(um[1], teamAbbr, athleteMap);
+      } else if (typeLower.includes('field goal') || /gol de campo/i.test(body)) {
+        kind = 'fg';
+        const km = body.match(/^([A-Z]\.[A-Za-z'-]+)/);
+        if (km) carrier = resolveNflToken(km[1], teamAbbr, athleteMap);
+      } else if (typeLower.includes('kickoff') || typeLower.includes('punt') || /patada de salida|despeje/i.test(body)) {
+        kind = 'kick';
+        const km = body.match(/^([A-Z]\.[A-Za-z'-]+)/);
+        if (km) passer = resolveNflToken(km[1], teamAbbr, athleteMap);
+        const sentences = body.split(/\.\s+/);
+        if (sentences[1]) {
+          const retM = sentences[1].match(/^([A-Z]\.[A-Za-z'-]+)\s+hasta\b/i);
+          const oppAbbr = isAwayOffense ? homeObj.abbr : awayObj.abbr;
+          if (retM) carrier = resolveNflToken(retM[1], oppAbbr, athleteMap);
+        }
+      }
+
+      if (isTd && (kind === 'pass' || kind === 'rush')) {
+        endYards = dir > 0 ? 102 : -2;
+      }
+
+      const down = (play.start && play.start.down) || 0;
+      const distance = (play.start && play.start.distance) || 0;
+      const downDistText = (play.start && play.start.downDistanceText) || '';
+      const endSpotText = (play.end && (play.end.possessionText || play.end.text)) || (play.start && play.start.possessionText) || '';
+      const qNum = (play.period && play.period.number) || '';
+      const clk = (play.clock && play.clock.displayValue) || '';
+      const yds = typeof play.statYardage === 'number' ? play.statYardage : Math.round((endYards - startYards) * dir);
+
+      return {
+        id: String(play.id || Math.random()),
+        kind,
+        typeText,
+        rawText,
+        teamAbbr,
+        teamName: (driveTeam && driveTeam.displayName) || teamAbbr,
+        dir,
+        startYards,
+        endYards,
+        down,
+        distance,
+        downDistText,
+        endSpotText,
+        qNum,
+        clk,
+        yds,
+        isTd,
+        isIncomplete,
+        isInterception,
+        passer,
+        receiver,
+        carrier
+      };
+    }
+
+    function extractAllNflVisualPlays(data, awayObj, homeObj, athleteMap) {
+      const drivesRaw = [];
+      const seenDriveIds = new Set();
+      for (const d of ((data.drives && data.drives.previous) || [])) {
+        if (d && d.id && !seenDriveIds.has(String(d.id))) {
+          seenDriveIds.add(String(d.id));
+          drivesRaw.push(d);
+        }
+      }
+      if (data.drives && data.drives.current) {
+        const cd = data.drives.current;
+        if (!cd.id || !seenDriveIds.has(String(cd.id))) {
+          drivesRaw.push(cd);
+        }
+      }
+
+      const list = [];
+      const skipTypes = new Set(['End Period', 'End of Half', 'End of Game', 'Official Timeout', 'Timeout', 'Two-minute warning']);
+      for (const dr of drivesRaw) {
+        const dTeam = dr.team || {};
+        for (const pl of (dr.plays || [])) {
+          const tName = (pl.type && pl.type.text) || '';
+          if (skipTypes.has(tName)) continue;
+          if (!pl.text) continue;
+          list.push(parseNflPlayVisual(pl, dTeam, awayObj, homeObj, athleteMap));
+        }
+      }
+      return list;
+    }
+
+    function shortPersonLabel(p) {
+      if (!p || !p.name) return '';
+      const clean = p.name.replace(/\s+(Jr\.|Sr\.|II|III|IV)$/i, '').trim();
+      const parts = clean.split(/\s+/);
+      const last = parts[parts.length - 1] || clean;
+      return `${last}${p.jersey ? ' ' + p.jersey : ''}`;
+    }
+
+    function renderNflFieldSvg(awayObj, homeObj, pv) {
+      // Field coordinates: Left Endzone x=30..90 (Away), 100-yd turf x=90..670 (5.8px/yd), Right Endzone x=670..730 (Home)
+      const toX = (yd) => 90 + Math.max(-5, Math.min(105, yd)) * 5.8;
+
+      let stripes = '';
+      for (let i = 0; i < 20; i++) {
+        const sx = 90 + i * 29;
+        const col = i % 2 === 0 ? '#15803d' : '#166534';
+        stripes += `<rect x="${sx}" y="24" width="29" height="224" fill="${col}"/>`;
+      }
+
+      let yardLines = '';
+      for (let yd = 0; yd <= 100; yd += 5) {
+        const lx = 90 + yd * 5.8;
+        const major = (yd === 0 || yd === 50 || yd === 100);
+        yardLines += `<line x1="${lx}" y1="24" x2="${lx}" y2="248" stroke="#ffffff" stroke-width="${major ? 2.4 : 1.1}" opacity="${major ? 0.92 : 0.55}"/>`;
+        if (yd >= 10 && yd <= 90 && yd % 10 === 0) {
+          const dispNum = yd <= 50 ? yd : 100 - yd;
+          yardLines += `<text x="${lx}" y="44" text-anchor="middle" font-family="Arial Black,Segoe UI,sans-serif" font-size="13" font-weight="900" fill="#ffffff" opacity="0.72">${dispNum}</text>`;
+          yardLines += `<text x="${lx}" y="240" text-anchor="middle" font-family="Arial Black,Segoe UI,sans-serif" font-size="13" font-weight="900" fill="#ffffff" opacity="0.72">${dispNum}</text>`;
+        }
+      }
+
+      let hashes = '';
+      for (let yd = 1; yd < 100; yd++) {
+        if (yd % 5 === 0) continue;
+        const hx = 90 + yd * 5.8;
+        hashes += `<line x1="${hx}" y1="106" x2="${hx}" y2="111" stroke="#ffffff" stroke-width="0.9" opacity="0.45"/>`;
+        hashes += `<line x1="${hx}" y1="161" x2="${hx}" y2="166" stroke="#ffffff" stroke-width="0.9" opacity="0.45"/>`;
+      }
+
+      let overlay = '';
+      if (pv) {
+        const startX = toX(pv.startYards);
+        let endX = toX(pv.endYards);
+
+        // Blue Line of Scrimmage
+        overlay += `<line x1="${startX}" y1="24" x2="${startX}" y2="248" stroke="#38bdf8" stroke-width="3.2"/>`;
+
+        // Yellow First-Down Line
+        if (pv.down >= 1 && pv.distance > 0) {
+          const fdYards = pv.startYards + pv.dir * pv.distance;
+          if (fdYards >= 0 && fdYards <= 100) {
+            const fdX = toX(fdYards);
+            overlay += `<line x1="${fdX}" y1="24" x2="${fdX}" y2="248" stroke="#facc15" stroke-width="3.2"/>`;
+            overlay += `<rect x="${fdX - 18}" y="8" width="36" height="15" rx="4" fill="#facc15"/><text x="${fdX}" y="19" text-anchor="middle" font-family="Segoe UI,sans-serif" font-weight="900" font-size="10" fill="#0f172a">1º&amp;10</text>`;
+          }
+        }
+
+        if (pv.kind === 'pass') {
+          const qbX = Math.max(42, Math.min(718, startX - pv.dir * 16));
+          if (pv.isIncomplete && Math.abs(endX - startX) < 4) {
+            const estYds = /deep|profundo|largo/i.test(pv.rawText) ? 22 : 10;
+            endX = Math.max(55, Math.min(705, startX + pv.dir * estYds * 5.8));
+          }
+          const midX = (qbX + endX) / 2;
+          const distPx = Math.abs(endX - qbX);
+          const peakY = Math.max(48, 134 - Math.min(72, distPx * 0.36));
+          const arcColor = pv.isInterception ? '#ef4444' : (pv.isIncomplete ? '#fb923c' : '#fde047');
+          const dashAttr = pv.isIncomplete ? 'stroke-dasharray="7 5"' : '';
+
+          overlay += `<path d="M ${qbX} 142 Q ${midX} ${peakY} ${endX} 134" fill="none" stroke="${arcColor}" stroke-width="4" ${dashAttr} stroke-linecap="round"/>`;
+
+          // QB Node
+          const pLbl = shortPersonLabel(pv.passer) || 'QB';
+          overlay += `<circle cx="${qbX}" cy="142" r="10" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.5"/>`;
+          overlay += `<text x="${qbX}" y="146" text-anchor="middle" font-size="10" font-weight="900" fill="#ffffff">QB</text>`;
+          overlay += `<rect x="${Math.max(8, Math.min(644, qbX - 54))}" y="160" width="108" height="20" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>`;
+          overlay += `<text x="${Math.max(62, Math.min(698, qbX))}" y="174" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="800" fill="#7dd3fc">🎯 ${escapeHtml(pLbl)}</text>`;
+
+          // Target / Receiver Node + Football
+          if (pv.isIncomplete) {
+            overlay += `<circle cx="${endX}" cy="134" r="10" fill="#7f1d1d" stroke="#fb923c" stroke-width="2.5"/>`;
+            overlay += `<text x="${endX}" y="138" text-anchor="middle" font-size="12" font-weight="900" fill="#fecaca">✕</text>`;
+            const incLbl = pv.receiver ? `Incompleto (${shortPersonLabel(pv.receiver)})` : 'Pase Incompleto';
+            overlay += `<rect x="${Math.max(8, Math.min(626, endX - 63))}" y="102" width="126" height="20" rx="6" fill="#450a0a" stroke="#fb923c" stroke-width="1.5"/>`;
+            overlay += `<text x="${Math.max(71, Math.min(689, endX))}" y="116" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10" font-weight="800" fill="#fed7aa">${escapeHtml(incLbl)}</text>`;
+          } else {
+            const rNodeColor = pv.isInterception ? '#dc2626' : (pv.isTd ? '#eab308' : '#10b981');
+            const recPerson = pv.isInterception ? pv.carrier : (pv.receiver || pv.carrier);
+            const rLbl = shortPersonLabel(recPerson) || (pv.isInterception ? 'INT' : 'Receptor');
+            overlay += `<circle cx="${endX}" cy="134" r="12" fill="${rNodeColor}" stroke="#ffffff" stroke-width="2.5"/>`;
+            overlay += `<text x="${endX}" y="138" text-anchor="middle" font-size="12">🏈</text>`;
+            const badgeTopTxt = pv.isTd ? `★ TD! ${rLbl}` : (pv.isInterception ? `🛡️ INT ${rLbl}` : `🙌 ${rLbl}`);
+            overlay += `<rect x="${Math.max(8, Math.min(626, endX - 63))}" y="98" width="126" height="21" rx="6" fill="#0f172a" stroke="${pv.isTd ? '#fde047' : '#34d399'}" stroke-width="1.8"/>`;
+            overlay += `<text x="${Math.max(71, Math.min(689, endX))}" y="112" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="900" fill="#fde047">${escapeHtml(badgeTopTxt)}</text>`;
+          }
+        } else if (pv.kind === 'rush' || pv.kind === 'sack') {
+          const lineCol = pv.kind === 'sack' ? '#ef4444' : '#34d399';
+          overlay += `<line x1="${startX}" y1="136" x2="${endX}" y2="136" stroke="${lineCol}" stroke-width="6" stroke-linecap="round"/>`;
+          overlay += `<circle cx="${startX}" cy="136" r="5" fill="#ffffff"/>`;
+          overlay += `<circle cx="${endX}" cy="136" r="12" fill="${pv.isTd ? '#eab308' : lineCol}" stroke="#ffffff" stroke-width="2.5"/>`;
+          overlay += `<text x="${endX}" y="140" text-anchor="middle" font-size="12">🏈</text>`;
+          const cLbl = shortPersonLabel(pv.carrier) || pv.teamAbbr;
+          const tagTxt = pv.isTd ? `★ TD! ${cLbl}` : (pv.kind === 'sack' ? `💥 Captura (${cLbl})` : `🏈 ${cLbl} (${pv.yds >= 0 ? '+' + pv.yds : pv.yds} yds)`);
+          overlay += `<rect x="${Math.max(8, Math.min(620, endX - 66))}" y="98" width="132" height="21" rx="6" fill="#0f172a" stroke="${lineCol}" stroke-width="1.8"/>`;
+          overlay += `<text x="${Math.max(74, Math.min(686, endX))}" y="112" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="900" fill="#fde047">${escapeHtml(tagTxt)}</text>`;
+        } else if (pv.kind === 'fg' || pv.kind === 'kick') {
+          const destX = pv.kind === 'fg' ? (pv.dir > 0 ? 736 : 24) : endX;
+          const midX = (startX + destX) / 2;
+          overlay += `<path d="M ${startX} 142 Q ${midX} 44 ${destX} 134" fill="none" stroke="#fde047" stroke-width="3.2" stroke-dasharray="6 4"/>`;
+          overlay += `<circle cx="${destX}" cy="134" r="11" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>`;
+          overlay += `<text x="${destX}" y="138" text-anchor="middle" font-size="11">🏈</text>`;
+        }
+      }
+
+      return `
+        <svg viewBox="0 0 760 272" xmlns="http://www.w3.org/2000/svg">
+          <rect width="760" height="272" rx="12" fill="#0a2e17"/>
+          <!-- Away Endzone (Left) -->
+          <rect x="30" y="24" width="60" height="224" fill="#1e3a8a" stroke="#ffffff" stroke-width="2"/>
+          <text x="60" y="136" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 60 136)" font-family="Arial Black,Segoe UI,sans-serif" font-size="24" font-weight="900" fill="#ffffff" opacity="0.85" letter-spacing="3">${escapeHtml(awayObj.abbr)}</text>
+          <!-- Home Endzone (Right) -->
+          <rect x="670" y="24" width="60" height="224" fill="#991b1b" stroke="#ffffff" stroke-width="2"/>
+          <text x="700" y="136" text-anchor="middle" dominant-baseline="middle" transform="rotate(90 700 136)" font-family="Arial Black,Segoe UI,sans-serif" font-size="24" font-weight="900" fill="#ffffff" opacity="0.85" letter-spacing="3">${escapeHtml(homeObj.abbr)}</text>
+          <!-- 100-Yard Turf & Markings -->
+          ${stripes}
+          ${hashes}
+          ${yardLines}
+          <rect x="30" y="24" width="700" height="224" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+          <!-- Midfield 50 Crest -->
+          <circle cx="380" cy="136" r="22" fill="#0f172a" fill-opacity="0.55" stroke="#fde047" stroke-width="2" opacity="0.8"/>
+          <text x="380" y="141" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="13" font-weight="900" fill="#fde047">NFL</text>
+          <!-- Yellow Goalposts -->
+          <path d="M 30 136 L 18 136 M 18 104 L 18 168 M 18 104 L 8 104 M 18 168 L 8 168" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M 730 136 L 742 136 M 742 104 L 742 168 M 742 104 L 752 104 M 742 168 L 752 168" stroke="#facc15" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Live Play Trajectory & Players -->
+          ${overlay}
+          <!-- Legend bottom strip -->
+          <text x="95" y="264" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="700" fill="#7dd3fc">🔵 Línea de Golpeo</text>
+          <text x="225" y="264" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="700" fill="#fde047">🟡 Primero y Diez</text>
+          <text x="665" y="264" text-anchor="end" font-family="Segoe UI,sans-serif" font-size="10.5" font-weight="700" fill="#a7f3d0">⬅ ${escapeHtml(awayObj.abbr)} | ${escapeHtml(homeObj.abbr)} ➡</text>
+        </svg>
+      `;
+    }
+
+    function renderRoleCardHtml(roleLabel, icon, person, subtitle, highlight) {
+      const name = person && person.name ? `${person.name}${person.jersey ? ' ' + person.jersey : ''}` : '—';
+      const avatar = (person && person.headshot)
+        ? `<img src="${escapeHtml(person.headshot)}" class="nfl-headshot" alt="" />`
+        : `<div class="nfl-headshot" style="display:flex;align-items:center;justify-content:center;font-size:1.1rem;">${icon}</div>`;
+      return `
+        <div class="nfl-role-card ${highlight && person ? 'active-role' : ''}">
+          ${avatar}
+          <div style="min-width:0;">
+            <div style="font-size:0.68rem; font-weight:800; color:#93c5fd; text-transform:uppercase;">${escapeHtml(roleLabel)}</div>
+            <div style="font-size:0.84rem; font-weight:900; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(name)}</div>
+            <div style="font-size:0.71rem; color:#fde047; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(subtitle || '')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNflFieldCastBlock() {
+      const parsed = nflModalState.parsedHeader;
+      if (!parsed) return '';
+      const plays = nflModalState.plays || [];
+      const isLive = parsed.state === 'in';
+
+      if (plays.length === 0) {
+        return `
+          <div class="nfl-fieldcast-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="color:#fde047; font-size:0.92rem;">🏟️ Mapa de Cancha NFL en Vivo</strong>
+              <span style="font-size:0.73rem; color:#7dd3fc;">⏳ Esperando patada inicial</span>
+            </div>
+            <div class="nfl-field-svg-wrap">${renderNflFieldSvg(parsed.away, parsed.home, null)}</div>
+            <div style="font-size:0.8rem; color:#cbd5e1; text-align:center;">
+              En cuanto inicie el partido, aquí verás dibujada cada jugada en vivo sobre la cancha con quién lanza el pase, quién tiene el balón y quién lo recibe.
+            </div>
+          </div>
+        `;
+      }
+
+      let idx = nflModalState.selectedPlayIdx;
+      if (idx < 0 || idx >= plays.length) idx = plays.length - 1;
+      const pv = plays[idx];
+
+      // Build the 3 requested protagonist cards
+      let passerPerson = pv.passer;
+      let passerSub = pv.kind === 'pass' ? `Pasador (${pv.teamAbbr})` : (pv.kind === 'kick' ? 'Pateador' : 'Jugada sin pase');
+
+      let carrierPerson = pv.carrier || pv.passer;
+      let carrierSub = pv.endSpotText ? `En ${pv.endSpotText}` : pv.teamName;
+      if (pv.kind === 'pass' && pv.isIncomplete) {
+        carrierPerson = { name: pv.teamName, jersey: '', headshot: '' };
+        carrierSub = `Posesión en ${pv.endSpotText || 'campo'}`;
+      }
+
+      let receiverPerson = pv.receiver;
+      let receiverSub = 'Sin recepción en la jugada';
+      if (pv.kind === 'pass') {
+        if (pv.isInterception) {
+          receiverPerson = pv.carrier;
+          receiverSub = '🛡️ ¡Interceptó el pase!';
+        } else if (pv.isIncomplete) {
+          receiverSub = pv.receiver ? 'Pase incompleto (buscado)' : 'Pase incompleto';
+        } else {
+          receiverSub = `${pv.yds >= 0 ? '+' + pv.yds : pv.yds} yardas${pv.isTd ? ' • ¡TOUCHDOWN!' : ''}`;
+        }
+      } else if (pv.kind === 'rush') {
+        receiverPerson = null;
+        receiverSub = `Acarreo terrestre (${pv.yds >= 0 ? '+' + pv.yds : pv.yds} yds)`;
+      }
+
+      const recentSliceStart = Math.max(0, plays.length - 25);
+      const feedPlays = plays.slice(recentSliceStart).reverse();
+
+      return `
+        <div class="nfl-fieldcast-box" id="nflFieldCastContainer">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="color:#fde047; font-size:0.94rem;">🏟️ Mapa de Cancha NFL — Jugadas, Pasador y Receptor</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:${isLive ? '#fca5a5' : '#6ee7b7'};">
+              ${isLive ? '🔴 EN VIVO (Actualiza cada 10s)' : `Jugada ${idx + 1} de ${plays.length}`}
+            </span>
+          </div>
+
+          <div style="margin-top:6px; font-size:0.8rem; color:#e2e8f0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <span>🏈 <strong>Posesión: ${escapeHtml(pv.teamName)}</strong> (${escapeHtml(pv.dir > 0 ? 'Ataca ➡' : '⬅ Ataca')})</span>
+            <span style="color:#fde047; font-weight:800;">${escapeHtml(pv.downDistText || pv.typeText)} ${pv.qNum ? `• ${pv.qNum}C ${pv.clk}` : ''}</span>
+          </div>
+
+          <div class="nfl-field-svg-wrap">
+            ${renderNflFieldSvg(parsed.away, parsed.home, pv)}
+          </div>
+
+          <div class="nfl-roles-grid">
+            ${renderRoleCardHtml('🎯 Lanzó el Pase', '🎯', passerPerson, passerSub, pv.kind === 'pass')}
+            ${renderRoleCardHtml('🏈 Tiene el Balón', '🏈', carrierPerson, carrierSub, true)}
+            ${renderRoleCardHtml('🙌 Recibió el Pase', '🙌', receiverPerson, receiverSub, pv.kind === 'pass' && !pv.isIncomplete)}
+          </div>
+
+          <div style="background:rgba(15,23,42,0.92); border-left:3px solid #38bdf8; padding:8px 11px; border-radius:8px; font-size:0.81rem; color:#f1f5f9; margin-bottom:9px;">
+            <strong>📋 Detalle de la jugada:</strong> ${escapeHtml(pv.rawText)}
+          </div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+            <div style="display:flex; gap:6px;">
+              <button class="week-pill" onclick="stepNflPlay(-1)" ${idx <= 0 ? 'disabled style="opacity:0.4;"' : ''}>◀ Jugada Anterior</button>
+              <button class="week-pill" onclick="stepNflPlay(1)" ${idx >= plays.length - 1 ? 'disabled style="opacity:0.4;"' : ''}>Siguiente ▶</button>
+            </div>
+            <button class="week-pill active" onclick="jumpToLatestNflPlay()">⚡ Última Jugada (${plays.length})</button>
+          </div>
+
+          <div style="margin-top:10px; font-size:0.75rem; font-weight:800; color:#93c5fd;">
+            📜 Últimas Jugadas (Toca cualquiera para dibujarla en la cancha):
+          </div>
+          <div class="nfl-play-feed">
+            ${feedPlays.map((pItem, revI) => {
+              const realIdx = plays.length - 1 - revI;
+              const ico = pItem.isTd ? '🔥 TD' : (pItem.kind === 'pass' ? '🎯 Pase' : (pItem.kind === 'rush' ? '🏃 Acarreo' : '🏈'));
+              return `
+                <div class="nfl-play-item ${realIdx === idx ? 'selected' : ''}" onclick="selectNflPlayIndex(${realIdx})">
+                  <div style="display:flex; justify-content:space-between; color:#fde047; font-weight:800; font-size:0.72rem; margin-bottom:2px;">
+                    <span>${ico} • ${escapeHtml(pItem.teamAbbr)} ${pItem.downDistText ? '• ' + escapeHtml(pItem.downDistText) : ''}</span>
+                    <span>${pItem.qNum ? `${pItem.qNum}C ` : ''}${escapeHtml(pItem.clk)}</span>
+                  </div>
+                  <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(pItem.rawText)}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function refreshNflFieldCastDomOnly() {
+      const wrap = document.getElementById('nflFieldCastMount');
+      if (wrap) wrap.innerHTML = renderNflFieldCastBlock();
+    }
+
+    function selectNflPlayIndex(i) {
+      nflModalState.selectedPlayIdx = i;
+      nflModalState.followLive = (i >= nflModalState.plays.length - 1);
+      refreshNflFieldCastDomOnly();
+    }
+
+    function stepNflPlay(delta) {
+      const total = nflModalState.plays.length;
+      if (total === 0) return;
+      const curr = nflModalState.selectedPlayIdx < 0 ? total - 1 : nflModalState.selectedPlayIdx;
+      const next = Math.max(0, Math.min(total - 1, curr + delta));
+      selectNflPlayIndex(next);
+    }
+
+    function jumpToLatestNflPlay() {
+      if (nflModalState.plays.length === 0) return;
+      selectNflPlayIndex(nflModalState.plays.length - 1);
+    }
+
+    async function pollLiveNflModal() {
+      if (!nflModalState.eventId) return;
+      const modal = document.getElementById('matchModal');
+      if (!modal || !modal.classList.contains('open')) {
+        if (nflModalPollTimer) { clearInterval(nflModalPollTimer); nflModalPollTimer = null; }
+        return;
+      }
+      try {
+        const resp = await fetch(`${ESPN_SPORTS_BASE}/football/nfl/summary?event=${nflModalState.eventId}&lang=es&region=mx&_t=${Date.now()}`);
+        if (!resp.ok) return;
+        const data = await resp.json();
+        const hComp = (data.header && data.header.competitions && data.header.competitions[0]) || null;
+        if (hComp && hComp.competitors && hComp.competitors.length >= 2) {
+          nflModalState.parsedHeader = parseEspnTeamEvent({
+            id: nflModalState.eventId,
+            date: hComp.date || new Date().toISOString(),
+            status: hComp.status,
+            competitions: [hComp]
+          }, 'nfl', 'football/nfl', '', '');
+        }
+        nflModalState.athleteMap = buildNflAthleteMap(data);
+        if (nflModalState.parsedHeader) {
+          nflModalState.plays = extractAllNflVisualPlays(data, nflModalState.parsedHeader.away, nflModalState.parsedHeader.home, nflModalState.athleteMap);
+          if (nflModalState.followLive) {
+            nflModalState.selectedPlayIdx = nflModalState.plays.length - 1;
+          }
+          refreshNflFieldCastDomOnly();
+        }
+      } catch {}
+    }
+
     async function openProSportModal(sportPath, eventId, matchTitle) {
+      if (nflModalPollTimer) { clearInterval(nflModalPollTimer); nflModalPollTimer = null; }
       const modal = document.getElementById('matchModal');
       const title = document.getElementById('modalTitle');
       const body = document.getElementById('modalBody');
-      const sportIcon = sportPath.includes('nfl') ? '🏈' : (sportPath.includes('nba') ? '🏀' : (sportPath.includes('mlb') ? '⚾' : '🏒'));
+      const isNfl = sportPath === 'football/nfl';
+      const sportIcon = isNfl ? '🏈' : (sportPath.includes('nba') ? '🏀' : (sportPath.includes('mlb') ? '⚾' : '🏒'));
       title.textContent = `${sportIcon} ${matchTitle}`;
-      body.innerHTML = `<p style="color:#fde047;">⏳ Consultando marcador detallado, líderes y jugadas en vivo...</p>`;
+      body.innerHTML = `<p style="color:#fde047;">⏳ Consultando ${isNfl ? 'cancha en vivo, jugadas, pasador, receptor y ' : ''}estadísticas del partido...</p>`;
       modal.classList.add('open');
 
       try {
@@ -3778,9 +4796,10 @@
         const data = await resp.json();
 
         let html = '';
+        let parsed = null;
         const hComp = (data.header && data.header.competitions && data.header.competitions[0]) || null;
         if (hComp && hComp.competitors && hComp.competitors.length >= 2) {
-          const parsed = parseEspnTeamEvent({
+          parsed = parseEspnTeamEvent({
             id: eventId,
             date: hComp.date || new Date().toISOString(),
             status: hComp.status,
@@ -3811,6 +4830,24 @@
                 </div>
               </div>
             `;
+          }
+        }
+
+        // Interactive NFL Drawn 100-Yard Field Map & Live Play Visualizer!
+        if (isNfl && parsed) {
+          nflModalState.eventId = String(eventId);
+          nflModalState.matchTitle = matchTitle;
+          nflModalState.data = data;
+          nflModalState.parsedHeader = parsed;
+          nflModalState.athleteMap = buildNflAthleteMap(data);
+          nflModalState.plays = extractAllNflVisualPlays(data, parsed.away, parsed.home, nflModalState.athleteMap);
+          nflModalState.selectedPlayIdx = nflModalState.plays.length - 1;
+          nflModalState.followLive = true;
+
+          html += `<div id="nflFieldCastMount">${renderNflFieldCastBlock()}</div>`;
+
+          if (parsed.state === 'in' || parsed.state === 'pre') {
+            nflModalPollTimer = setInterval(pollLiveNflModal, 10000);
           }
         }
 
@@ -4626,6 +5663,10 @@
     }
 
     function closeModal(id) {
+      if (id === 'matchModal' && nflModalPollTimer) {
+        clearInterval(nflModalPollTimer);
+        nflModalPollTimer = null;
+      }
       const el = document.getElementById(id);
       if (el) el.classList.remove('open');
     }
@@ -4637,7 +5678,7 @@
     const initialHashSport = (location.hash || '').replace('#', '').toLowerCase();
     if (initialHashSport === 'noticias') {
       openImportantNewsHub('all');
-    } else if (['nfl', 'nba', 'mlb', 'nhl', 'f1'].includes(initialHashSport)) {
+    } else if (['euro', 'nfl', 'nba', 'mlb', 'nhl', 'f1'].includes(initialHashSport)) {
       switchSport(initialHashSport);
     }
     setInterval(() => {

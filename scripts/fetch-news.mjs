@@ -8,7 +8,10 @@ const OUT_ROOT = path.resolve(__dirname, '..', '..', 'noticias.json');
 
 const ESPN_NEWS_ENDPOINTS = [
   { sport: 'futbol', badge: '🇲🇽 Fútbol MX / Europa', url: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/mex.1/news?lang=es&region=mx&limit=20' },
-  { sport: 'futbol', badge: '🌍 Fútbol Europeo', url: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?lang=es&region=mx&limit=15' },
+  { sport: 'euro',   badge: '🏆 Champions League', url: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/news?lang=es&region=mx&limit=18' },
+  { sport: 'euro',   badge: '🟠 UEFA Europa League', url: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/news?lang=es&region=mx&limit=15' },
+  { sport: 'euro',   badge: '🇪🇸 LaLiga / Copa del Rey', url: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/esp.1/news?lang=es&region=mx&limit=12' },
+  { sport: 'euro',   badge: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier / FA Cup', url: 'https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?lang=es&region=mx&limit=12' },
   { sport: 'nfl',    badge: '🏈 NFL', url: 'https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/news?lang=es&region=mx&limit=25' },
   { sport: 'nba',    badge: '🏀 NBA', url: 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/news?lang=es&region=mx&limit=25' },
   { sport: 'mlb',    badge: '⚾ MLB', url: 'https://site.web.api.espn.com/apis/site/v2/sports/baseball/mlb/news?lang=es&region=mx&limit=25' },
@@ -28,6 +31,12 @@ const GOOGLE_RSS_QUERIES = [
     category: 'seleccion',
     badge: '🇲🇽 Selección y Liga MX',
     q: '("Selección Mexicana" OR "Liga MX" fichajes OR "Clausura 2027") futbol when:2d'
+  },
+  {
+    sport: 'euro',
+    category: 'euro',
+    badge: '🇪🇺 Fútbol Europeo',
+    q: '("Champions League" OR "Europa League" OR "Premier League" OR LaLiga OR "Copa del Rey" OR "FA Cup" OR "Serie A" OR Bundesliga) futbol when:2d'
   },
   {
     sport: 'nfl',
@@ -116,7 +125,7 @@ function parseRssItems(xml, sport, category, badge) {
 }
 
 async function main() {
-  const bySport = { futbol: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] };
+  const bySport = { futbol: [], euro: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] };
 
   // 1. Pull ESPN Spanish rich articles
   for (const ep of ESPN_NEWS_ENDPOINTS) {
