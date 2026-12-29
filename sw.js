@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chichascore-v11';
+const CACHE_NAME = 'chichascore-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -27,33 +27,17 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
 
-  // Network-first for live APIs and noticias.json
-  if (url.hostname.includes('espn.com') || url.pathname.endsWith('noticias.json')) {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, clone)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(req))
-    );
-    return;
-  }
-
-  // Stale-while-revalidate for app shell
+  // Always Network-First so users immediately get the latest UI and live results; fall back to cache only when offline
   event.respondWith(
-    caches.match(req).then(cached => {
-      const fetched = fetch(req)
-        .then(res => {
+    fetch(req, { cache: 'no-cache' })
+      .then(res => {
+        if (res && res.ok) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then(c => c.put(req, clone)).catch(() => {});
-          return res;
-        })
-        .catch(() => cached);
-      return cached || fetched;
-    })
+        }
+        return res;
+      })
+      .catch(() => caches.match(req))
   );
 });

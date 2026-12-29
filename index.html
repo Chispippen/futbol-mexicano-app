@@ -1580,26 +1580,6 @@
     </div>
 
     <div id="futbolTopStatsAndTicker">
-      <!-- Live Counters -->
-      <div class="stats-grid">
-        <div class="stat-card" onclick="setFilter('all')">
-          <div class="num" id="statTodayCount">-</div>
-          <div class="lbl">Partidos Fecha</div>
-        </div>
-        <div class="stat-card live" onclick="setFilter('all')">
-          <div class="num" id="statLiveCount">0</div>
-          <div class="lbl">🔴 En Vivo</div>
-        </div>
-        <div class="stat-card" onclick="setFilter('legionarios')">
-          <div class="num" id="statLigaMxCount">-</div>
-          <div class="lbl">🌍 Europa / MX</div>
-        </div>
-        <div class="stat-card" onclick="openImportantNewsHub('futbol')">
-          <div class="num" id="statNewsCount">-</div>
-          <div class="lbl">📰 Noticias Hoy</div>
-        </div>
-      </div>
-
       <!-- Breaking International News Ticker -->
       <div class="news-ticker-bar" onclick="openImportantNewsHub('futbol')">
         <span class="ticker-badge">🔥 HOY</span>
@@ -1812,10 +1792,18 @@
       bySport: { futbol: [], nfl: [], nba: [], mlb: [], nhl: [], f1: [] }
     };
 
-    // Register Service Worker for Mobile Install
+    // Register Service Worker for Mobile Install (always check network for latest UI)
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      let swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (swRefreshing) return;
+        swRefreshing = true;
+        window.location.reload();
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=12', { updateViaCache: 'none' })
+          .then(reg => { try { reg.update(); } catch {} })
+          .catch(() => {});
       });
     }
 
@@ -2709,9 +2697,12 @@
       const liveCount = dayMatches.filter(m => m.state === 'in').length;
       const abroadAndMxCount = [...dayMatches, ...upcomingMatches].filter(m => m.category === 'legionarios' || m.category === 'ligamx' || m.category === 'internacional' || m.category === 'seleccion').length;
 
-      document.getElementById('statTodayCount').textContent = dayMatches.length;
-      document.getElementById('statLiveCount').textContent = liveCount;
-      document.getElementById('statLigaMxCount').textContent = abroadAndMxCount;
+      const elToday = document.getElementById('statTodayCount');
+      const elLive = document.getElementById('statLiveCount');
+      const elMx = document.getElementById('statLigaMxCount');
+      if (elToday) elToday.textContent = dayMatches.length;
+      if (elLive) elLive.textContent = liveCount;
+      if (elMx) elMx.textContent = abroadAndMxCount;
 
       if (activeSport === 'futbol') {
         renderAll();
@@ -2809,7 +2800,7 @@
       const safeClock = (m.clock || '').replace(/'/g, "\\'");
 
       return `
-        <div class="match-card cat-${m.category} ${m.state === 'in' ? 'is-live' : ''}" onclick="openMatchModal('${m.eventId}', '${m.leagueSlug}', '${safePlayer}', '${safeTitle}', '${safeTeamId}', '${safeState}', '${safeClock}')">
+        <div class="match-card cat-${m.category} ${m.state === 'in' ? 'is-live' : ''}" onclick="openMatchModal('${m.eventId}', '${m.leagueSlug}', '${safePlayer}', '${safeTitle}', '${safeTeamId}', '${safeState}', '${safeClock}')" title="Toca para desplegar todas las estadísticas">
           <div class="compact-top">
             <span class="compact-tag ${isMxStar ? 'mx-star' : ''}">${escapeHtml(leftTag)}</span>
             <span class="status-pill ${statusClass}" style="padding:2px 8px; font-size:0.67rem;">${escapeHtml(rightPill)}</span>
@@ -2831,8 +2822,6 @@
               <span class="compact-score ${oWin ? 'win' : ''}">${showScores ? escapeHtml(m.oppScore) : ''}</span>
             </div>
           </div>
-
-          ${renderCompactMxPlayerLine(m)}
         </div>
       `;
     }
@@ -3102,13 +3091,13 @@
         html += `<div class="cards-grid">${fDay.map(m => renderMatchCard(m, false)).join('')}</div>`;
       }
 
-      // Show Recent Concluded Matches of Mexican Players Abroad (last 3 days) when on HOY + Todos or Legionarios
+      // Show Recent Concluded Results of Mexican Players Abroad (last 3 days) — clean results only, click for stats
       if (isViewingToday && (activeFilter === 'all' || activeFilter === 'legionarios')) {
         const fRecent = recentConcludedMatches.filter(matchesFilterAndSearch);
         if (fRecent.length > 0) {
           html += `
-            <div class="section-banner" style="margin-top: 26px; border-left-color: #a855f7;">
-              <h2>📊 Partidos Recién Concluidos — Reporte de Mexicanos en el Extranjero (${fRecent.length})</h2>
+            <div class="section-banner" style="margin-top: 22px; border-left-color: #a855f7;">
+              <h2>⚽ Resultados Recientes — Mexicanos en Europa y el Extranjero (${fRecent.length})</h2>
             </div>
             <div class="cards-grid">${fRecent.map(m => renderMatchCard(m, true)).join('')}</div>
           `;
@@ -3987,33 +3976,14 @@
       }).join('');
 
       box.innerHTML = `
-        <div class="stats-grid">
-          <div class="stat-card" onclick="toggleNflOnlyToday(false)">
-            <div class="num">${allCount}</div>
-            <div class="lbl">🏈 Partidos Semana</div>
-          </div>
-          <div class="stat-card live" onclick="toggleNflOnlyToday(false)">
-            <div class="num">${liveCount}</div>
-            <div class="lbl">🔴 En Vivo</div>
-          </div>
-          <div class="stat-card" onclick="toggleNflOnlyToday(true)">
-            <div class="num">${todayCount}</div>
-            <div class="lbl">📅 Juegan Hoy</div>
-          </div>
-          <div class="stat-card" onclick="toggleNflOnlyToday(false)">
-            <div class="num">${finalCount}</div>
-            <div class="lbl">✅ Finalizados</div>
-          </div>
-        </div>
-
         <div class="sport-hero-strip">
           ${phaseBtns ? `<div class="week-ribbon">${phaseBtns}</div>` : ''}
           ${weekBtns ? `<div class="week-ribbon">${weekBtns}</div>` : ''}
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <button class="week-pill ${!nflState.onlyToday ? 'active' : ''}" onclick="toggleNflOnlyToday(false)">🏈 Toda la Jornada (${allCount})</button>
             <button class="week-pill ${nflState.onlyToday ? 'active' : ''}" onclick="toggleNflOnlyToday(true)">📅 Solo Hoy (${todayCount})</button>
-            <button class="week-pill" onclick="selectNflWeek('${nflState.currentSeasonType}', '${nflState.currentWeek}')">⚡ Ir a Semana Actual</button>
-            <input type="text" class="search-box" value="${escapeHtml(nflState.searchQuery)}" placeholder="🔍 Filtrar equipo NFL, ciudad o canal..." oninput="onNflSearch(this.value)" />
+            <button class="week-pill" onclick="selectNflWeek('${nflState.currentSeasonType}', '${nflState.currentWeek}')">⚡ Semana Actual</button>
+            <input type="text" class="search-box" value="${escapeHtml(nflState.searchQuery)}" placeholder="🔍 Buscar equipo NFL..." oninput="onNflSearch(this.value)" />
           </div>
         </div>
       `;
@@ -4122,31 +4092,7 @@
     function renderDailyLeagueControls(sportKey) {
       const box = document.getElementById('proSportTopControls');
       if (!box || activeSport !== sportKey) return;
-      const st = dailyProState[sportKey];
-      const live = st.dayEvents.filter(g => g.state === 'in').length;
-      const fin = st.dayEvents.filter(g => g.state === 'post').length;
-      const ico = sportKey === 'nba' ? '🏀' : '🏒';
-
-      box.innerHTML = `
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="num">${st.dayEvents.length}</div>
-            <div class="lbl">${ico} Partidos Fecha</div>
-          </div>
-          <div class="stat-card live">
-            <div class="num">${live}</div>
-            <div class="lbl">🔴 En Vivo</div>
-          </div>
-          <div class="stat-card">
-            <div class="num">${fin}</div>
-            <div class="lbl">✅ Finalizados</div>
-          </div>
-          <div class="stat-card">
-            <div class="num">${st.upcomingEvents.length}</div>
-            <div class="lbl">📅 Próx. 2 Días</div>
-          </div>
-        </div>
-      `;
+      box.innerHTML = '';
     }
 
     function renderDailyLeagueView(sportKey) {
@@ -4245,33 +4191,8 @@
     function renderMlbControls() {
       const box = document.getElementById('proSportTopControls');
       if (!box || activeSport !== 'mlb') return;
-      const live = mlbState.dayEvents.filter(g => g.state === 'in').length;
-
-      box.innerHTML = `
-        <div class="stats-grid">
-          <div class="stat-card" onclick="setMlbSubTab('games')">
-            <div class="num">${mlbState.dayEvents.length}</div>
-            <div class="lbl">⚾ Juegos Fecha</div>
-          </div>
-          <div class="stat-card live" onclick="setMlbSubTab('games')">
-            <div class="num">${live}</div>
-            <div class="lbl">🔴 En Vivo</div>
-          </div>
-          <div class="stat-card" onclick="setMlbSubTab('games')">
-            <div class="num">${mlbState.nextSlateEvents.length}</div>
-            <div class="lbl">📅 Próx. Jornada</div>
-          </div>
-          <div class="stat-card" onclick="setMlbSubTab('news')">
-            <div class="num">${mlbState.newsArticles.length}</div>
-            <div class="lbl">📰 Noticias MLB</div>
-          </div>
-        </div>
-        <div class="filter-tabs" style="margin-bottom:10px;">
-          <button class="tab-pill ${mlbState.subTab === 'games' ? 'active' : ''}" onclick="setMlbSubTab('games')">⚾ Partidos y Próxima Jornada</button>
-          <button class="tab-pill ${mlbState.subTab === 'standings' ? 'active' : ''}" onclick="setMlbSubTab('standings')">📊 Posiciones MLB</button>
-          <button class="tab-pill ${mlbState.subTab === 'news' ? 'active' : ''}" onclick="setMlbSubTab('news')">📰 Noticias Grandes Ligas</button>
-        </div>
-      `;
+      mlbState.subTab = 'games';
+      box.innerHTML = '';
     }
 
     function renderMlbView() {
@@ -4422,13 +4343,8 @@
       f1State.driversStandings = (driversBlock && driversBlock.standings && driversBlock.standings.entries) || [];
       f1State.constructorsStandings = (constrBlock && constrBlock.standings && constrBlock.standings.entries) || [];
 
-      // Default to 2026 if there is still a live/upcoming 2026 GP, else show 2027 calendar with 2026 summary banner!
-      const hasActive2026 = f1State.events2026.some(ev => {
-        const comps = ev.competitions || [];
-        return comps.some(c => c.status && c.status.type && c.status.type.state !== 'post');
-      });
       if (!f1State.loaded) {
-        f1State.subTab = hasActive2026 ? '2026' : '2027';
+        f1State.subTab = '2026';
       }
       f1State.loaded = true;
 
@@ -4453,41 +4369,15 @@
       const box = document.getElementById('proSportTopControls');
       if (!box || activeSport !== 'f1') return;
 
-      const checoEntry = f1State.driversStandings.find(e => e.athlete && isMexicanDriverOrTeam(e.athlete.displayName, e.athlete.flag && e.athlete.flag.alt));
-      let checoRank = '-';
-      if (checoEntry) {
-        const rStat = (checoEntry.stats || []).find(s => s.name === 'rank');
-        checoRank = rStat ? `#${rStat.displayValue}` : 'Activo';
-      }
-
       box.innerHTML = `
-        <div class="stats-grid">
-          <div class="stat-card" onclick="setF1SubTab('2027')">
-            <div class="num">${f1State.events2027.length}</div>
-            <div class="lbl">🏁 GPs 2027</div>
-          </div>
-          <div class="stat-card" onclick="setF1SubTab('2026')">
-            <div class="num">${f1State.events2026.length}</div>
-            <div class="lbl">🏆 GPs 2026</div>
-          </div>
-          <div class="stat-card" onclick="setF1SubTab('drivers')">
-            <div class="num">${checoRank}</div>
-            <div class="lbl">🇲🇽 Checo Pérez</div>
-          </div>
-          <div class="stat-card" onclick="setF1SubTab('constructors')">
-            <div class="num">${f1State.constructorsStandings.length || 11}</div>
-            <div class="lbl">🛠️ Escuderías</div>
-          </div>
-        </div>
-
         <div class="sport-hero-strip">
-          <div class="week-ribbon">
-            <button class="week-pill ${f1State.subTab === '2027' ? 'f1-active' : ''}" onclick="setF1SubTab('2027')">🏁 Calendario 2027 (${f1State.events2027.length} GPs)</button>
-            <button class="week-pill ${f1State.subTab === '2026' ? 'f1-active' : ''}" onclick="setF1SubTab('2026')">🏆 Resultados 2026 (${f1State.events2026.length} GPs)</button>
-            <button class="week-pill ${f1State.subTab === 'drivers' ? 'f1-active' : ''}" onclick="setF1SubTab('drivers')">🏎️ Campeonato de Pilotos</button>
-            <button class="week-pill ${f1State.subTab === 'constructors' ? 'f1-active' : ''}" onclick="setF1SubTab('constructors')">🛠️ Constructores</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="week-pill ${f1State.subTab === '2026' ? 'f1-active' : ''}" onclick="setF1SubTab('2026')">🏆 Resultados 2026</button>
+            <button class="week-pill ${f1State.subTab === '2027' ? 'f1-active' : ''}" onclick="setF1SubTab('2027')">🏁 Calendario 2027</button>
+            <button class="week-pill ${f1State.subTab === 'drivers' ? 'f1-active' : ''}" onclick="setF1SubTab('drivers')">🏎️ Tabla Pilotos</button>
+            <button class="week-pill ${f1State.subTab === 'constructors' ? 'f1-active' : ''}" onclick="setF1SubTab('constructors')">🛠️ Tabla Constructores</button>
+            <input type="text" class="search-box" value="${escapeHtml(f1State.searchQuery)}" placeholder="🔍 Buscar Gran Premio..." oninput="onF1Search(this.value)" />
           </div>
-          <input type="text" class="search-box" value="${escapeHtml(f1State.searchQuery)}" placeholder="🔍 Buscar Gran Premio (ej. México, Mónaco), circuito o piloto (Checo Pérez)..." oninput="onF1Search(this.value)" />
         </div>
       `;
     }
@@ -4522,26 +4412,17 @@
       const statusClass = raceState === 'in' ? 'status-in' : (raceState === 'post' ? 'status-post' : 'status-pre');
       const statusLabel = raceState === 'in' ? '🔴 VIVO' : (raceState === 'post' ? 'FINAL' : `${raceDayShort} • ${raceTimeStr}`);
 
-      let summaryStrip = '';
+      let winnerLine = '';
       if (raceState === 'post' && Array.isArray(raceComp.competitors) && raceComp.competitors.length > 0) {
         const sorted = [...raceComp.competitors].sort((a, b) => (a.order || 99) - (b.order || 99));
-        const shortLast = (c) => {
-          const dn = (c && c.athlete && c.athlete.displayName) || '';
-          const parts = dn.trim().split(/\s+/);
-          return parts[parts.length - 1] || dn;
-        };
-        const podium = sorted.slice(0, 3).map((c, i) => `${['🥇', '🥈', '🥉'][i]} ${shortLast(c)}`).join(' • ');
-        const checo = sorted.find(c => c.athlete && isMexicanDriverOrTeam(c.athlete.displayName, c.athlete.flag && c.athlete.flag.alt));
-        summaryStrip = `
-          <div class="compact-mx-strip played" style="margin-top:6px;">
-            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(podium)}</span>
-            ${checo ? `<span style="color:#fde047; flex-shrink:0;">🇲🇽 P${escapeHtml(checo.order)}</span>` : ''}
-          </div>
-        `;
+        const p1 = (sorted[0] && sorted[0].athlete && sorted[0].athlete.displayName) || '';
+        if (p1) {
+          winnerLine = `<div style="font-size:0.8rem; color:#fde047; font-weight:700; margin-top:4px;">🥇 ${escapeHtml(p1)}</div>`;
+        }
       }
 
       return `
-        <div class="match-card cat-f1 ${isMx ? 'cat-f1-mx' : ''} ${raceState === 'in' ? 'is-live' : ''}" onclick="openF1Modal('${yearKey}', '${ev.id}')">
+        <div class="match-card cat-f1 ${isMx ? 'cat-f1-mx' : ''} ${raceState === 'in' ? 'is-live' : ''}" onclick="openF1Modal('${yearKey}', '${ev.id}')" title="Toca para desplegar todas las estadísticas">
           <div class="compact-top">
             <span class="compact-tag ${isMx ? 'mx-star' : ''}">${isMx ? '🇲🇽 GP DE MÉXICO' : `🏎️ Ronda ${roundNum} (${yearKey})`}</span>
             <span class="status-pill ${statusClass}" style="padding:2px 8px; font-size:0.67rem;">${escapeHtml(statusLabel)}</span>
@@ -4549,7 +4430,7 @@
           <div style="font-size:0.91rem; font-weight:800; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
             ${isMx ? '🇲🇽 ' : ''}${escapeHtml(ev.shortName || ev.name || 'Gran Premio')}
           </div>
-          ${summaryStrip}
+          ${winnerLine}
         </div>
       `;
     }
@@ -4656,25 +4537,9 @@
           return normStr(`${ev.name} ${ev.shortName} ${cir} ${addr.city || ''} ${addr.country || ''} ${driverNames}`).includes(q);
         });
 
-      let html = '';
-      const nextGp = f1State.events2027[0];
-      const topDriver = f1State.driversStandings[0];
-      if (!q && yearKey === '2027' && nextGp) {
-        const topName = topDriver && topDriver.athlete ? topDriver.athlete.displayName : '';
-        html += `
-          <div class="tri-alert-box" style="border-color:rgba(239,68,68,0.55); background:linear-gradient(125deg, rgba(153,27,27,0.38), rgba(15,23,42,0.95));">
-            <h3 style="color:#fca5a5;">🏎️ Radar Fórmula 1 — Temporada 2027 y Resultados 2026</h3>
-            <p>
-              • <strong>Próximo Gran Premio Inaugural 2027:</strong> <strong>${escapeHtml(nextGp.name)}</strong> (${new Date(nextGp.date).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}).<br/>
-              ${topName ? `• <strong>Campeón vigente 2026:</strong> <strong>${escapeHtml(topName)}</strong> (Toca <em>"🏆 Resultados 2026"</em> o <em>"🏎️ Campeonato de Pilotos"</em> arriba para revisar todas las carreras y resultados de <strong>🇲🇽 Sergio "Checo" Pérez</strong>).` : ''}
-            </p>
-          </div>
-        `;
-      }
-
-      html += `
+      let html = `
         <div class="section-banner" style="border-left-color:#ef4444;">
-          <h2>🏁 Fórmula 1 — Grandes Premios Temporada ${yearKey} (${filtered.length})</h2>
+          <h2>🏁 Fórmula 1 — Resultados y Calendario ${yearKey} (${filtered.length})</h2>
         </div>
       `;
 
